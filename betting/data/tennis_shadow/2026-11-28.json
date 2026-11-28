@@ -174,5 +174,21 @@
 "p_market": 0.4597,
 "p_shadow": 0.4174,
 "logged": "2026-11-27T21:08Z"
+},
+"ATP-2026-11-28-la-serna-ribeiro-a7963": {
+"tour": "ATP",
+"a": "Juan Manuel La Serna",
+"b": "Eduardo Ribeiro",
+"a_te": "La Serna J.",
+"b_te": "Ribeiro E.",
+"slugs": [
+"la-serna",
+"ribeiro-a7963"
+],
+"start": "2026-11-28T19:30:00+01:00",
+"p_ratings": 0.5275,
+"p_market": 0.6325,
+"p_shadow": 0.612,
+"logged": "2026-11-28T21:03Z"
 }
 }
