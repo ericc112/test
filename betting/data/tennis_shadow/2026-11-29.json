@@ -78,5 +78,21 @@
 "p_market": 0.2583,
 "p_shadow": 0.3767,
 "logged": "2026-11-28T21:03Z"
+},
+"ATP-2026-11-29-dellien-e101c-monzon-8e6ef": {
+"tour": "ATP",
+"a": "Murkel Dellien",
+"b": "Ignacio Monzon",
+"a_te": "Dellien M.",
+"b_te": "Monzon I.",
+"slugs": [
+"dellien-e101c",
+"monzon-8e6ef"
+],
+"start": "2026-11-29T22:00:00+01:00",
+"p_ratings": 0.6491,
+"p_market": 0.7454,
+"p_shadow": 0.6345,
+"logged": "2026-11-29T21:10Z"
 }
 }

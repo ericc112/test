@@ -1,0 +1,194 @@
+{
+"ATP-2026-11-30-dickerson-b5345-fernandez-b86eb": {
+"tour": "ATP",
+"a": "Ryan Dickerson",
+"b": "Bruno Fernandez",
+"a_te": "Dickerson R.",
+"b_te": "Fernandez B.",
+"slugs": [
+"dickerson-b5345",
+"fernandez-b86eb"
+],
+"start": "2026-11-30T16:00:00+01:00",
+"p_ratings": 0.4594,
+"p_market": 0.4932,
+"p_shadow": 0.4514,
+"logged": "2026-11-29T21:10Z"
+},
+"ATP-2026-11-30-saraiva-dos-santos-ayeni-bd31c": {
+"tour": "ATP",
+"a": "Paulo Andre Saraiva Dos Santos",
+"b": "Alafia Ayeni",
+"a_te": "Saraiva Dos Santos P.",
+"b_te": "Ayeni A.",
+"slugs": [
+"saraiva-dos-santos",
+"ayeni-bd31c"
+],
+"start": "2026-11-30T16:00:00+01:00",
+"p_ratings": 0.4604,
+"p_market": 0.3734,
+"p_shadow": 0.3983,
+"logged": "2026-11-29T21:10Z"
+},
+"ATP-2026-11-30-fancutt-marcondes": {
+"tour": "ATP",
+"a": "Thomas Fancutt",
+"b": "Igor Marcondes",
+"a_te": "Fancutt T.",
+"b_te": "Marcondes I.",
+"slugs": [
+"fancutt",
+"marcondes"
+],
+"start": "2026-11-30T16:00:00+01:00",
+"p_ratings": 0.343,
+"p_market": 0.2541,
+"p_shadow": 0.2278,
+"logged": "2026-11-29T21:10Z"
+},
+"ATP-2026-11-30-ouakaa-gulin-1ef00": {
+"tour": "ATP",
+"a": "Aziz Ouakaa",
+"b": "Svyatoslav Gulin",
+"a_te": "Ouakaa A.",
+"b_te": "Gulin S.",
+"slugs": [
+"ouakaa",
+"gulin-1ef00"
+],
+"start": "2026-11-30T14:30:00+01:00",
+"p_ratings": 0.2481,
+"p_market": 0.2669,
+"p_shadow": 0.1504,
+"logged": "2026-11-29T21:10Z"
+},
+"ATP-2026-11-30-kravchenko-62c4a-peniston": {
+"tour": "ATP",
+"a": "Georgii Kravchenko",
+"b": "Ryan Peniston",
+"a_te": "Kravchenko G.",
+"b_te": "Peniston R.",
+"slugs": [
+"kravchenko-62c4a",
+"peniston"
+],
+"start": "2026-11-30T12:00:00+01:00",
+"p_ratings": 0.4524,
+"p_market": 0.6067,
+"p_shadow": 0.5219,
+"logged": "2026-11-29T21:10Z"
+},
+"ATP-2026-11-30-krutykh-arnaboldi-d7371": {
+"tour": "ATP",
+"a": "Oleksii Krutykh",
+"b": "Federico Arnaboldi",
+"a_te": "Krutykh O.",
+"b_te": "Arnaboldi F.",
+"slugs": [
+"krutykh",
+"arnaboldi-d7371"
+],
+"start": "2026-11-30T12:00:00+01:00",
+"p_ratings": 0.507,
+"p_market": 0.7401,
+"p_shadow": 0.5136,
+"logged": "2026-11-29T21:10Z"
+},
+"ATP-2026-11-30-martin-manzano-rottgering": {
+"tour": "ATP",
+"a": "Juan Cruz Martin Manzano",
+"b": "Mees Rottgering",
+"a_te": "Martin Manzano J.",
+"b_te": "Rottgering M.",
+"slugs": [
+"martin-manzano",
+"rottgering"
+],
+"start": "2026-11-30T13:30:00+01:00",
+"p_ratings": 0.4525,
+"p_market": 0.3043,
+"p_shadow": 0.3617,
+"logged": "2026-11-29T21:10Z"
+},
+"ATP-2026-11-30-fomin-papoe": {
+"tour": "ATP",
+"a": "Sergey Fomin",
+"b": "Radu Mihai Papoe",
+"a_te": "Fomin S.",
+"b_te": "Papoe R.",
+"slugs": [
+"fomin",
+"papoe"
+],
+"start": "2026-11-30T13:30:00+01:00",
+"p_ratings": 0.4362,
+"p_market": 0.3398,
+"p_shadow": 0.363,
+"logged": "2026-11-29T21:10Z"
+},
+"ATP-2026-11-30-pokorny-6f34e-karol-5fc49": {
+"tour": "ATP",
+"a": "Lukas Pokorny",
+"b": "Milos Karol",
+"a_te": "Pokorny L.",
+"b_te": "Karol M.",
+"slugs": [
+"pokorny-6f34e",
+"karol-5fc49"
+],
+"start": "2026-11-30T14:00:00+01:00",
+"p_ratings": 0.4802,
+"p_market": 0.4932,
+"p_shadow": 0.5101,
+"logged": "2026-11-29T21:10Z"
+},
+"ATP-2026-11-30-chan-0fbe0-martin-3dfa5": {
+"tour": "ATP",
+"a": "Duncan Chan",
+"b": "Andres Martin",
+"a_te": "Chan D.",
+"b_te": "Martin A.",
+"slugs": [
+"chan-0fbe0",
+"martin-3dfa5"
+],
+"start": "2026-11-30T15:30:00+01:00",
+"p_ratings": 0.4537,
+"p_market": 0.6869,
+"p_shadow": 0.4688,
+"logged": "2026-11-29T21:10Z"
+},
+"ATP-2026-11-30-catry-barton-61a23": {
+"tour": "ATP",
+"a": "Robin Catry",
+"b": "Hynek Barton",
+"a_te": "Catry R.",
+"b_te": "Barton H.",
+"slugs": [
+"catry",
+"barton-61a23"
+],
+"start": "2026-11-30T15:30:00+01:00",
+"p_ratings": 0.3609,
+"p_market": 0.3,
+"p_shadow": 0.2515,
+"logged": "2026-11-29T21:10Z"
+},
+"ATP-2026-11-30-sheehy-jones-f1b9c": {
+"tour": "ATP",
+"a": "Joshua Sheehy",
+"b": "Ben Jones",
+"a_te": "Sheehy J.",
+"b_te": "Jones B.",
+"slugs": [
+"sheehy",
+"jones-f1b9c"
+],
+"start": "2026-11-30T10:30:00+01:00",
+"p_ratings": 0.5887,
+"p_market": 0.5615,
+"p_shadow": 0.6522,
+"logged": "2026-11-29T21:10Z"
+}
+}
