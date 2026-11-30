@@ -190,5 +190,21 @@
 "p_market": 0.5615,
 "p_shadow": 0.6522,
 "logged": "2026-11-29T21:10Z"
+},
+"ATP-2026-11-30-ficovich-jarry": {
+"tour": "ATP",
+"a": "Juan Pablo Ficovich",
+"b": "Nicolas Jarry",
+"a_te": "Ficovich J.",
+"b_te": "Jarry N.",
+"slugs": [
+"ficovich",
+"jarry"
+],
+"start": "2026-11-30T21:25:00+01:00",
+"p_ratings": 0.3736,
+"p_market": 0.27,
+"p_shadow": 0.3135,
+"logged": "2026-11-30T21:08Z"
 }
 }
