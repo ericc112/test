@@ -233,3 +233,8 @@ Two losses in a segment with the same tag (other than `variance` or `correlated`
 ### Auto-learned 2026-11-29
 - Segment nba:pra:over capped at Medium (no High legs) until results recover: 3 losses tagged 'role/lineup'; hit 40% vs 51% predicted over 53.
 - Segment nba:pts:under capped at Medium (no High legs) until results recover: 10 losses tagged 'role/lineup'; hit 56% vs 56% predicted over 338.
+
+### Auto-learned 2026-11-30
+- Segment nba:pra:under capped at Medium (no High legs) until results recover: 26 losses tagged 'role/lineup'; hit 55% vs 55% predicted over 350.
+- Segment nba:reb:over capped at Medium (no High legs) until results recover: 3 losses tagged 'role/lineup'; hit 53% vs 55% predicted over 124.
+- 2 losses in nhl:nhl_hits:under share the cause 'role/lineup': write a checklist rule for it in the table above.

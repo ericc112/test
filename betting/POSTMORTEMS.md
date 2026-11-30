@@ -2,6 +2,97 @@
 
 Every graded loss is examined here, including passes and Low-confidence legs. `python -m edge review` writes the diagnosis; `python -m edge tag ID "tag" --lesson "..."` confirms the cause. Tags: `variance`, `opportunity`, `correlated`, `role/lineup`, `model bias`, `market info`, `stale line`, `data error`, `format misread`.
 
+## 2026-11-29: 38 losses from 10 independent causes
+
+| # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| 3849 | Derrick White pra under 20.5 | 24.0 | 0.5469 (Medium) | pass | model 58%, market 52% | variance | variance | root leg of a 9-leg script loss: #3849, #3850, #3851, #3852, #3854, #3855, #3856, #3857, #3858; logged as a PASS: no money on it; reviewed for calibration |
+| 3850 | Julian Champagnie pra under 16.5 | 24.0 | 0.5939 (Medium) | pass | model 58%, market 58% | correlated | role/lineup | same game script as #3849 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 3851 | Dylan Harper pts under 13.5 | 21.0 | 0.5452 (Medium) | pass | model 55%, market 52% | correlated | variance | same game script as #3849 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 3852 | Derrick White pts under 12.5 | 14.0 | 0.5474 (Medium) | pass | model 57%, market 51% | correlated | correlated | same game script as #3849 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 3854 | Neemias Queta pts under 10.5 | 12.0 | 0.5528 (Medium) | pass | model 51%, market 54% | correlated | variance | same game script as #3849 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 3855 | Julian Champagnie pts under 9.5 | 14.0 | 0.5513 (Medium) | pass | model 53%, market 53% | correlated | correlated | same game script as #3849 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 3856 | Sam Hauser pts under 7.0 | 8.0 | 0.6181 (Medium) | lean | model 49% (against), market 62% | correlated | role/lineup | same game script as #3849 (variance); own read: variance |
+| 3857 | Stephon Castle ast under 6.0 | 9.0 | 0.5567 (Medium) | pass | model 55%, market 53% | correlated | variance | same game script as #3849 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 3858 | Paul George tpm over 2.5 | 1.0 | 0.5449 (Medium) | pass | model 51%, market 54% | correlated | variance | same game script as #3849 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 3860 | Jaylen Wells pra under 15.5 | 18.0 | 0.5684 (Medium) | lean | model 61%, market 54% | variance | variance | root leg of a 5-leg script loss: #3860, #3866, #3891, #3897, #3906 |
+| 3866 | Kris Murray ast under 1.5 | 3.0 | 0.56 (Medium) | pass | model 58%, market 52% | correlated | role/lineup | same game script as #3860 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 3868 | Keyonte George pts under 21.5 | 32.0 | 0.5482 (Medium) | pass | model 56%, market 52% | variance | role/lineup | root leg of a 2-leg script loss: #3868, #3870; logged as a PASS: no money on it; reviewed for calibration |
+| 3870 | Jalen Green pts under 14.5 | 15.0 | 0.5428 (Medium) | pass | model 50%, market 52% | correlated | variance | same game script as #3868 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 3874 | Javonte Green pr over 11.5 | 10.0 | 0.5407 (Medium) | pass | model 65%, market 54% | variance | role/lineup | logged as a PASS: no money on it; reviewed for calibration |
+| 3876 | Jalen Brunson reb over 3.0 | 2.0 | 0.5471 (Medium) | pass | model 58%, market 54% | variance | role/lineup | root leg of a 2-leg script loss: #3876, #3877; logged as a PASS: no money on it; reviewed for calibration |
+| 3877 | Kingston Flemings reb over 2.5 | 2.0 | 0.5428 (Medium) | pass | model 59%, market 53% | correlated | variance | same game script as #3876 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 3881 | Jrue Holiday tpm over 2.5 | 2.0 | 0.5452 (Medium) | pass | model 58%, market 52% | variance | variance | root leg of a 3-leg script loss: #3881, #3882, #3894; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 3882 | Trey Murphy III ast under 2.5 | 3.0 | 0.5413 (Medium) | pass | model 53%, market 51% | correlated | role/lineup | same game script as #3881 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 3883 | Ja'Kobe Walter pts under 13.5 | 15.0 | 0.5575 (Low) | pass | model 54%, market 53% | variance | role/lineup | logged as a PASS: no money on it; reviewed for calibration |
+| 3884 | Brook Lopez pra under 19.5 | 23.0 | 0.5532 (Medium) | pass | model 58%, market 52% | variance | role/lineup | root leg of a 5-leg script loss: #3884, #3885, #3890, #3896, #3905; logged as a PASS: no money on it; reviewed for calibration |
+| 3885 | Kris Dunn pts under 5.5 | 9.0 | 0.5618 (Medium) | lean | model 52%, market 55% | correlated | variance | same game script as #3884 (variance); own read: variance |
+| 3890 | Keaton Wagler pra over 12.5 | 10.0 | 0.4143 (Low) | pass | model 54%, market 50% (against) | correlated | variance | same game script as #3884 (variance); own read: variance; we priced this side at 41%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration |
+| 3891 | Kris Murray pa under 8.5 | 18.0 | 0.4882 (Low) | pass | model 66%, market 52% | correlated | correlated | same game script as #3860 (variance); own read: variance; we priced this side at 49%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration |
+| 3893 | Bones Hyland reb under 2.5 | 4.0 | 0.4557 (Low) | pass | model 57%, market 53% | variance | variance | root leg of a 4-leg script loss: #3893, #3898, #3909, #3911; we priced this side at 46%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration |
+| 3894 | Scoot Henderson pra under 20.5 | 29.0 | 0.5029 (Low) | pass | model 42% (against), market 50% (against) | correlated | role/lineup | same game script as #3881 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 3896 | Draymond Green pr under 10.5 | 11.0 | 0.5323 (Low) | pass | model 62%, market 53% | correlated | variance | same game script as #3884 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 3897 | Ziaire Williams pa over 6.5 | 5.0 | 0.5016 (Low) | pass | model 57%, market 53% | correlated | variance | same game script as #3860 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 3898 | Ayo Dosunmu ra under 9.5 | 12.0 | 0.4513 (Low) | pass | model 54%, market 47% (against) | correlated | variance | same game script as #3893 (variance); own read: model bias; we priced this side at 45%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+| 3905 | Brook Lopez ra under 7.5 | 9.0 | 0.5261 (Low) | pass | model 59%, market 55% | correlated | correlated | same game script as #3884 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 3906 | Austin Reaves ast under 4.5 | 6.0 | 0.5212 (Low) | pass | model 62%, market 52% | correlated | role/lineup | same game script as #3860 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 3909 | Darius Acuff Jr. pr under 28.5 | 37.0 | 0.5152 (Low) | pass | model 54%, market 50% | correlated | variance | same game script as #3893 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 3911 | Jaden McDaniels ast over 3.5 | 2.0 | 0.5081 (Low) | pass | model 63%, market 51% | correlated | role/lineup | same game script as #3893 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 3917 | Jake DeBrusk nhl_sog over 2.0 | 1.0 | 0.5843 (Medium) | pass | model 61%, market 60% | variance | variance | root leg of a 6-leg script loss: #3917, #3918, #3920, #3921, #3922, #3924; logged as a PASS: no money on it; reviewed for calibration |
+| 3918 | Casey Mittelstadt nhl_points over 0.5 | 0.0 | 0.6176 (Medium) | lean | model 55%, market 55% | correlated | variance | same game script as #3917 (variance); own read: variance; closest possible loss (missed by the minimum) |
+| 3920 | Charlie McAvoy nhl_assists under 0.5 | 1.0 | 0.3499 (Low) | pass | model 47% (against), market 43% (against) | correlated | variance | same game script as #3917 (variance); own read: variance; we priced this side at 35%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 3921 | Drew O'Connor nhl_sog under 1.5 | 2.0 | 0.5497 (Low) | pass | model 61%, market 51% | correlated | role/lineup | same game script as #3917 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 3922 | Pavel Zacha nhl_pm under 0.5 | 1.0 | 0.6027 (Low) | pass | model 57% | correlated | variance | same game script as #3917 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 3924 | Elias Lindholm nhl_fow over 11.0 | 3.0 | 0.5143 (Low) | pass | model 67% | correlated | role/lineup | same game script as #3917 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+
+Lessons:
+- #3849: D. White 14-5-5 = 24 in 27 min (28.3 projected) in a 21-point BOS loss. Minutes held. Variance.
+- #3850: Champagnie played 30 min vs 25.4 projected and grabbed 10 rebounds (14-10-0 = 24): minutes +4.6 on an under.
+- #3851: Harper 21 pts on 3-of-5 threes in 27 min (24.9 projected) off the bench. Mostly rate. Variance.
+- #3852: Same D. White game as #3849 (14 pts vs 12.5).
+- #3854: Queta 12 pts in only 21 min (26.1 projected). Fewer minutes, efficient. Variance.
+- #3855: Same Champagnie game as #3850 (14 pts vs 9.5).
+- #3856: Hauser (model list, top Medium) played 27 min vs 22.6 projected and scored 8 vs 7.0 on 2-of-6 threes: minutes +4.4 in a 21-point loss tipped it.
+- #3857: Castle 9 assists in 31 min (28.1 projected). Rate, not volume. Variance.
+- #3858: P. George 1-of-5 from three in 26 min on the over. Variance.
+- #3860: Wells (model list) 13-4-1 = 18 in 27 min (23.1 projected): +3.9 min helped, mostly a normal night. Variance.
+- #3866: K. Murray played 33 min vs 22.4 projected (3 assists vs 1.5): minutes +10.6 on an under.
+- #3868: K. George played 39 min vs 31.0 projected and made 7 of 12 threes (32 pts): minutes +8 on an under.
+- #3870: Jalen Green 15 pts vs 14.5 in 24 min (27.5 projected): missed by half a point on fewer minutes. Variance.
+- #3874: Javonte Green played 18 min vs 26.1 projected on an over (9 + 1 = 10): minutes -8.
+- #3876: Brunson played 31 min vs 35.9 projected in NY's 24-point loss, 2 rebounds on the over: blowout minutes.
+- #3877: Flemings 2 rebounds in 30 min (24.7 projected) on the over. Got the minutes, not the boards. Variance.
+- #3881: Holiday 2-of-9 from three on the over. Attempts there, makes not. Variance.
+- #3882: Murphy III played 35 min vs 26.5 projected (30 pts, 3 ast vs 2.5): minutes +8.5 on an under.
+- #3883: Walter played 36 min vs 30.8 projected (15 pts vs 13.5): minutes +5.2 on an under.
+- #3884: Lopez played 28 min vs 23.3 projected (14-6-3 = 23): minutes +4.7 on an under.
+- #3885: Dunn (model list) 9 pts in 21 min (21.1 projected), 4-of-5 shooting. Minutes held, efficient night. Variance.
+- #3890: Wagler 4-2-4 = 10 in 19 min on the over, priced at 41%. Variance.
+- #3891: Same K. Murray game as #3866 (15 pts + 3 ast = 18): history-list leg, same minutes cause.
+- #3893: Hyland 4 rebounds in 24 min (25.1 projected), priced at 46%. Variance.
+- #3894: Henderson played 34 min vs 29.4 projected off the bench (20-5-4 = 29): minutes +4.6 on an under.
+- #3896: Draymond 6 + 5 = 11 vs 10.5 in 26 min (23.1 projected): missed by half a point. Variance.
+- #3897: Z. Williams 5 pts + 0 ast in 20 min (18.6 projected) on the over. Variance.
+- #3898: Dosunmu 6 reb + 6 ast = 12 in 38 min (35.1 projected), priced at 45%. Variance.
+- #3905: Same Lopez game as #3884 (6 reb + 3 ast = 9): likely-list leg, same minutes cause.
+- #3906: Reaves played 37 min vs 28.9 projected (6 ast vs 4.5): minutes +8.1. The L28 WARN (projected 30 vs 35 in last 5) was right.
+- #3909: Acuff 31 pts + 6 reb = 37 in 38 min (35.7 projected). Minutes held, big scoring night. Variance.
+- #3911: McDaniels played 29 min vs 35.4 projected in MIN's 18-point win, 2 assists on the over: blowout minutes.
+- #3917: DeBrusk 1 shot in 19:18 with 7:20 on the power play (17.4 projected) on the over. Variance.
+- #3918: Mittelstadt (model list, Medium) 3 shots, 0 points in 17:59 (16.4 projected) in a 4-3 win. Variance.
+- #3920: McAvoy 1 assist on the under side priced at 35% (the published over 0.5 assists won). Variance.
+- #3921: O'Connor played 19:37 vs 15.3 projected with 4:26 on the power play, 2 shots vs 1.5: ice time +4.3 on an under.
+- #3922: Zacha +1 (a goal and an assist) in a 4-3 BOS win. Variance.
+- #3924: Lindholm played only 5:37 (18.6 projected) and took 4 faceoffs on an over 11: left the game early.
+
+Detail from the feeds:
+- #3917 Jake DeBrusk: error=HTTPError
+- #3918 Casey Mittelstadt: error=HTTPError
+- #3920 Charlie McAvoy: error=HTTPError
+- #3921 Drew O'Connor: error=HTTPError
+- #3922 Pavel Zacha: error=HTTPError
+- #3924 Elias Lindholm: error=HTTPError
+
 ## 2026-11-28: 55 losses from 18 independent causes
 
 | # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |
