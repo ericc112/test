@@ -350,5 +350,37 @@
 "p_market": 0.6189,
 "p_shadow": 0.5818,
 "logged": "2026-11-30T21:08Z"
+},
+"ATP-2026-12-01-tobon-f2488-osorio-7eecf": {
+"tour": "ATP",
+"a": "Miguel Tobon",
+"b": "Juan Sebastian Osorio",
+"a_te": "Tobon M.",
+"b_te": "Osorio J.",
+"slugs": [
+"tobon-f2488",
+"osorio-7eecf"
+],
+"start": "2026-12-01T20:25:00+01:00",
+"p_ratings": 0.5135,
+"p_market": 0.7937,
+"p_shadow": 0.5538,
+"logged": "2026-12-01T21:07Z"
+},
+"ATP-2026-12-01-marcondes-fancutt": {
+"tour": "ATP",
+"a": "Igor Marcondes",
+"b": "Thomas Fancutt",
+"a_te": "Marcondes I.",
+"b_te": "Fancutt T.",
+"slugs": [
+"marcondes",
+"fancutt"
+],
+"start": "2026-12-01T19:10:00+01:00",
+"p_ratings": 0.7174,
+"p_market": 0.7778,
+"p_shadow": 0.8214,
+"logged": "2026-12-01T21:07Z"
 }
 }
