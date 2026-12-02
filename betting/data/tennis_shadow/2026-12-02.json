@@ -254,5 +254,21 @@
 "p_market": 0.6715,
 "p_shadow": 0.5977,
 "logged": "2026-12-01T21:07Z"
+},
+"ATP-2026-12-02-jarry-monzon-8e6ef": {
+"tour": "ATP",
+"a": "Nicolas Jarry",
+"b": "Ignacio Monzon",
+"a_te": "Jarry N.",
+"b_te": "Monzon I.",
+"slugs": [
+"jarry",
+"monzon-8e6ef"
+],
+"start": "2026-12-02T21:15:00+01:00",
+"p_ratings": 0.7764,
+"p_market": 0.8876,
+"p_shadow": 0.8303,
+"logged": "2026-12-02T21:11Z"
 }
 }
