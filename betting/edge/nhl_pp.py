@@ -499,10 +499,17 @@ def per_game_cap(rows: list[dict], top: int) -> int:
     return 1 if g >= top else min(3, -(-top // max(g, 1)))
 
 
+def _same_pm(r: dict, out: list[dict]) -> bool:
+    """A second plus/minus leg on the same team and side in one game (LESSONS L37): teammates' plus/minus moves
+    together (one 3-0 shutout sank eight Washington unders on 2026-12-01), so the list keeps one of them."""
+    return r.get("stat_key") == "pm" and any(o.get("stat_key") == "pm" and o["script"] == r["script"] and o.get("team") == r.get("team")
+                                             and o["side"] == r["side"] for o in out)
+
+
 def _take(cand: list[dict], top: int, per_game: int, accept=None) -> list[dict]:
     seen, out = collections.Counter(), []
     for r in cand:
-        if seen[r["script"]] >= per_game or any(o["player"] == r["player"] for o in out if o["script"] == r["script"]):
+        if seen[r["script"]] >= per_game or any(o["player"] == r["player"] for o in out if o["script"] == r["script"]) or _same_pm(r, out):
             continue
         if accept and not accept(r):
             continue

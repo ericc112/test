@@ -214,3 +214,8 @@ Prompted by the user after OKC @ MEM ("why did the simulation have MEM winning..
 - Evidence (shadow log, one row per match, 2026-11-11..27, 16 days, 415 graded ATP matches): log loss 0.6382 vs 0.6436 for the ratings; calibration gap (weighted by confidence band) 2.7 pts vs 5.7 pts (said 63.0% / won 63.1%; ratings said 58.9% / won 64.6%). Meets the shadow rule (200+ graded or 14 days, better on log loss AND calibration). Caveat: it picks fewer winners outright (63.1% vs 64.6%); the market is still better than both (0.6057, 67.6%).
 - Also: `report` now counts each match once (33 matches had been logged on two days) and reports calibration by band.
 - Rollback: `python -m edge.tennis_winner_factors rollback` (moves it back to shadow; the ratings-only number returns).
+
+## 2026-12-02: NHL lists keep one plus/minus leg per team and side in a game (LESSONS L37)
+- What: list construction only (edge/nhl_pp.py `_same_pm` in `_take`). No probability, label or gate changes.
+- Why: on 2026-12-01 eight Washington plus/minus unders were published together and all lost in one 3-0 shutout.
+- Rollback: remove the `_same_pm(r, out)` condition in `_take`.

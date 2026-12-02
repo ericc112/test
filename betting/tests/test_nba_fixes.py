@@ -467,3 +467,14 @@ class HistoryListLength(unittest.TestCase):
         self.assertEqual(len(one), 2)
         self.assertEqual(len(three), 6)
         self.assertEqual(len({(r["script"], r["player"]) for r in three}), 6)
+
+
+class NhlPlusMinusCluster(unittest.TestCase):
+    """L37: one plus/minus leg per team and side in a game; other stats and the other team are untouched."""
+
+    def test_one_pm_leg_per_team(self):
+        from edge.nhl_pp import _take
+        mk = lambda pl, team, stat="pm", side="under": {"player": pl, "team": team, "stat_key": stat, "side": side, "script": "g1"}
+        cand = [mk("A", "WSH"), mk("B", "WSH"), mk("C", "WSH", "sog"), mk("D", "VAN"), mk("E", "WSH", side="over")]
+        out = _take(cand, None, 99)
+        self.assertEqual([r["player"] for r in out], ["A", "C", "D", "E"])
