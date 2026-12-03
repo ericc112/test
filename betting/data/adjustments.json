@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "blend_prior": {
     "intercept": 0.0,
     "w_model": 0.45,
@@ -105,7 +105,7 @@
     "nba:ra:under": "11 losses tagged 'role/lineup'; hit 53% vs 55% predicted over 169",
     "nba:ast:under": "14 losses tagged 'role/lineup'; hit 54% vs 57% predicted over 217",
     "nba:reb:over": "5 losses tagged 'role/lineup'; hit 54% vs 55% predicted over 127",
-    "nba:pts:under": "14 losses tagged 'role/lineup'; hit 56% vs 56% predicted over 403",
+    "nba:pts:under": "18 losses tagged 'role/lineup'; hit 56% vs 56% predicted over 403",
     "nba:reb:under": "5 losses tagged 'role/lineup'; hit 46% vs 53% predicted over 69",
     "nba:pa:under": "5 losses tagged 'role/lineup'; hit 50% vs 52% predicted over 66"
   },
