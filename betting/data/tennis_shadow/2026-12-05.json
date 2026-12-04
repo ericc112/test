@@ -1,0 +1,146 @@
+{
+"ATP-2026-12-05-gulin-1ef00-borg-0659d": {
+"tour": "ATP",
+"a": "Svyatoslav Gulin",
+"b": "Leo Borg",
+"a_te": "Gulin S.",
+"b_te": "Borg L.",
+"slugs": [
+"gulin-1ef00",
+"borg-0659d"
+],
+"start": "2026-12-05T10:00:00+01:00",
+"p_ratings": 0.6528,
+"p_market": 0.7286,
+"p_shadow": 0.7178,
+"logged": "2026-12-04T21:03Z"
+},
+"ATP-2026-12-05-makk-misolic": {
+"tour": "ATP",
+"a": "Peter Makk",
+"b": "Filip Misolic",
+"a_te": "Makk P.",
+"b_te": "Misolic F.",
+"slugs": [
+"makk",
+"misolic"
+],
+"start": "2026-12-05T11:30:00+01:00",
+"p_ratings": 0.492,
+"p_market": 0.3301,
+"p_shadow": 0.3989,
+"logged": "2026-12-04T21:03Z"
+},
+"ATP-2026-12-05-faurel-53b9f-blancaneaux": {
+"tour": "ATP",
+"a": "Thomas Faurel",
+"b": "Geoffrey Blancaneaux",
+"a_te": "Faurel T.",
+"b_te": "Blancaneaux G.",
+"slugs": [
+"faurel-53b9f",
+"blancaneaux"
+],
+"start": "2026-12-05T11:30:00+01:00",
+"p_ratings": 0.6343,
+"p_market": 0.6067,
+"p_shadow": 0.663,
+"logged": "2026-12-04T21:03Z"
+},
+"ATP-2026-12-05-henning-421d6-sanchez-quilez": {
+"tour": "ATP",
+"a": "Philip Henning",
+"b": "Alejo Sanchez Quilez",
+"a_te": "Henning P.",
+"b_te": "Sanchez Quilez A.",
+"slugs": [
+"henning-421d6",
+"sanchez-quilez"
+],
+"start": "2026-12-05T10:00:00+01:00",
+"p_ratings": 0.5836,
+"p_market": 0.6476,
+"p_shadow": 0.6219,
+"logged": "2026-12-04T21:03Z"
+},
+"ATP-2026-12-05-peniston-krutykh": {
+"tour": "ATP",
+"a": "Ryan Peniston",
+"b": "Oleksii Krutykh",
+"a_te": "Peniston R.",
+"b_te": "Krutykh O.",
+"slugs": [
+"peniston",
+"krutykh"
+],
+"start": "2026-12-05T10:00:00+01:00",
+"p_ratings": 0.605,
+"p_market": 0.5189,
+"p_shadow": 0.6466,
+"logged": "2026-12-04T21:03Z"
+},
+"ATP-2026-12-05-xilas-rottgering": {
+"tour": "ATP",
+"a": "Ioannis Xilas",
+"b": "Mees Rottgering",
+"a_te": "Xilas I.",
+"b_te": "Rottgering M.",
+"slugs": [
+"xilas",
+"rottgering"
+],
+"start": "2026-12-05T10:00:00+01:00",
+"p_ratings": 0.4811,
+"p_market": 0.3912,
+"p_shadow": 0.4313,
+"logged": "2026-12-04T21:03Z"
+},
+"ATP-2026-12-05-raquillet-fomin": {
+"tour": "ATP",
+"a": "Leo Raquillet",
+"b": "Sergey Fomin",
+"a_te": "Raquillet L.",
+"b_te": "Fomin S.",
+"slugs": [
+"raquillet",
+"fomin"
+],
+"start": "2026-12-05T10:00:00+01:00",
+"p_ratings": 0.5062,
+"p_market": 0.4079,
+"p_shadow": 0.5077,
+"logged": "2026-12-04T21:03Z"
+},
+"ATP-2026-12-05-maxted-catry": {
+"tour": "ATP",
+"a": "Lui Maxted",
+"b": "Robin Catry",
+"a_te": "Maxted L.",
+"b_te": "Catry R.",
+"slugs": [
+"maxted",
+"catry"
+],
+"start": "2026-12-05T11:00:00+01:00",
+"p_ratings": 0.5624,
+"p_market": 0.6224,
+"p_shadow": 0.6347,
+"logged": "2026-12-04T21:03Z"
+},
+"ATP-2026-12-05-young-cae75-ivanov-5f3c9": {
+"tour": "ATP",
+"a": "Gavin Young",
+"b": "Ivan Ivanov",
+"a_te": "Young G.",
+"b_te": "Ivanov I.",
+"slugs": [
+"young-cae75",
+"ivanov-5f3c9"
+],
+"start": "2026-12-05T12:30:00+01:00",
+"p_ratings": 0.7502,
+"p_market": 0.5911,
+"p_shadow": 0.7342,
+"logged": "2026-12-04T21:03Z"
+}
+}

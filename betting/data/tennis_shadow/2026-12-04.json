@@ -270,5 +270,21 @@
 "p_market": 0.616,
 "p_shadow": 0.569,
 "logged": "2026-12-03T22:05Z"
+},
+"ATP-2026-12-04-kicker-soto-fec8d": {
+"tour": "ATP",
+"a": "Nicolas Kicker",
+"b": "Matias Soto",
+"a_te": "Kicker N.",
+"b_te": "Soto M.",
+"slugs": [
+"kicker",
+"soto-fec8d"
+],
+"start": "2026-12-04T20:55:00+01:00",
+"p_ratings": 0.5064,
+"p_market": 0.5796,
+"p_shadow": 0.5632,
+"logged": "2026-12-04T21:03Z"
 }
 }
