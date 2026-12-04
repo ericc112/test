@@ -1,0 +1,242 @@
+{
+"ATP-2026-12-03-mena-99e7a-claverie": {
+"tour": "ATP",
+"a": "Facundo Mena",
+"b": "Lorenzo Claverie",
+"a_te": "Mena F.",
+"b_te": "Claverie L.",
+"slugs": [
+"mena-99e7a",
+"claverie"
+],
+"start": "2026-12-03T16:00:00+01:00",
+"p_ratings": 0.5412,
+"p_market": 0.6393,
+"p_shadow": 0.5476,
+"logged": "2026-12-02T21:11Z"
+},
+"ATP-2026-12-03-gomez-e101b-barranco-cosano": {
+"tour": "ATP",
+"a": "Federico Agustin Gomez",
+"b": "Javier Barranco Cosano",
+"a_te": "Gomez F.",
+"b_te": "Barranco Cosano J.",
+"slugs": [
+"gomez-e101b",
+"barranco-cosano"
+],
+"start": "2026-12-03T16:00:00+01:00",
+"p_ratings": 0.5446,
+"p_market": 0.6569,
+"p_shadow": 0.585,
+"logged": "2026-12-02T21:11Z"
+},
+"ATP-2026-12-03-nefve-soto-fec8d": {
+"tour": "ATP",
+"a": "Axel Nefve",
+"b": "Matias Soto",
+"a_te": "Nefve A.",
+"b_te": "Soto M.",
+"slugs": [
+"nefve",
+"soto-fec8d"
+],
+"start": "2026-12-03T19:30:00+01:00",
+"p_ratings": 0.466,
+"p_market": 0.3856,
+"p_shadow": 0.5576,
+"logged": "2026-12-02T21:11Z"
+},
+"ATP-2026-12-03-binda-makk": {
+"tour": "ATP",
+"a": "Alexander Binda",
+"b": "Peter Makk",
+"a_te": "Binda A.",
+"b_te": "Makk P.",
+"slugs": [
+"binda",
+"makk"
+],
+"start": "2026-12-03T10:00:00+01:00",
+"p_ratings": 0.4106,
+"p_market": 0.2953,
+"p_shadow": 0.4203,
+"logged": "2026-12-02T21:11Z"
+},
+"ATP-2026-12-03-hussey-d2863-borg-0659d": {
+"tour": "ATP",
+"a": "Giles Hussey",
+"b": "Leo Borg",
+"a_te": "Hussey G.",
+"b_te": "Borg L.",
+"slugs": [
+"hussey-d2863",
+"borg-0659d"
+],
+"start": "2026-12-03T11:30:00+01:00",
+"p_ratings": 0.6295,
+"p_market": 0.704,
+"p_shadow": 0.6856,
+"logged": "2026-12-02T21:11Z"
+},
+"ATP-2026-12-03-blancaneaux-planinsek": {
+"tour": "ATP",
+"a": "Geoffrey Blancaneaux",
+"b": "Filip Jeff Planinsek",
+"a_te": "Blancaneaux G.",
+"b_te": "Planinsek F.",
+"slugs": [
+"blancaneaux",
+"planinsek"
+],
+"start": "2026-12-03T09:30:00+01:00",
+"p_ratings": 0.5494,
+"p_market": 0.5653,
+"p_shadow": 0.5589,
+"logged": "2026-12-02T21:11Z"
+},
+"ATP-2026-12-03-sanchez-martinez-d06a8-rincon-d1dab": {
+"tour": "ATP",
+"a": "Benito Sanchez Martinez",
+"b": "Daniel Rincon",
+"a_te": "Sanchez Martinez B.",
+"b_te": "Rincon D.",
+"slugs": [
+"sanchez-martinez-d06a8",
+"rincon-d1dab"
+],
+"start": "2026-12-03T11:00:00+01:00",
+"p_ratings": 0.5275,
+"p_market": 0.3548,
+"p_shadow": 0.4762,
+"logged": "2026-12-02T21:11Z"
+},
+"ATP-2026-12-03-efstathiou-a23e0-jones-de732": {
+"tour": "ATP",
+"a": "Melios Efstathiou",
+"b": "Maximus Jones",
+"a_te": "Efstathiou M.",
+"b_te": "Jones M.",
+"slugs": [
+"efstathiou-a23e0",
+"jones-de732"
+],
+"start": "2026-12-03T09:00:00+01:00",
+"p_ratings": 0.5118,
+"p_market": 0.4093,
+"p_shadow": 0.5543,
+"logged": "2026-12-02T21:11Z"
+},
+"ATP-2026-12-03-peniston-tsitsipas-557e1": {
+"tour": "ATP",
+"a": "Ryan Peniston",
+"b": "Pavlos Tsitsipas",
+"a_te": "Peniston R.",
+"b_te": "Tsitsipas P.",
+"slugs": [
+"peniston",
+"tsitsipas-557e1"
+],
+"start": "2026-12-03T10:30:00+01:00",
+"p_ratings": 0.7022,
+"p_market": 0.8737,
+"p_shadow": 0.74,
+"logged": "2026-12-02T21:11Z"
+},
+"ATP-2026-12-03-krutykh-vasilev-518d3": {
+"tour": "ATP",
+"a": "Oleksii Krutykh",
+"b": "Alexander Vasilev",
+"a_te": "Krutykh O.",
+"b_te": "Vasilev A.",
+"slugs": [
+"krutykh",
+"vasilev-518d3"
+],
+"start": "2026-12-03T10:30:00+01:00",
+"p_ratings": 0.5658,
+"p_market": 0.7613,
+"p_shadow": 0.5036,
+"logged": "2026-12-02T21:11Z"
+},
+"ATP-2026-12-03-miyoshi-1fb72-young-cae75": {
+"tour": "ATP",
+"a": "Kenta Miyoshi",
+"b": "Gavin Young",
+"a_te": "Miyoshi K.",
+"b_te": "Young G.",
+"slugs": [
+"miyoshi-1fb72",
+"young-cae75"
+],
+"start": "2026-12-03T11:00:00+01:00",
+"p_ratings": 0.5526,
+"p_market": 0.5027,
+"p_shadow": 0.5304,
+"logged": "2026-12-02T21:11Z"
+},
+"ATP-2026-12-03-maxted-ursu-62e97": {
+"tour": "ATP",
+"a": "Lui Maxted",
+"b": "Vadym Ursu",
+"a_te": "Maxted L.",
+"b_te": "Ursu V.",
+"slugs": [
+"maxted",
+"ursu-62e97"
+],
+"start": "2026-12-03T12:30:00+01:00",
+"p_ratings": 0.5958,
+"p_market": 0.751,
+"p_shadow": 0.5837,
+"logged": "2026-12-02T21:11Z"
+},
+"ATP-2026-12-03-siniakov-donald-1f277": {
+"tour": "ATP",
+"a": "Daniel Siniakov",
+"b": "Matthew William Donald",
+"a_te": "Siniakov D.",
+"b_te": "Donald M.",
+"slugs": [
+"siniakov",
+"donald-1f277"
+],
+"start": "2026-12-03T12:30:00+01:00",
+"p_ratings": 0.4497,
+"p_market": 0.3662,
+"p_shadow": 0.2821,
+"logged": "2026-12-02T21:11Z"
+},
+"ATP-2026-12-03-carboni-ecd4c-iannaccone": {
+"tour": "ATP",
+"a": "Lorenzo Carboni",
+"b": "Federico Iannaccone",
+"a_te": "Carboni L.",
+"b_te": "Iannaccone F.",
+"slugs": [
+"carboni-ecd4c",
+"iannaccone"
+],
+"start": "2026-12-03T09:30:00+01:00",
+"p_ratings": 0.4689,
+"p_market": 0.4878,
+"p_shadow": 0.4339,
+"logged": "2026-12-02T21:11Z"
+},
+"ATP-2026-12-03-potenza-lagutin-d90ac": {
+"tour": "ATP",
+"a": "Luca Potenza",
+"b": "Pavel Lagutin",
+"a_te": "Potenza L.",
+"b_te": "Lagutin P.",
+"slugs": [
+"potenza",
+"lagutin-d90ac"
+],
+"start": "2026-12-03T09:30:00+01:00",
+"p_ratings": 0.5466,
+"p_market": 0.305,
+"p_shadow": 0.582,
+"logged": "2026-12-02T21:11Z"
+}
+}
