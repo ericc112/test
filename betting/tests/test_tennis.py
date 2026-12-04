@@ -18,6 +18,16 @@ class Score(unittest.TestCase):
     def test_unparseable(self):
         self.assertIsNone(T.parse_score("W/O"))
 
+    def test_unplayed_match_stays_pending(self):
+        # Tennis Abstract lists a scheduled match with an empty score: that is pending, not a void (Dec 3, #4322)
+        from unittest import mock
+        from edge import grade
+        row = {"date": "2026-11-30", "won": False, "opp_slug": "B", "score": ""}
+        with mock.patch.object(T, "player_by_slug", return_value={"x": 1}), mock.patch.object(T, "_player_row", return_value=row):
+            self.assertEqual(grade.tennis_value("A-B-2026-12-04", "A", "tennis_games", {}), ("pending", None))
+            row["score"] = "W/O"
+            self.assertEqual(grade.tennis_value("A-B-2026-12-04", "A", "tennis_games", {}), ("void", None))
+
 
 class Simulator(unittest.TestCase):
     def test_hold_rate_matches_closed_form(self):

@@ -264,7 +264,7 @@ def tennis_value(event_id: str, player_id: str, market: str, cache: dict):
     if not p:
         return "pending", None
     row = T._player_row(p, opp, d)
-    if not row:
+    if not row or not (row.get("score") or "").strip():   # listed without a score: not played yet (W/O and RET carry text)
         return "pending", None
     sc = T.parse_score(row["score"])
     if not sc:
