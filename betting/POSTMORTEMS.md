@@ -2,6 +2,61 @@
 
 Every graded loss is examined here, including passes and Low-confidence legs. `python -m edge review` writes the diagnosis; `python -m edge tag ID "tag" --lesson "..."` confirms the cause. Tags: `variance`, `opportunity`, `correlated`, `role/lineup`, `model bias`, `market info`, `stale line`, `data error`, `format misread`.
 
+## 2026-12-04: 18 losses from 8 independent causes
+
+| # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| 4328 | VJ Edgecombe ast under 4.5 | 6.0 | 0.5458 (Medium) | pass | model 65%, market 55% | variance | role/lineup | root leg of a 2-leg script loss: #4328, #4338; logged as a PASS: no money on it; reviewed for calibration |
+| 4333 | P.J. Washington pts under 13.5 | 18.0 | 0.5457 (Medium) | pass | model 65%, market 55% | variance | role/lineup | root leg of a 5-leg script loss: #4333, #4334, #4337, #4342, #4343; logged as a PASS: no money on it; reviewed for calibration |
+| 4334 | De'Aaron Fox pts under 12.5 | 19.0 | 0.5409 (Medium) | pass | model 57%, market 50% (against) | correlated | role/lineup | same game script as #4333 (variance); own read: model bias; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+| 4337 | Daniel Gafford pts under 7.5 | 32.0 | 0.5818 (Low) | pass | model 44% (against), market 58% | correlated | role/lineup | same game script as #4333 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4338 | Dominick Barlow pra over 16.5 | 13.0 | 0.3556 (Low) | pass | model 20% (against), market 51% | correlated | variance | same game script as #4328 (variance); own read: variance; we priced this side at 36%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration |
+| 4342 | Keldon Johnson pra over 14.5 | 14.0 | 0.3866 (Low) | pass | model 48% (against), market 47% (against) | correlated | variance | same game script as #4333 (variance); own read: variance; we priced this side at 39%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4343 | Daniel Gafford ra under 8.5 | 16.0 | 0.5033 (Low) | pass | model 60%, market 51% | correlated | correlated | same game script as #4333 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4352 | Ivan Demidov nhl_points over 0.5 | 0.0 | 0.5661 (Low) | pass | model 46% (against) | variance | role/lineup | root leg of a 3-leg script loss: #4352, #4374, #4375; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4357 | Ian Moore nhl_sog over 1.5 | 0.0 | 0.5346 (Low) | pass | model 57%, market 53% | variance | variance | root leg of a 2-leg script loss: #4357, #4361; logged as a PASS: no money on it; reviewed for calibration |
+| 4358 | Marco Rossi nhl_points under 0.5 | 1.0 | 0.4599 (Low) | pass | model 56%, market 47% (against) | model bias | variance | root leg of a 2-leg script loss: #4358, #4365; we priced this side at 46%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+| 4361 | Troy Terry nhl_points under 0.5 | 1.0 | 0.4861 (Low) | pass | model 61%, market 49% (against) | correlated | variance | same game script as #4357 (variance); own read: model bias; we priced this side at 49%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+| 4362 | Philip Broberg nhl_pm under 0.5 | 2.0 | 0.5667 (Low) | pass | model 56% | variance | variance | logged as a PASS: no money on it; reviewed for calibration |
+| 4363 | Mathew Barzal nhl_assists under 0.5 | 1.0 | 0.4004 (Low) | pass | model 59%, market 48% (against) | model bias | variance | root leg of a 2-leg script loss: #4363, #4369; we priced this side at 40%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+| 4365 | Owen Power nhl_pm under 0.5 | 2.0 | 0.5705 (Low) | pass | model 58% | correlated | variance | same game script as #4358 (model bias); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4369 | Simon Holmstrom nhl_points over 0.5 | 0.0 | 0.5795 (Low) | pass | model 52%, market 50% | correlated | variance | same game script as #4363 (model bias); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4374 | Aleksander Barkov nhl_points under 0.5 | 1.0 | 0.5012 (Low) | pass | model 63% | correlated | variance | same game script as #4352 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4375 | Matthew Tkachuk nhl_assists over 0.5 | 0.0 | 0.5162 (Low) | pass | model 44% (against) | correlated | variance | same game script as #4352 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4381 | Shuai Zhang tennis_first_set under 9.5 | 12.0 | 0.5995 (Low) | pass | model 60% | variance | variance | logged as a PASS: no money on it; reviewed for calibration |
+
+Lessons:
+- #4328: 36 min vs 28.0 projected (+8), 6 assists: minutes above projection on an under (L36)
+- #4333: 39 min vs 26.1 projected (+12.9), 18 pts on 4-9 from three in a 129-122 game: minutes above projection on an under (L36)
+- #4334: 34 min vs 25.8 projected (+8.2), 19-10-13 with 6-8 FT: minutes above projection on an under (L36)
+- #4337: 33 min vs 23.0 projected (+10) and 32 pts on 12-17 (3-3 from three): minutes alone flip it at his projected rate (L36), shooting did the rest
+- #4338: 25 min vs 14.7 projected (+10) and still 8-5-0 = 13 on a 16.5 line: rate well below; priced at 36% for this side
+- #4342: 21 min vs 19.9, 8-5-1 = 14 on a 14.5 line: missed by half a point; priced at 39% for this side
+- #4343: same box as #4337 Gafford points under: 33 min vs 23 projected, 11 reb + 5 ast
+- #4352: 13:30 TOI vs 19.0 projected (-5.5, 10:45 at even strength), 0 shots: an over that lost its ice time
+- #4357: 17:28 TOI vs 18.7, 0 shots on net (1 missed) in ANA's 7-4 win: shot rate, nothing to change
+- #4358: 1 goal on 3 shots in a 6-4 game: priced at 46% for this side, nothing to change
+- #4361: 1 goal on 13:55 TOI vs 15.0 in ANA's 7-4 win: 11-goal game, priced at 49% for this side
+- #4362: +2 with an assist as STL won 3-0; both Broberg sides were priced above 50% (over 58.7%, under 56.7%): the learned per-side corrections don't make the two sides sum to 1, a fix to test in shadow
+- #4363: 1 assist (and a goal) on 4:10 of power play: priced at 40% for this side, nothing to change
+- #4365: +2 with 1 goal and 2 assists as BUF won 6-4: 10-goal game, nothing to change
+- #4369: 0 points on 15:30 TOI vs 18.1 as NYI scored 2: low-scoring game
+- #4374: 1 assist on 22:09 TOI: priced at 50%, nothing to change
+- #4375: 0 assists on 16:59 TOI vs 17.7 as FLA scored 2: low-scoring game
+- #4381: first set 7-5 (12 games) on a 9.5 line: the simulation's low holds (57% and 63%) didn't show in set one; 1 graded tennis first-set leg, nothing to change
+
+Detail from the feeds:
+- #4352 Ivan Demidov: error=HTTPError
+- #4357 Ian Moore: error=HTTPError
+- #4358 Marco Rossi: error=HTTPError
+- #4361 Troy Terry: error=HTTPError
+- #4362 Philip Broberg: error=HTTPError
+- #4363 Mathew Barzal: error=HTTPError
+- #4365 Owen Power: error=HTTPError
+- #4369 Simon Holmstrom: error=HTTPError
+- #4374 Aleksander Barkov: error=HTTPError
+- #4375 Matthew Tkachuk: error=HTTPError
+
 ## 2026-12-03: 29 losses from 12 independent causes
 
 | # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |
