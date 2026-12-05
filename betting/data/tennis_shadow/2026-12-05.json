@@ -142,5 +142,37 @@
 "p_market": 0.5911,
 "p_shadow": 0.7342,
 "logged": "2026-12-04T21:03Z"
+},
+"ATP-2026-12-05-aboian-f7ddc-mena-99e7a": {
+"tour": "ATP",
+"a": "Valerio Aboian",
+"b": "Facundo Mena",
+"a_te": "Aboian V.",
+"b_te": "Mena F.",
+"slugs": [
+"aboian-f7ddc",
+"mena-99e7a"
+],
+"start": "2026-12-05T19:05:00+01:00",
+"p_ratings": 0.4754,
+"p_market": 0.363,
+"p_shadow": 0.487,
+"logged": "2026-12-05T21:00Z"
+},
+"ATP-2026-12-05-zarate-fab15-kicker": {
+"tour": "ATP",
+"a": "Carlos Maria Zarate",
+"b": "Nicolas Kicker",
+"a_te": "Zarate C.",
+"b_te": "Kicker N.",
+"slugs": [
+"zarate-fab15",
+"kicker"
+],
+"start": "2026-12-05T19:10:00+01:00",
+"p_ratings": 0.4625,
+"p_market": 0.3623,
+"p_shadow": 0.512,
+"logged": "2026-12-05T21:00Z"
 }
 }

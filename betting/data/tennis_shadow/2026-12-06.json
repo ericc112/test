@@ -1,0 +1,130 @@
+{
+"ATP-2026-12-06-gulin-1ef00-misolic": {
+"tour": "ATP",
+"a": "Svyatoslav Gulin",
+"b": "Filip Misolic",
+"a_te": "Gulin S.",
+"b_te": "Misolic F.",
+"slugs": [
+"gulin-1ef00",
+"misolic"
+],
+"start": "2026-12-06T11:00:00+01:00",
+"p_ratings": 0.4948,
+"p_market": 0.3797,
+"p_shadow": 0.4636,
+"logged": "2026-12-05T21:00Z"
+},
+"ATP-2026-12-06-peniston-rottgering": {
+"tour": "ATP",
+"a": "Ryan Peniston",
+"b": "Mees Rottgering",
+"a_te": "Peniston R.",
+"b_te": "Rottgering M.",
+"slugs": [
+"peniston",
+"rottgering"
+],
+"start": "2026-12-06T10:00:00+01:00",
+"p_ratings": 0.489,
+"p_market": 0.305,
+"p_shadow": 0.4331,
+"logged": "2026-12-05T21:00Z"
+},
+"ATP-2026-12-06-young-cae75-maxted": {
+"tour": "ATP",
+"a": "Gavin Young",
+"b": "Lui Maxted",
+"a_te": "Young G.",
+"b_te": "Maxted L.",
+"slugs": [
+"young-cae75",
+"maxted"
+],
+"start": "2026-12-06T11:00:00+01:00",
+"p_ratings": 0.5696,
+"p_market": 0.4731,
+"p_shadow": 0.5832,
+"logged": "2026-12-05T21:00Z"
+},
+"ATP-2026-12-06-fritz-f1aa7-shapovalov": {
+"tour": "ATP",
+"a": "Taylor Fritz",
+"b": "Denis Shapovalov",
+"a_te": "Fritz T.",
+"b_te": "Shapovalov D.",
+"slugs": [
+"fritz-f1aa7",
+"shapovalov"
+],
+"start": "2026-12-06T01:30:00+01:00",
+"p_ratings": 0.6464,
+"p_market": 0.5911,
+"p_shadow": 0.6948,
+"logged": "2026-12-05T21:00Z"
+},
+"ATP-2026-12-06-zheng-c91db-diallo-dd116": {
+"tour": "ATP",
+"a": "Michael Zheng",
+"b": "Gabriel Diallo",
+"a_te": "Zheng M.",
+"b_te": "Diallo G.",
+"slugs": [
+"zheng-c91db",
+"diallo-dd116"
+],
+"start": "2026-12-06T03:00:00+01:00",
+"p_ratings": 0.4885,
+"p_market": 0.4987,
+"p_shadow": 0.4537,
+"logged": "2026-12-05T21:00Z"
+},
+"ATP-2026-12-06-nakashima-68876-shapovalov": {
+"tour": "ATP",
+"a": "Brandon Nakashima",
+"b": "Denis Shapovalov",
+"a_te": "Nakashima B.",
+"b_te": "Shapovalov D.",
+"slugs": [
+"nakashima-68876",
+"shapovalov"
+],
+"start": "2026-12-06T22:00:00+01:00",
+"p_ratings": 0.5105,
+"p_market": null,
+"p_shadow": 0.5414,
+"logged": "2026-12-05T21:00Z"
+},
+"ATP-2026-12-06-heck-jones-f1b9c": {
+"tour": "ATP",
+"a": "Hunter Heck",
+"b": "Ben Jones",
+"a_te": "Heck H.",
+"b_te": "Jones B.",
+"slugs": [
+"heck",
+"jones-f1b9c"
+],
+"start": "2026-12-06T13:00:00+01:00",
+"p_ratings": 0.5583,
+"p_market": null,
+"p_shadow": 0.5887,
+"logged": "2026-12-05T21:00Z"
+},
+"ATP-2026-12-06-catry-sels": {
+"tour": "ATP",
+"a": "Robin Catry",
+"b": "Jelle Sels",
+"a_te": "Catry R.",
+"b_te": "Sels J.",
+"slugs": [
+"catry",
+"sels"
+],
+"start": "2026-12-06T15:30:00+01:00",
+"p_ratings": 0.6001,
+"p_market": 0.6923,
+"p_shadow": 0.4494,
+"logged": "2026-12-05T21:00Z"
+}
+}
