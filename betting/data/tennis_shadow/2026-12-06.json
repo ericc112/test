@@ -89,11 +89,11 @@
 "nakashima-68876",
 "shapovalov"
 ],
-"start": "2026-12-06T22:00:00+01:00",
+"start": "2026-12-06T23:40:00+01:00",
 "p_ratings": 0.5105,
-"p_market": null,
+"p_market": 0.527,
 "p_shadow": 0.5414,
-"logged": "2026-12-05T21:00Z"
+"logged": "2026-12-06T21:01Z"
 },
 "ATP-2026-12-06-heck-jones-f1b9c": {
 "tour": "ATP",
@@ -126,5 +126,21 @@
 "p_market": 0.6923,
 "p_shadow": 0.4494,
 "logged": "2026-12-05T21:00Z"
+},
+"ATP-2026-12-06-aboian-f7ddc-kozlov": {
+"tour": "ATP",
+"a": "Valerio Aboian",
+"b": "Stefan Kozlov",
+"a_te": "Aboian V.",
+"b_te": "Kozlov S.",
+"slugs": [
+"aboian-f7ddc",
+"kozlov"
+],
+"start": "2026-12-06T20:10:00+01:00",
+"p_ratings": 0.3535,
+"p_market": 0.3621,
+"p_shadow": 0.3363,
+"logged": "2026-12-06T21:01Z"
 }
 }
