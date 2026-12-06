@@ -2,7 +2,100 @@
 
 Every graded loss is examined here, including passes and Low-confidence legs. `python -m edge review` writes the diagnosis; `python -m edge tag ID "tag" --lesson "..."` confirms the cause. Tags: `variance`, `opportunity`, `correlated`, `role/lineup`, `model bias`, `market info`, `stale line`, `data error`, `format misread`.
 
-## 2026-12-04: 18 losses from 8 independent causes
+## 2026-12-05: 33 losses from 9 independent causes
+
+| # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| 4382 | Ausar Thompson pra under 23.5 | 41.0 | 0.5479 (Medium) | pass | model 52%, market 52% | variance | role/lineup | root leg of a 7-leg script loss: #4382, #4383, #4384, #4385, #4387, #4389, #4403; logged as a PASS: no money on it; reviewed for calibration |
+| 4383 | Paul George pr under 22.5 | 26.0 | 0.5421 (Medium) | pass | model 55%, market 50% (against) | correlated | role/lineup | same game script as #4382 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4384 | Isaiah Joe pra under 21.5 | 22.0 | 0.5459 (Medium) | pass | model 52%, market 52% | correlated | variance | same game script as #4382 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4385 | Payton Pritchard pra under 19.5 | 29.0 | 0.555 (Medium) | pass | model 54%, market 53% | correlated | role/lineup | same game script as #4382 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4387 | Payton Pritchard pts under 12.5 | 23.0 | 0.5625 (Medium) | pass | model 55%, market 53% | correlated | correlated | same game script as #4382 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4389 | Ausar Thompson pts under 10.5 | 18.0 | 0.5632 (Medium) | lean | model 55%, market 53% | correlated | role/lineup | same game script as #4382 (variance); own read: variance |
+| 4395 | Isaiah Stewart pr under 13.5 | 20.0 | 0.552 (Medium) | pass | model 52%, market 52% | variance | variance | root leg of a 8-leg script loss: #4395, #4396, #4397, #4398, #4399, #4400, #4402, #4407; logged as a PASS: no money on it; reviewed for calibration |
+| 4396 | Cam Spencer pts under 12.5 | 24.0 | 0.5446 (Medium) | pass | model 55%, market 51% | correlated | role/lineup | same game script as #4395 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4397 | Kris Murray pra under 12.5 | 20.0 | 0.5454 (Medium) | pass | model 50%, market 52% | correlated | variance | same game script as #4395 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4398 | Kris Murray pr under 11.5 | 16.0 | 0.5542 (Medium) | pass | model 57%, market 51% | correlated | correlated | same game script as #4395 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4399 | Kris Murray pts under 7.0 | 9.0 | 0.5488 (Medium) | pass | model 57%, market 51% | correlated | variance | same game script as #4395 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4400 | Ja Morant pra under 28.0 | 30.0 | 0.5038 (Low) | pass | model 82%, market 50% | correlated | role/lineup | same game script as #4395 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4402 | Scoot Henderson pr under 17.5 | 18.0 | 0.5481 (Low) | pass | model 48% (against), market 52% | correlated | variance | same game script as #4395 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4403 | Paul Reed pr over 15.5 | 3.0 | 0.4937 (Low) | pass | model 43% (against), market 50% (against) | correlated | role/lineup | same game script as #4382 (variance); own read: variance; we priced this side at 49%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration |
+| 4407 | Toumani Camara pts over 12.0 | 5.0 | 0.5107 (Low) | pass | model 53%, market 54% | correlated | variance | same game script as #4395 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4410 | Gabriel Landeskog nhl_sog under 2.0 | 4.0 | 0.5877 (Medium) | lean | model 61%, market 55% | variance | variance | root leg of a 3-leg script loss: #4410, #4425, #4439 |
+| 4416 | Jake Sanderson nhl_sog under 2.0 | 3.0 | 0.5803 (Medium) | pass | model 66%, market 53% | variance | variance | root leg of a 2-leg script loss: #4416, #4422; logged as a PASS: no money on it; reviewed for calibration |
+| 4417 | Logan Stankoven nhl_points over 0.5 | 0.0 | 0.6119 (Medium) | lean | model 51%, market 54% | variance | variance | root leg of a 4-leg script loss: #4417, #4427, #4429, #4437; closest possible loss (missed by the minimum) |
+| 4420 | Victor Olofsson nhl_points over 0.5 | 0.0 | 0.5935 (Medium) | lean | model 49% (against), market 52% | variance | variance | closest possible loss (missed by the minimum) |
+| 4421 | Arttu Hyry nhl_pm under 0.5 | 1.0 | 0.5681 (Low) | pass | model 61% | variance | variance | root leg of a 4-leg script loss: #4421, #4426, #4435, #4438; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4422 | Gage Goncalves nhl_sog under 1.5 | 3.0 | 0.579 (Low) | pass | model 72%, market 51% | correlated | variance | same game script as #4416 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4424 | Artemi Panarin nhl_sog over 2.5 | 1.0 | 0.5115 (Low) | pass | model 48% (against), market 52% | variance | variance | root leg of a 2-leg script loss: #4424, #4441; logged as a PASS: no money on it; reviewed for calibration |
+| 4425 | Brock Nelson nhl_fow under 8.5 | 12.0 | 0.5185 (Low) | pass | model 49% (against) | correlated | variance | same game script as #4410 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4426 | Brock Boeser nhl_points over 0.5 | 0.0 | 0.6001 (Low) | pass | model 49% (against), market 53% | correlated | variance | same game script as #4421 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4427 | Mark Jankowski nhl_sog over 1.5 | 1.0 | 0.5359 (Low) | pass | model 50%, market 55% | correlated | variance | same game script as #4417 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4429 | Kirill Marchenko nhl_points over 0.5 | 0.0 | 0.5895 (Low) | pass | model 40% (against), market 54% | correlated | variance | same game script as #4417 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4432 | Ryan Hartman nhl_sog under 1.5 | 3.0 | 0.5412 (Low) | pass | model 55%, market 51% | variance | variance | root leg of a 2-leg script loss: #4432, #4433; logged as a PASS: no money on it; reviewed for calibration |
+| 4433 | Kirill Kaprizov nhl_pm over 0.5 | 0.0 | 0.5725 (Low) | pass | model 37% (against) | correlated | variance | same game script as #4432 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4435 | Cole Reinhardt nhl_hits under 3.0 | 5.0 | 0.5964 (Low) | pass | model 69% | correlated | variance | same game script as #4421 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4437 | Jordan Martinook nhl_pm under 0.5 | 1.0 | 0.5697 (Low) | pass | model 62% | correlated | variance | same game script as #4417 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4438 | Roope Hintz nhl_pm under 0.5 | 1.0 | 0.5642 (Low) | pass | model 59% | correlated | variance | same game script as #4421 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4439 | Jaden Schwartz nhl_sog over 1.5 | 1.0 | 0.5423 (Low) | pass | model 54%, market 54% | correlated | variance | same game script as #4410 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4441 | Barrett Hayton nhl_sog over 1.5 | 1.0 | 0.5406 (Low) | pass | model 58%, market 53% | correlated | role/lineup | same game script as #4424 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+
+Lessons:
+- #4382: 35 min vs 27.9 projected (+7.1), 18-13-10 in a 14-point DET loss: minutes above projection on an under (L36)
+- #4383: 34 min vs 28.2 projected (+5.8), 16 pts + 10 reb: minutes alone flip it at his projected rate (L36)
+- #4384: 32 min vs 28.2 (+3.8), 21-1-0 = 22 on a 21.5 line with 5-9 from three: missed by half a point
+- #4385: 33 min off the bench vs 25.5 projected (+7.5), 23 pts on 11-18: minutes above projection on an under (L36)
+- #4387: same box as #4385 Pritchard pts+reb+ast under: 23 pts in 33 min
+- #4389: 35 min vs 27.9 projected (+7.1), 18 pts: at his projected rate the extra minutes alone clear 10.5 (L36); published on the model list
+- #4395: 21 min vs 18.7 (+2.3), 13 pts + 7 reb: rate above projection, nothing to change
+- #4396: 32 min vs 24.6 projected (+7.4), 24 pts with 5-8 from three: minutes above projection on an under (L36), plus shooting
+- #4397: 27 min vs 27.6 projected (on target), 9-7-4 = 20: rate well above projection, nothing to change
+- #4398: same box as #4397 Kris Murray: 9 pts + 7 reb in 27 min
+- #4399: 27 min vs 27.6 (on target), 9 pts on 4-9: rate above projection; the history and usage marks on the published leg were against it
+- #4400: 33 min vs 21.4 projected (+11.6), 26-3-1: the L28 minutes WARN was on this leg (projected 20 vs 27 in his last 5) and was right
+- #4402: 34 min vs 29.2 (+4.8), 15 pts + 3 reb = 18 on a 17.5 line: missed by half a point; the usage mark (30 vs 25 min) was against it
+- #4403: 12 min vs 19.1 projected (-7.1), 2 pts + 1 reb: an over that lost its minutes; every context mark was against it and it was priced at 49%
+- #4407: 37 min vs 32.6 (more minutes), 5 pts on 2-10 shooting (1-6 from three): shooting, nothing to change
+- #4410: 19:08 TOI vs 17.7 (+1.4), 4 shots on net (3 missed): shot volume; published on the model list
+- #4416: 21:31 TOI vs 24.3 (less ice), 3 shots and a goal: shot rate, nothing to change
+- #4417: 17:22 TOI vs 16.0, 5 shots but 0 points as CAR scored 4: finishing; published on the model list
+- #4420: 16:50 TOI vs 16.3 (4:51 PP), 4 shots, 0 points: finishing; this leg was withdrawn (NOT VERIFIED), never published
+- #4421: +1 with an assist as DAL won 5-2, 16:38 TOI vs 13.4: team result
+- #4422: 14:55 TOI vs 15.2, 3 shots on a 1.5 line: shot volume, nothing to change
+- #4424: 18:53 TOI vs 19.3 (4:18 PP), 1 shot on net (1 missed): shot rate
+- #4425: took 23 draws and won 12: more faceoffs than projected, nothing to change
+- #4426: 17:15 TOI vs 20.4, 2 shots, 0 points as VAN scored 2: this leg was withdrawn (NOT VERIFIED), never published
+- #4427: 17:15 TOI vs 13.4 (more ice), 1 shot on net (2 missed): accuracy
+- #4429: 15:18 TOI vs 16.0, 2 shots, 0 points: finishing
+- #4432: 16:34 TOI vs 15.1, 3 shots on net (4 missed): shot volume
+- #4433: 0 in a 2-1 MIN win on 23:08 TOI: low-scoring game
+- #4435: 12:23 TOI vs 10.9, 5 hits on a 3.0 line in a 5-2 loss: hit rate
+- #4437: scored and finished +1 in CAR's 4-3 win on 13:30 TOI: team result
+- #4438: scored and finished +1 as DAL won 5-2: team result
+- #4439: 15:53 TOI vs 15.5, 1 shot: shot rate
+- #4441: 10:27 TOI vs 15.1 projected (-4.7) in a 4-1 UTA loss, 1 shot: an over that lost its ice time
+
+Detail from the feeds:
+- #4410 Gabriel Landeskog: error=HTTPError
+- #4416 Jake Sanderson: error=HTTPError
+- #4417 Logan Stankoven: error=HTTPError
+- #4420 Victor Olofsson: error=HTTPError
+- #4421 Arttu Hyry: error=HTTPError
+- #4422 Gage Goncalves: error=HTTPError
+- #4424 Artemi Panarin: error=HTTPError
+- #4425 Brock Nelson: error=HTTPError
+- #4426 Brock Boeser: error=HTTPError
+- #4427 Mark Jankowski: error=HTTPError
+- #4429 Kirill Marchenko: error=HTTPError
+- #4432 Ryan Hartman: error=HTTPError
+- #4433 Kirill Kaprizov: error=HTTPError
+- #4435 Cole Reinhardt: error=HTTPError
+- #4437 Jordan Martinook: error=HTTPError
+- #4438 Roope Hintz: error=HTTPError
+- #4439 Jaden Schwartz: error=HTTPError
+- #4441 Barrett Hayton: error=HTTPError
+
+## 2026-12-04: 23 losses from 11 independent causes
 
 | # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -13,6 +106,7 @@ Every graded loss is examined here, including passes and Low-confidence legs. `p
 | 4338 | Dominick Barlow pra over 16.5 | 13.0 | 0.3556 (Low) | pass | model 20% (against), market 51% | correlated | variance | same game script as #4328 (variance); own read: variance; we priced this side at 36%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration |
 | 4342 | Keldon Johnson pra over 14.5 | 14.0 | 0.3866 (Low) | pass | model 48% (against), market 47% (against) | correlated | variance | same game script as #4333 (variance); own read: variance; we priced this side at 39%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
 | 4343 | Daniel Gafford ra under 8.5 | 16.0 | 0.5033 (Low) | pass | model 60%, market 51% | correlated | correlated | same game script as #4333 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4349 | Ryan O'Reilly nhl_assists over 0.5 | 0.0 | 0.5158 (Low) | pass | model 44% (against) | variance | variance | root leg of a 3-leg script loss: #4349, #4377, #4380; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
 | 4352 | Ivan Demidov nhl_points over 0.5 | 0.0 | 0.5661 (Low) | pass | model 46% (against) | variance | role/lineup | root leg of a 3-leg script loss: #4352, #4374, #4375; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
 | 4357 | Ian Moore nhl_sog over 1.5 | 0.0 | 0.5346 (Low) | pass | model 57%, market 53% | variance | variance | root leg of a 2-leg script loss: #4357, #4361; logged as a PASS: no money on it; reviewed for calibration |
 | 4358 | Marco Rossi nhl_points under 0.5 | 1.0 | 0.4599 (Low) | pass | model 56%, market 47% (against) | model bias | variance | root leg of a 2-leg script loss: #4358, #4365; we priced this side at 46%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
@@ -23,6 +117,10 @@ Every graded loss is examined here, including passes and Low-confidence legs. `p
 | 4369 | Simon Holmstrom nhl_points over 0.5 | 0.0 | 0.5795 (Low) | pass | model 52%, market 50% | correlated | variance | same game script as #4363 (model bias); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
 | 4374 | Aleksander Barkov nhl_points under 0.5 | 1.0 | 0.5012 (Low) | pass | model 63% | correlated | variance | same game script as #4352 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
 | 4375 | Matthew Tkachuk nhl_assists over 0.5 | 0.0 | 0.5162 (Low) | pass | model 44% (against) | correlated | variance | same game script as #4352 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4377 | Valeri Nichushkin nhl_sog under 1.5 | 3.0 | 0.4941 (Low) | pass | model 42% (against) | correlated | variance | same game script as #4349 (variance); own read: variance; we priced this side at 49%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration |
+| 4378 | Moritz Seider nhl_points under 0.5 | 1.0 | 0.4962 (Low) | pass | model 61% | variance | variance | we priced this side at 50%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4379 | Evgeni Malkin nhl_assists under 0.5 | 1.0 | 0.4169 (Low) | pass | model 58% | variance | variance | we priced this side at 42%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4380 | Filip Forsberg nhl_assists over 0.5 | 0.0 | 0.51 (Low) | pass | model 42% (against) | correlated | variance | same game script as #4349 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
 | 4381 | Shuai Zhang tennis_first_set under 9.5 | 12.0 | 0.5995 (Low) | pass | model 60% | variance | variance | logged as a PASS: no money on it; reviewed for calibration |
 
 Lessons:
@@ -33,6 +131,7 @@ Lessons:
 - #4338: 25 min vs 14.7 projected (+10) and still 8-5-0 = 13 on a 16.5 line: rate well below; priced at 36% for this side
 - #4342: 21 min vs 19.9, 8-5-1 = 14 on a 14.5 line: missed by half a point; priced at 39% for this side
 - #4343: same box as #4337 Gafford points under: 33 min vs 23 projected, 11 reb + 5 ast
+- #4349: 21:13 TOI vs 18.9 (4:55 PP), 4 shots, 0 assists as NSH scored once: low-scoring game
 - #4352: 13:30 TOI vs 19.0 projected (-5.5, 10:45 at even strength), 0 shots: an over that lost its ice time
 - #4357: 17:28 TOI vs 18.7, 0 shots on net (1 missed) in ANA's 7-4 win: shot rate, nothing to change
 - #4358: 1 goal on 3 shots in a 6-4 game: priced at 46% for this side, nothing to change
@@ -43,9 +142,14 @@ Lessons:
 - #4369: 0 points on 15:30 TOI vs 18.1 as NYI scored 2: low-scoring game
 - #4374: 1 assist on 22:09 TOI: priced at 50%, nothing to change
 - #4375: 0 assists on 16:59 TOI vs 17.7 as FLA scored 2: low-scoring game
+- #4377: 17:35 TOI vs 18.6, 3 shots and 2 goals: shot rate, priced at 49% for this side
+- #4378: 1 assist on 25:03 TOI in a 6-3 game: priced at 50%; the over on the model list won
+- #4379: 1 assist on 5:37 of power play: priced at 42% for this side
+- #4380: scored the NSH goal but 0 assists on 19:39 TOI: low-scoring game
 - #4381: first set 7-5 (12 games) on a 9.5 line: the simulation's low holds (57% and 63%) didn't show in set one; 1 graded tennis first-set leg, nothing to change
 
 Detail from the feeds:
+- #4349 Ryan O'Reilly: error=HTTPError
 - #4352 Ivan Demidov: error=HTTPError
 - #4357 Ian Moore: error=HTTPError
 - #4358 Marco Rossi: error=HTTPError
@@ -56,6 +160,10 @@ Detail from the feeds:
 - #4369 Simon Holmstrom: error=HTTPError
 - #4374 Aleksander Barkov: error=HTTPError
 - #4375 Matthew Tkachuk: error=HTTPError
+- #4377 Valeri Nichushkin: error=HTTPError
+- #4378 Moritz Seider: error=HTTPError
+- #4379 Evgeni Malkin: error=HTTPError
+- #4380 Filip Forsberg: error=HTTPError
 
 ## 2026-12-03: 29 losses from 12 independent causes
 
