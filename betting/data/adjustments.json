@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "blend_prior": {
     "intercept": 0.0,
     "w_model": 0.45,
@@ -36,11 +36,11 @@
     "mlb:batter_hrr:under": -0.076,
     "cs2:cs_kills_m12:over": -0.128,
     "cfb:rec_yds:over": 0.073,
-    "nba:ast:over": -0.143,
-    "nba:pr:under": 0.108,
-    "nba:reb:over": -0.021,
+    "nba:ast:over": -0.067,
+    "nba:pr:under": 0.122,
+    "nba:reb:over": 0.001,
     "nba:pra:under": 0.085,
-    "nba:pa:over": -0.112,
+    "nba:pa:over": -0.097,
     "nfl:receptions:under": 0.048,
     "nfl:rush_rec_yds:under": -0.27,
     "nfl:rec_yds:under": -0.174,
@@ -48,39 +48,40 @@
     "nfl:rush_yds:over": 0.006,
     "nfl:rush_att:under": 0.165,
     "nfl:rush_rec_yds:over": 0.256,
-    "nhl:nhl_toi:over": -0.092,
-    "nhl:nhl_sog:over": -0.014,
-    "nhl:nhl_hits:under": 0.211,
-    "nhl:nhl_assists:over": 0.058,
-    "nhl:nhl_points:over": 0.283,
+    "nhl:nhl_toi:over": -0.07,
+    "nhl:nhl_sog:over": -0.037,
+    "nhl:nhl_hits:under": 0.246,
+    "nhl:nhl_assists:over": 0.029,
+    "nhl:nhl_points:over": 0.299,
     "nhl:nhl_fow:under": 0.042,
     "nfl:receptions:over": 0.294,
-    "nhl:nhl_points:under": -0.129,
-    "nba:pra:over": -0.349,
-    "nba:pr:over": 0.008,
-    "nba:reb:under": -0.304,
-    "nba:pa:under": -0.177,
-    "nba:pts:under": 0.117,
-    "nba:ast:under": 0.07,
-    "nba:tpm:over": -0.025,
-    "nba:ra:under": -0.096,
-    "nba:ra:over": -0.174,
-    "nba:pts:over": -0.114,
+    "nhl:nhl_points:under": -0.151,
+    "nba:pra:over": -0.37,
+    "nba:pr:over": 0.082,
+    "nba:reb:under": -0.246,
+    "nba:pa:under": -0.117,
+    "nba:pts:under": 0.091,
+    "nba:ast:under": 0.065,
+    "nba:tpm:over": -0.024,
+    "nba:ra:under": -0.046,
+    "nba:ra:over": -0.164,
+    "nba:pts:over": -0.118,
     "tennis:tennis_games:over": 0.02,
     "tennis:tennis_games:under": -0.178,
     "tennis:tennis_games_won:under": 0.023,
     "tennis:tennis_games_won:over": -0.043,
+    "nhl:nhl_goals:over": 0.063,
     "nhl:nhl_fow:over": -0.154,
-    "nhl:nhl_toi:under": 0.063,
-    "nhl:nhl_sog:under": 0.048,
+    "nhl:nhl_toi:under": 0.066,
+    "nhl:nhl_sog:under": 0.053,
     "nhl:nhl_pm:under": 0.108,
     "nhl:nhl_blocks:under": -0.262,
     "nfl:rush_att:over": -0.003,
-    "nba:tpm:under": -0.183,
-    "nhl:nhl_pm:over": 0.4,
-    "nhl:nhl_blocks:over": -0.262,
-    "nhl:nhl_hits:over": 0.073,
-    "nhl:nhl_assists:under": -0.4
+    "nba:tpm:under": -0.174,
+    "nhl:nhl_pm:over": 0.34,
+    "nhl:nhl_blocks:over": -0.224,
+    "nhl:nhl_hits:over": 0.036,
+    "nhl:nhl_assists:under": -0.365
   },
   "avoid_segments": [
     "cs2:cs_kills_m12:under"
@@ -101,12 +102,14 @@
   "cap_medium_segments": {
     "cs2:cs_kills_m12:under": "3 losses tagged 'model bias'; hit 35% vs 59% predicted over 20",
     "mlb:batter_hrr:under": "3 losses tagged 'model bias'; hit 50% vs 57% predicted over 12",
-    "nba:pra:over": "3 losses tagged 'role/lineup'; hit 41% vs 50% predicted over 59",
-    "nba:ra:under": "11 losses tagged 'role/lineup'; hit 53% vs 55% predicted over 174",
-    "nba:ast:under": "15 losses tagged 'role/lineup'; hit 54% vs 57% predicted over 221",
-    "nba:reb:over": "5 losses tagged 'role/lineup'; hit 54% vs 55% predicted over 127",
+    "nba:pra:over": "3 losses tagged 'role/lineup'; hit 40% vs 50% predicted over 63",
+    "nba:pra:under": "39 losses tagged 'role/lineup'; hit 55% vs 55% predicted over 407",
+    "nba:ra:under": "12 losses tagged 'role/lineup'; hit 54% vs 55% predicted over 177",
+    "nba:ast:under": "16 losses tagged 'role/lineup'; hit 54% vs 57% predicted over 222",
+    "nba:reb:over": "5 losses tagged 'role/lineup'; hit 54% vs 55% predicted over 130",
+    "nba:pts:under": "26 losses tagged 'role/lineup'; hit 55% vs 56% predicted over 450",
     "nba:reb:under": "5 losses tagged 'role/lineup'; hit 46% vs 53% predicted over 69",
-    "nba:pa:under": "5 losses tagged 'role/lineup'; hit 49% vs 52% predicted over 69"
+    "nba:pa:under": "5 losses tagged 'role/lineup'; hit 50% vs 52% predicted over 70"
   },
   "rule_flags": [
     "cs2:cs_kills_m12:under|model bias",
@@ -145,20 +148,21 @@
     "nba:tpm:under|model bias",
     "nhl:nhl_fow:over|role/lineup",
     "nhl:nhl_hits:under|role/lineup",
+    "nhl:nhl_sog:over|role/lineup",
     "nhl:nhl_sog:under|role/lineup",
     "nhl:nhl_toi:over|role/lineup"
   ],
   "blend_by_sport": {
     "nba": {
-      "intercept": -0.0311,
-      "w_model": 0.295,
-      "w_market": 0.4807,
-      "w_hist": 0.2307,
+      "intercept": 0.0059,
+      "w_model": 0.0945,
+      "w_market": 0.5087,
+      "w_hist": 0.2587,
       "se": {
-        "intercept": 0.1105,
-        "w_model": 0.1613,
-        "w_market": 0.1906,
-        "w_hist": 0.1906
+        "intercept": 0.055,
+        "w_model": 0.107,
+        "w_market": 0.1701,
+        "w_hist": 0.1701
       }
     },
     "nfl": {
@@ -188,11 +192,11 @@
   },
   "blend_by_sport_fit": {
     "nba": {
-      "date": "2026-11-07",
-      "n_fit": 372,
+      "date": "2026-12-07",
+      "n_fit": 2059,
       "window": [
         "2026-11-05",
-        "2026-11-06"
+        "2026-12-06"
       ]
     },
     "nfl": {
