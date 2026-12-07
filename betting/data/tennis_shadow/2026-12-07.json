@@ -9,11 +9,11 @@
 "heredia-f10e3",
 "osorio-7eecf"
 ],
-"start": "2026-12-07T20:30:00+01:00",
+"start": "2026-12-07T22:10:00+01:00",
 "p_ratings": 0.505,
-"p_market": 0.5798,
+"p_market": 0.5911,
 "p_shadow": 0.545,
-"logged": "2026-12-06T21:01Z"
+"logged": "2026-12-07T20:58Z"
 },
 "ATP-2026-12-07-bar-biryukov-pankin": {
 "tour": "ATP",
@@ -121,11 +121,11 @@
 "rodriguez-b9b54",
 "coria-df292"
 ],
-"start": "2026-12-07T14:00:00+01:00",
+"start": "2026-12-07T22:00:00+01:00",
 "p_ratings": 0.3836,
-"p_market": 0.4222,
+"p_market": 0.3813,
 "p_shadow": 0.3193,
-"logged": "2026-12-06T21:01Z"
+"logged": "2026-12-07T20:58Z"
 },
 "ATP-2026-12-07-damas-sakamoto-b1d5b": {
 "tour": "ATP",
@@ -350,5 +350,21 @@
 "p_market": 0.4743,
 "p_shadow": 0.5145,
 "logged": "2026-12-06T21:01Z"
+},
+"ATP-2026-12-07-overbeck-shepp": {
+"tour": "ATP",
+"a": "Carl Emil Overbeck",
+"b": "Anton Shepp",
+"a_te": "Overbeck C.",
+"b_te": "Shepp A.",
+"slugs": [
+"overbeck",
+"shepp"
+],
+"start": "2026-12-07T20:15:00+01:00",
+"p_ratings": 0.5858,
+"p_market": 0.6545,
+"p_shadow": 0.6032,
+"logged": "2026-12-07T20:58Z"
 }
 }
