@@ -2,6 +2,59 @@
 
 Every graded loss is examined here, including passes and Low-confidence legs. `python -m edge review` writes the diagnosis; `python -m edge tag ID "tag" --lesson "..."` confirms the cause. Tags: `variance`, `opportunity`, `correlated`, `role/lineup`, `model bias`, `market info`, `stale line`, `data error`, `format misread`.
 
+## 2026-12-07: 21 losses from 5 independent causes
+
+| # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| 4549 | Aaron Nesmith pra under 19.5 | 23.0 | 0.5731 (Medium) | pass | model 59%, market 54% | variance | variance | root leg of a 6-leg script loss: #4549, #4550, #4551, #4552, #4554, #4590; logged as a PASS: no money on it; reviewed for calibration |
+| 4550 | Aaron Nesmith pr under 17.0 | 19.0 | 0.5671 (Medium) | pass | model 59%, market 52% | correlated | correlated | same game script as #4549 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4551 | Kelly Oubre Jr. pr under 16.5 | 21.0 | 0.5624 (Medium) | pass | model 59%, market 52% | correlated | role/lineup | same game script as #4549 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4552 | Kelly Oubre Jr. pts under 12.5 | 16.0 | 0.5583 (Medium) | pass | model 56%, market 53% | correlated | correlated | same game script as #4549 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4554 | T.J. McConnell ast under 5.5 | 6.0 | 0.5542 (Medium) | pass | model 75%, market 55% | correlated | variance | same game script as #4549 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4556 | Immanuel Quickley pr over 20.5 | 12.0 | 0.5418 (Medium) | pass | model 54%, market 52% | variance | variance | root leg of a 6-leg script loss: #4556, #4557, #4558, #4560, #4561, #4577; logged as a PASS: no money on it; reviewed for calibration |
+| 4557 | Naz Reid pts under 16.5 | 24.0 | 0.5479 (Medium) | pass | model 55%, market 52% | correlated | variance | same game script as #4556 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4558 | Collin Murray-Boyles pr over 13.5 | 10.0 | 0.5419 (Medium) | pass | model 52%, market 52% | correlated | role/lineup | same game script as #4556 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4560 | Immanuel Quickley ast under 6.5 | 10.0 | 0.5433 (Medium) | pass | model 50% (against), market 53% | correlated | correlated | same game script as #4556 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4561 | Ryan Kalkbrenner reb over 3.5 | 2.0 | 0.5575 (Medium) | lean | model 59%, market 55% | correlated | variance | same game script as #4556 (variance); own read: variance |
+| 4562 | Zion Williamson pra under 30.5 | 41.0 | 0.5474 (Medium) | pass | model 57%, market 52% | variance | variance | root leg of a 6-leg script loss: #4562, #4564, #4566, #4569, #4584, #4585; logged as a PASS: no money on it; reviewed for calibration |
+| 4564 | Zion Williamson pr under 26.5 | 38.0 | 0.5415 (Medium) | pass | model 56%, market 50% (against) | correlated | correlated | same game script as #4562 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4566 | Zion Williamson pts under 21.0 | 29.0 | 0.5423 (Medium) | pass | model 54%, market 51% | correlated | correlated | same game script as #4562 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4569 | Yves Missi pr over 11.5 | 7.0 | 0.5449 (Medium) | pass | model 53%, market 52% | correlated | variance | same game script as #4562 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4577 | Grant Williams pra over 11.5 | 5.0 | 0.4154 (Low) | pass | model 54%, market 50% (against) | correlated | variance | same game script as #4556 (variance); own read: variance; we priced this side at 42%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration |
+| 4583 | Danny Wolf ast under 2.5 | 4.0 | 0.5349 (Low) | pass | model 59% | variance | variance | logged as a PASS: no money on it; reviewed for calibration |
+| 4584 | Derik Queen pra over 17.5 | 13.0 | 0.4168 (Low) | pass | model 51%, market 51% | correlated | variance | same game script as #4562 (variance); own read: variance; we priced this side at 42%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration |
+| 4585 | Charles Bassey pr under 18.5 | 25.0 | 0.5024 (Low) | pass | model 41% (against), market 50% | correlated | variance | same game script as #4562 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4590 | Ivica Zubac pa under 14.5 | 20.0 | 0.5122 (Low) | pass | model 67%, market 51% | correlated | variance | same game script as #4549 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4604 | Marco Rossi nhl_points under 0.5 | 2.0 | 0.4265 (Low) | pass | model 56%, market 44% (against) | model bias | variance | root leg of a 2-leg script loss: #4604, #4607; we priced this side at 43%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+| 4607 | Filip Hronek nhl_sog under 1.5 | 2.0 | 0.5321 (Low) | pass | model 55%, market 51% | correlated | variance | same game script as #4604 (model bias); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+
+Lessons:
+- #4549: 30 min vs 26.9 (+3.1), 17-2-4 = 23 on 6-9 shooting in a 28-point IND win: rate
+- #4550: same box as #4549 Nesmith pra under: 17 pts + 2 reb = 19
+- #4551: 32 min vs 23.3 projected (+8.7), 16 pts + 5 reb = 21: at projected minutes 15.3, under 16.5 (L36)
+- #4552: same box as #4551 Oubre pr under: 16 pts on 4-8 from three in 32 min
+- #4554: 17 min vs 13.8 (+3.2), 6 assists on 5.5: missed by half
+- #4556: 32 min on projection, 8 pts on 3-13 shooting with 10 assists: scoring rate, not minutes
+- #4557: 40 min vs 30.1 (+9.9) but 24 pts is 18.1 at projected minutes, still over 16.5: rate and minutes together
+- #4558: 14 min vs 22.8 projected (-8.8), 6 pts + 4 reb = 10: at projected minutes 16.3, over 13.5 (minutes cut on an over)
+- #4560: same box as #4556 Quickley pr over: he passed instead of scoring (10 ast, 8 pts) on projected minutes
+- #4561: 11 min vs 16.5 projected (-5.5), 2 reb: at projected minutes 3.0, still under 3.5; published model and history leg
+- #4562: 32 min vs 30.9, 29-9-3 = 41 on 10-17 shooting: rate on target minutes
+- #4564: same box as #4562 Zion pra under: 29 pts + 9 reb = 38
+- #4566: same box as #4562 Zion pra under: 29 pts
+- #4569: 13 min vs 19.9 (-6.9), 2 pts + 5 reb = 7: at projected minutes 10.7, still under 11.5
+- #4577: 19 min vs 21.5, 0 pts on 0-5 shooting: priced 41.5%, the blend favoured the under (published history leg)
+- #4583: 26 min on projection, 4 assists in a 22-10-4 game in a 27-point BKN win: rate (published history leg)
+- #4584: 15 min vs 19.6 (-4.6, under the 5-min bar), 7-4-2 = 13: priced 41.7%, the blend favoured the under (published history leg)
+- #4585: 18 min vs 22.9 projected (fewer minutes) but 14 pts + 11 reb = 25: rate (published history leg)
+- #4590: 24 min vs 23.5 projected, 16 pts on 5-5 shooting and 6-6 free throws plus 4 ast: rate; the L28 minutes WARN did not decide it (published most-likely leg)
+- #4604: 25:22 vs 20.4 projected (+5.0, with 5:05 on the power play), 2 assists; priced 42.6% with the model on the over, which won (published history leg)
+- #4607: 27:08 vs 28.5 projected, 2 shots including a goal: missed by one (published history leg)
+
+Detail from the feeds:
+- #4604 Marco Rossi: error=HTTPError
+- #4607 Filip Hronek: error=HTTPError
+
 ## 2026-12-06: 51 losses from 11 independent causes
 
 | # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |
