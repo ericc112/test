@@ -334,5 +334,37 @@
 "p_market": 0.5014,
 "p_shadow": 0.3891,
 "logged": "2026-12-08T21:02Z"
+},
+"ATP-2026-12-09-blanch-748a3-cina": {
+"tour": "ATP",
+"a": "Darwin Blanch",
+"b": "Federico Cina",
+"a_te": "Blanch D.",
+"b_te": "Cina F.",
+"slugs": [
+"blanch-748a3",
+"cina"
+],
+"start": "2026-12-09T19:40:00+01:00",
+"p_ratings": 0.4942,
+"p_market": 0.5093,
+"p_shadow": 0.4994,
+"logged": "2026-12-09T21:03Z"
+},
+"ATP-2026-12-09-gomez-0d12e-magadan-68c65": {
+"tour": "ATP",
+"a": "Juan Sebastian Gomez",
+"b": "Alan Magadan",
+"a_te": "Gomez J.",
+"b_te": "Magadan A.",
+"slugs": [
+"gomez-0d12e",
+"magadan-68c65"
+],
+"start": "2026-12-09T19:45:00+01:00",
+"p_ratings": 0.357,
+"p_market": 0.2566,
+"p_shadow": 0.2759,
+"logged": "2026-12-09T21:03Z"
 }
 }
