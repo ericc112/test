@@ -2,6 +2,33 @@
 
 Every graded loss is examined here, including passes and Low-confidence legs. `python -m edge review` writes the diagnosis; `python -m edge tag ID "tag" --lesson "..."` confirms the cause. Tags: `variance`, `opportunity`, `correlated`, `role/lineup`, `model bias`, `market info`, `stale line`, `data error`, `format misread`.
 
+## 2026-12-09: 6 losses from 2 independent causes
+
+| # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| 4690 | Macklin Celebrini nhl_sog over 3.0 | 2.0 | 0.5901 (Medium) | lean | model 62%, market 58% | variance | variance | root leg of a 4-leg script loss: #4690, #4691, #4694, #4699 |
+| 4691 | Brandt Clarke nhl_points over 0.5 | 0.0 | 0.5984 (Low) | pass | model 48% (against), market 53% | correlated | model bias | same game script as #4690 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4694 | Kevin Fiala nhl_pm under 0.5 | 1.0 | 0.5632 (Low) | pass | model 63% | correlated | correlated | same game script as #4690 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4695 | Nils Lundkvist nhl_pm under 0.5 | 1.0 | 0.5636 (Low) | pass | model 64% | variance | correlated | root leg of a 2-leg script loss: #4695, #4696; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4696 | Wyatt Johnston nhl_toi over 19.0 | 17.15 | 0.4968 (Low) | pass | model 53% | correlated | variance | same game script as #4695 (variance); own read: variance; we priced this side at 50%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration |
+| 4699 | Mats Zuccarello nhl_points under 0.5 | 1.0 | 0.4688 (Low) | pass | model 52%, market 50% (against) | correlated | correlated | same game script as #4690 (variance); own read: model bias; we priced this side at 47%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+
+Lessons:
+- #4690: 17:25 vs 21.8 projected (-4.4, two minors, 4 PIM), 2 shots in a 6-3 SJ loss; at projected ice time 2.5, still under 3.0 (published model and most-likely leg; DraftKings and the simulation agreed on the over)
+- #4691: 0 points, 1 shot in 22:53 while LA scored 6; priced 59.8% above both inputs (sim 47.9%, DK 53.2%): the learned points-over correction (L40; reported at DraftKings' price, published model leg)
+- #4694: LA won 6-3: +1 in 14:06; a plus/minus under on the winning side loses with the score (published most-likely and history leg)
+- #4695: DAL shut out TOR 3-0: Lundkvist scored, +1 in 17:47 (published history leg)
+- #4696: 17:09 vs 19.1 projected in a 3-0 DAL win, with a 2-minute minor; priced 49.7% (published most-likely and history leg)
+- #4699: LA won 6-3: 1 assist in 14:07; priced 46.9%, the blend favoured the over (published history leg)
+
+Detail from the feeds:
+- #4690 Macklin Celebrini: error=HTTPError
+- #4691 Brandt Clarke: error=HTTPError
+- #4694 Kevin Fiala: error=HTTPError
+- #4695 Nils Lundkvist: error=HTTPError
+- #4696 Wyatt Johnston: error=HTTPError
+- #4699 Mats Zuccarello: error=HTTPError
+
 ## 2026-12-08: 30 losses from 9 independent causes
 
 | # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |

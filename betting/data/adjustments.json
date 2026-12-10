@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "blend_prior": {
     "intercept": 0.0,
     "w_model": 0.45,
@@ -29,7 +29,7 @@
   "model_bias_source": "2026-10-12 NLCS/ALCS hitter scan: model ran +3.6 pts (hits), +2.0 (singles), -1.2 (walks) vs DraftKings no-vig across all hitters. Re-measure each scan. | 2026-10-12 H+R+RBI 1.5 scan: model ran -7.6 pts vs DK no-vig across 18 hitters (run-environment scaling too strong).",
   "outcome_bias_logit": {
     "mlb:pitcher_outs:over": 0.007,
-    "nfl:rush_yds:under": 0.177,
+    "nfl:rush_yds:under": 0.161,
     "cs2:cs_kills_m12:under": -0.4,
     "cs2:cs_headshots_m12:over": -0.292,
     "cs2:cs_headshots_m12:under": -0.055,
@@ -41,20 +41,20 @@
     "nba:reb:over": 0.018,
     "nba:pra:under": 0.103,
     "nba:pa:over": -0.127,
-    "nfl:receptions:under": 0.048,
-    "nfl:rush_rec_yds:under": -0.27,
-    "nfl:rec_yds:under": -0.174,
-    "nfl:rec_yds:over": -0.058,
-    "nfl:rush_yds:over": 0.006,
-    "nfl:rush_att:under": 0.165,
-    "nfl:rush_rec_yds:over": 0.256,
+    "nfl:receptions:under": 0.031,
+    "nfl:rush_rec_yds:under": -0.289,
+    "nfl:rec_yds:under": -0.201,
+    "nfl:rec_yds:over": -0.054,
+    "nfl:rush_yds:over": 0.013,
+    "nfl:rush_att:under": 0.158,
+    "nfl:rush_rec_yds:over": 0.25,
     "nhl:nhl_toi:over": -0.038,
     "nhl:nhl_sog:over": 0.002,
     "nhl:nhl_hits:under": 0.221,
     "nhl:nhl_assists:over": 0.034,
     "nhl:nhl_points:over": 0.312,
     "nhl:nhl_fow:under": 0.042,
-    "nfl:receptions:over": 0.294,
+    "nfl:receptions:over": 0.291,
     "nhl:nhl_points:under": -0.128,
     "nba:pra:over": -0.329,
     "nba:pr:over": 0.071,
@@ -73,10 +73,10 @@
     "nhl:nhl_goals:over": 0.063,
     "nhl:nhl_fow:over": -0.154,
     "nhl:nhl_toi:under": 0.126,
-    "nhl:nhl_sog:under": 0.064,
+    "nhl:nhl_sog:under": 0.085,
     "nhl:nhl_pm:under": 0.145,
     "nhl:nhl_blocks:under": -0.234,
-    "nfl:rush_att:over": -0.003,
+    "nfl:rush_att:over": -0.008,
     "nba:tpm:under": -0.174,
     "nhl:nhl_pm:over": 0.34,
     "nhl:nhl_blocks:over": -0.158,
@@ -166,15 +166,15 @@
       }
     },
     "nfl": {
-      "intercept": 0.0919,
-      "w_model": 0.4835,
-      "w_market": 0.1669,
-      "w_hist": 0.167,
+      "intercept": 0.1255,
+      "w_model": 0.5044,
+      "w_market": 0.027,
+      "w_hist": 0.1963,
       "se": {
-        "intercept": 0.1205,
-        "w_model": 0.1953,
-        "w_market": 0.1608,
-        "w_hist": 0.1727
+        "intercept": 0.1206,
+        "w_model": 0.1952,
+        "w_market": 0.1457,
+        "w_hist": 0.1724
       }
     },
     "nhl": {
@@ -200,7 +200,7 @@
       ]
     },
     "nfl": {
-      "date": "2026-11-10",
+      "date": "2026-12-10",
       "n_fit": 214,
       "window": [
         "2026-10-12",
