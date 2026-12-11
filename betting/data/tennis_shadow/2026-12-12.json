@@ -1,0 +1,210 @@
+{
+"ATP-2026-12-12-bennani-6d932-carballes-baena": {
+"tour": "ATP",
+"a": "Karim Bennani",
+"b": "Roberto Carballes Baena",
+"a_te": "Bennani K.",
+"b_te": "Carballes Baena R.",
+"slugs": [
+"bennani-6d932",
+"carballes-baena"
+],
+"start": "2026-12-12T11:00:00+01:00",
+"p_ratings": 0.3573,
+"p_market": 0.4026,
+"p_shadow": 0.3644,
+"logged": "2026-12-11T21:02Z"
+},
+"ATP-2026-12-12-balshaw-lagutin-d90ac": {
+"tour": "ATP",
+"a": "Felix Balshaw",
+"b": "Pavel Lagutin",
+"a_te": "Balshaw F.",
+"b_te": "Lagutin P.",
+"slugs": [
+"balshaw",
+"lagutin-d90ac"
+],
+"start": "2026-12-12T12:30:00+01:00",
+"p_ratings": 0.5933,
+"p_market": 0.6118,
+"p_shadow": 0.66,
+"logged": "2026-12-11T21:02Z"
+},
+"ATP-2026-12-12-dellavedova-hoole-124e0": {
+"tour": "ATP",
+"a": "Matthew Dellavedova",
+"b": "Casey Hoole",
+"a_te": "Dellavedova M.",
+"b_te": "Hoole C.",
+"slugs": [
+"dellavedova",
+"hoole-124e0"
+],
+"start": "2026-12-12T05:00:00+01:00",
+"p_ratings": 0.3188,
+"p_market": 0.562,
+"p_shadow": 0.3176,
+"logged": "2026-12-11T21:02Z"
+},
+"ATP-2026-12-12-jones-07763-purcell-e05cf": {
+"tour": "ATP",
+"a": "Maximus Jones",
+"b": "Max Purcell",
+"a_te": "Jones M.",
+"b_te": "Purcell M.",
+"slugs": [
+"jones-07763",
+"purcell-e05cf"
+],
+"start": "2026-12-12T05:00:00+01:00",
+"p_ratings": 0.41,
+"p_market": 0.2723,
+"p_shadow": 0.3108,
+"logged": "2026-12-11T21:02Z"
+},
+"ATP-2026-12-12-villanueva-55ff0-gomez-e101b": {
+"tour": "ATP",
+"a": "Gonzalo Villanueva",
+"b": "Federico Agustin Gomez",
+"a_te": "Villanueva G.",
+"b_te": "Gomez F.",
+"slugs": [
+"villanueva-55ff0",
+"gomez-e101b"
+],
+"start": "2026-12-12T14:00:00+01:00",
+"p_ratings": 0.4562,
+"p_market": 0.4116,
+"p_shadow": 0.3268,
+"logged": "2026-12-11T21:02Z"
+},
+"ATP-2026-12-12-rincon-d1dab-monday": {
+"tour": "ATP",
+"a": "Daniel Rincon",
+"b": "Johannus Monday",
+"a_te": "Rincon D.",
+"b_te": "Monday J.",
+"slugs": [
+"rincon-d1dab",
+"monday"
+],
+"start": "2026-12-12T12:30:00+01:00",
+"p_ratings": 0.5459,
+"p_market": 0.5027,
+"p_shadow": 0.5623,
+"logged": "2026-12-11T21:02Z"
+},
+"ATP-2026-12-12-cazaux-gadamauri-10965": {
+"tour": "ATP",
+"a": "Arthur Cazaux",
+"b": "Buvaysar Gadamauri",
+"a_te": "Cazaux A.",
+"b_te": "Gadamauri B.",
+"slugs": [
+"cazaux",
+"gadamauri-10965"
+],
+"start": "2026-12-12T14:30:00+01:00",
+"p_ratings": 0.6955,
+"p_market": 0.8306,
+"p_shadow": 0.762,
+"logged": "2026-12-11T21:02Z"
+},
+"ATP-2026-12-12-ivanov-5f3c9-karol-5fc49": {
+"tour": "ATP",
+"a": "Ivan Ivanov",
+"b": "Milos Karol",
+"a_te": "Ivanov I.",
+"b_te": "Karol M.",
+"slugs": [
+"ivanov-5f3c9",
+"karol-5fc49"
+],
+"start": "2026-12-12T11:00:00+01:00",
+"p_ratings": 0.3803,
+"p_market": 0.4104,
+"p_shadow": 0.4371,
+"logged": "2026-12-11T21:02Z"
+},
+"ATP-2026-12-12-wiskandt-maxted": {
+"tour": "ATP",
+"a": "Max Wiskandt",
+"b": "Lui Maxted",
+"a_te": "Wiskandt M.",
+"b_te": "Maxted L.",
+"slugs": [
+"wiskandt",
+"maxted"
+],
+"start": "2026-12-12T12:30:00+01:00",
+"p_ratings": 0.35,
+"p_market": 0.3111,
+"p_shadow": 0.2592,
+"logged": "2026-12-11T21:02Z"
+},
+"ATP-2026-12-12-griekspoor-d58ed-humbert-e2553": {
+"tour": "ATP",
+"a": "Tallon Griekspoor",
+"b": "Ugo Humbert",
+"a_te": "Griekspoor T.",
+"b_te": "Humbert U.",
+"slugs": [
+"griekspoor-d58ed",
+"humbert-e2553"
+],
+"start": "2026-12-12T14:00:00+01:00",
+"p_ratings": 0.4169,
+"p_market": 0.4406,
+"p_shadow": 0.3879,
+"logged": "2026-12-11T21:02Z"
+},
+"ATP-2026-12-12-nakashima-68876-rublev": {
+"tour": "ATP",
+"a": "Brandon Nakashima",
+"b": "Andrey Rublev",
+"a_te": "Nakashima B.",
+"b_te": "Rublev A.",
+"slugs": [
+"nakashima-68876",
+"rublev"
+],
+"start": "2026-12-12T15:00:00+01:00",
+"p_ratings": 0.4508,
+"p_market": 0.4707,
+"p_shadow": 0.4729,
+"logged": "2026-12-11T21:02Z"
+},
+"ATP-2026-12-12-auger-aliassime-borg-0659d": {
+"tour": "ATP",
+"a": "Felix Auger-Aliassime",
+"b": "Leo Borg",
+"a_te": "Auger Aliassime F.",
+"b_te": "Borg L.",
+"slugs": [
+"auger-aliassime",
+"borg-0659d"
+],
+"start": "2026-12-12T16:00:00+01:00",
+"p_ratings": 0.8885,
+"p_market": 0.8412,
+"p_shadow": 0.9327,
+"logged": "2026-12-11T21:02Z"
+},
+"ATP-2026-12-12-rune-bublik-43f80": {
+"tour": "ATP",
+"a": "Holger Rune",
+"b": "Alexander Bublik",
+"a_te": "Rune H.",
+"b_te": "Bublik A.",
+"slugs": [
+"rune",
+"bublik-43f80"
+],
+"start": "2026-12-12T17:00:00+01:00",
+"p_ratings": 0.5228,
+"p_market": null,
+"p_shadow": 0.5835,
+"logged": "2026-12-11T21:02Z"
+}
+}
