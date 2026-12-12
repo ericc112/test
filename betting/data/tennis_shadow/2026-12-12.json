@@ -206,5 +206,53 @@
 "p_market": null,
 "p_shadow": 0.5835,
 "logged": "2026-12-11T21:02Z"
+},
+"ATP-2026-12-12-landaluce-84126-sakamoto-9c9d5": {
+"tour": "ATP",
+"a": "Martin Landaluce",
+"b": "Rei Sakamoto",
+"a_te": "Landaluce M.",
+"b_te": "Sakamoto R.",
+"slugs": [
+"landaluce-84126",
+"sakamoto-9c9d5"
+],
+"start": "2026-12-12T19:10:00+01:00",
+"p_ratings": 0.526,
+"p_market": 0.6805,
+"p_shadow": 0.5211,
+"logged": "2026-12-12T21:03Z"
+},
+"ATP-2026-12-12-kumstat-blanch-748a3": {
+"tour": "ATP",
+"a": "Jan Kumstat",
+"b": "Darwin Blanch",
+"a_te": "Kumstat J.",
+"b_te": "Blanch D.",
+"slugs": [
+"kumstat",
+"blanch-748a3"
+],
+"start": "2026-12-12T21:10:00+01:00",
+"p_ratings": 0.563,
+"p_market": 0.7324,
+"p_shadow": 0.6789,
+"logged": "2026-12-12T21:03Z"
+},
+"ATP-2026-12-12-andrade-da-silva-ambrogi": {
+"tour": "ATP",
+"a": "Lucas Andrade Da Silva",
+"b": "Luciano Emanuel Ambrogi",
+"a_te": "Andrade Da Silva L.",
+"b_te": "Ambrogi L.",
+"slugs": [
+"andrade-da-silva",
+"ambrogi"
+],
+"start": "2026-12-12T21:15:00+01:00",
+"p_ratings": 0.5561,
+"p_market": 0.5907,
+"p_shadow": 0.5653,
+"logged": "2026-12-12T21:03Z"
 }
 }
