@@ -2,6 +2,57 @@
 
 Every graded loss is examined here, including passes and Low-confidence legs. `python -m edge review` writes the diagnosis; `python -m edge tag ID "tag" --lesson "..."` confirms the cause. Tags: `variance`, `opportunity`, `correlated`, `role/lineup`, `model bias`, `market info`, `stale line`, `data error`, `format misread`.
 
+## 2026-12-11: 16 losses from 5 independent causes
+
+| # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| 4859 | Devin Vassell pra under 19.5 | 22.0 | 0.5587 (Medium) | lean | model 56%, market 53% | variance | variance | root leg of a 6-leg script loss: #4859, #4861, #4862, #4863, #4866, #4867 |
+| 4861 | Devin Vassell pr under 16.5 | 19.0 | 0.5536 (Medium) | pass | model 57%, market 52% | correlated | correlated | same game script as #4859 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4862 | Derrick White pr under 16.0 | 23.0 | 0.5484 (Medium) | pass | model 57%, market 52% | correlated | variance | same game script as #4859 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4863 | Neemias Queta pr over 15.5 | 12.0 | 0.5613 (Low) | pass | model 47% (against), market 53% | correlated | variance | same game script as #4859 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4866 | Sam Hauser pts over 5.5 | 2.0 | 0.464 (Low) | pass | model 52%, market 49% (against) | correlated | variance | same game script as #4859 (variance); own read: model bias; we priced this side at 46%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+| 4867 | Dylan Harper pa over 20.5 | 18.0 | 0.4622 (Low) | pass | model 36% (against), market 52% | correlated | variance | same game script as #4859 (variance); own read: variance; we priced this side at 46%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration |
+| 4870 | Jacob Trouba nhl_toi under 21.25 | 22.45 | 0.5736 (Low) | pass | model 70% | variance | variance | root leg of a 3-leg script loss: #4870, #4885, #4891; logged as a PASS: no money on it; reviewed for calibration |
+| 4871 | Taylor Hall nhl_points over 0.5 | 0.0 | 0.577 (Low) | pass | model 51%, market 51% | variance | model bias | root leg of a 2-leg script loss: #4871, #4879; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4873 | Adam Fox nhl_toi under 23.25 | 23.33 | 0.6014 (Low) | pass | model 81% | variance | variance | root leg of a 3-leg script loss: #4873, #4887, #4893; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4879 | Logan Stankoven nhl_sog over 2.5 | 1.0 | 0.5133 (Low) | pass | model 59%, market 50% (against) | correlated | variance | same game script as #4871 (variance); own read: model bias; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+| 4882 | Tyson Foerster nhl_points under 0.5 | 3.0 | 0.5042 (Low) | pass | model 61%, market 52% | variance | variance | root leg of a 2-leg script loss: #4882, #4883; logged as a PASS: no money on it; reviewed for calibration |
+| 4883 | Yegor Sharangovich nhl_sog under 1.5 | 2.0 | 0.4988 (Low) | pass | model 48% (against), market 49% (against) | correlated | correlated | same game script as #4882 (variance); own read: variance; we priced this side at 50%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4885 | Michael Misa nhl_sog under 1.5 | 5.0 | 0.5153 (Low) | pass | model 48% (against), market 51% | correlated | variance | same game script as #4870 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 4887 | Emmitt Finnie nhl_points under 0.5 | 1.0 | 0.4864 (Low) | pass | model 64%, market 49% (against) | correlated | variance | same game script as #4873 (variance); own read: model bias; we priced this side at 49%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+| 4891 | Kiefer Sherwood nhl_sog over 1.5 | 1.0 | 0.5363 (Low) | pass | model 59%, market 52% | correlated | variance | same game script as #4870 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 4893 | Will Cuylle nhl_hits over 3.5 | 3.0 | 0.5224 (Low) | pass | model 61% | correlated | variance | same game script as #4873 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+
+Lessons:
+- #4859: 13-6-3 = 22 in 32 min, exactly as projected (32.3): rate. Withdrawn Dec 11 (MORE-ONLY), never published; root leg of the Cup Final script (BOS 94-84)
+- #4861: same box as #4859: Vassell 13 pts + 6 reb in 32 min (pass, never published)
+- #4862: 19 pts + 4 reb in 36 min vs 28.5 projected (+7.5, the L36 minutes pattern in a final); at projected minutes 18.2, still over 16: rate
+- #4863: 7 pts + 5 reb in 22 min vs 21.3 with 4 fouls; at projected minutes 11.6: rate
+- #4866: 2 pts (0-4 from three) in 13 min vs 16.8; at projected minutes 2.6. Priced 46.4%, the matchup and usage reasons were marked against (published history leg)
+- #4867: 11 pts + 7 ast = 18 in 32 min vs 27.3 (+4.7); at projected minutes 15.4. Priced 46.2%; the simulation (36%) and BOS matchup were right (published history leg)
+- #4870: 22:27 vs a 21.25 line and 20.4 projected, near his 21.8 season average, in a 5-2 SJ win; no book line, sim 70% (published model leg)
+- #4871: 0 points in 14:42 vs 16.8; priced 57.7% above both inputs (sim 51.2%, DK 51.3%): L40 (published model leg, reported at DK's price)
+- #4873: 23:20 vs a 23.25 line (missed by 0.08) and 20.9 projected, near his 22.8 season average; no book line, sim 81% (published model leg)
+- #4879: 1 shot in 16:24 vs 16.8 projected: rate; the sim (59%) was above DK (50%) and DK was right (published history leg)
+- #4882: hat trick (3 goals on 6 shots) in 16:48, exactly as projected, in a 4-0 PHI win (published history leg)
+- #4883: same PHI 4-0 script as #4882: CGY trailing all game, 2 shots in 14:42 vs 18.9 (published history leg)
+- #4885: 5 shots in 16:00 vs 16.9 projected: rate (published history leg)
+- #4887: 1 assist in 21:24 vs 17.7 (+3.7); at projected ice time 0.8, still over. Priced 48.6%, DK 48.7% (published history leg)
+- #4891: 1 shot in 14:06 vs 16.2 with 9 PIM; at projected ice time 1.2, still under (published most-likely leg)
+- #4893: 3 hits (and 2 goals) in 16:54 vs 18.2; at projected ice time 3.2: missed by one (published most-likely leg)
+
+Detail from the feeds:
+- #4870 Jacob Trouba: error=HTTPError
+- #4871 Taylor Hall: error=HTTPError
+- #4873 Adam Fox: error=HTTPError
+- #4879 Logan Stankoven: error=HTTPError
+- #4882 Tyson Foerster: error=HTTPError
+- #4883 Yegor Sharangovich: error=HTTPError
+- #4885 Michael Misa: error=HTTPError
+- #4887 Emmitt Finnie: error=HTTPError
+- #4891 Kiefer Sherwood: error=HTTPError
+- #4893 Will Cuylle: error=HTTPError
+
 ## 2026-12-10: 76 losses from 23 independent causes
 
 | # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |
