@@ -382,5 +382,21 @@
 "p_market": 0.4211,
 "p_shadow": 0.3412,
 "logged": "2026-12-14T21:16Z"
+},
+"ATP-2026-12-15-magadan-68c65-turcanu-14bcb": {
+"tour": "ATP",
+"a": "Alan Magadan",
+"b": "Radu David Turcanu",
+"a_te": "Magadan A.",
+"b_te": "Turcanu R.",
+"slugs": [
+"magadan-68c65",
+"turcanu-14bcb"
+],
+"start": "2026-12-15T19:40:00+01:00",
+"p_ratings": 0.5676,
+"p_market": 0.4973,
+"p_shadow": 0.4891,
+"logged": "2026-12-15T21:06Z"
 }
 }
