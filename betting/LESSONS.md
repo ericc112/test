@@ -295,3 +295,7 @@ Two losses in a segment with the same tag (other than `variance` or `correlated`
 
 ### Auto-learned 2026-12-20
 - Segment nba:pts:over capped at Medium (no High legs) until results recover: 3 losses tagged 'role/lineup'; hit 49% vs 53% predicted over 79.
+
+### Auto-learned 2026-12-21
+- Segment nba:pra:under capped at Medium (no High legs) until results recover: 49 losses tagged 'role/lineup'; hit 54% vs 55% predicted over 566.
+- Segment nba:ast:over capped at Medium (no High legs) until results recover: 3 losses tagged 'role/lineup'; hit 59% vs 59% predicted over 68.
