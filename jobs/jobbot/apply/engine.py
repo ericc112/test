@@ -14,7 +14,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from .. import ats, config
-from ..answers import AI_POLICY, Question, answer_all, as_dict, missing
+from ..answers import Question, answer_all, as_dict, missing
 from ..textutil import norm, pick_option
 
 EXTRACT_JS = (Path(__file__).with_name("extract.js")).read_text()
@@ -173,9 +173,6 @@ class Engine:
 
         questions, answers = [], {}
         notes = []
-        if ctx.llm is not None and any(AI_POLICY.search(q.get("label") or "") for q in data["questions"]):
-            ctx.llm = None
-            notes.append("AI answers were turned off because this employer restricts AI use.")
         pages = 1
         while True:
             self._fill_page(form, data, ctx, questions, answers, notes)
@@ -263,13 +260,7 @@ class Engine:
             new_qs = [Question(**q) for q in data["questions"] if q["key"] not in answers]
             if not new_qs:
                 break
-            try:
-                new_answers = answer_all(new_qs, ctx)
-            except Exception as e:  # AI failures shouldn't sink the whole application
-                notes.append(str(e))
-                ctx_llm, ctx.llm = ctx.llm, None
-                new_answers = answer_all(new_qs, ctx)
-                ctx.llm = ctx_llm
+            new_answers = answer_all(new_qs, ctx)
             # Files first: resume parsers on Lever/Ashby autofill fields we then overwrite.
             ordered = sorted(new_qs, key=lambda q: q.kind != "file")
             for q in ordered:

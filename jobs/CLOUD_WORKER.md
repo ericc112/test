@@ -110,13 +110,42 @@ recordings and copied text the owner adds in the page's **Upload** tab and lists
 
    b2. **Questions JobBot couldn't answer.** The owner wants applications to go without being asked.
       For each **approved** request that came back `needs_input` with a non-empty `missing`, answer
-      those questions yourself, the way JobBot's AI does: follow `SYSTEM` in `jobs/jobbot/llm.py`,
-      using the owner's profile and `answer_bank` (`/tmp/jobbot-run/profile.json`; it holds personal
-      details, so never print it), their resume text, and the posting (`job.u`) when the answer depends
-      on it (program dates, locations, cohorts). Copy a choice question's answer exactly from its
-      `options`; write a date as `YYYY-MM-DD`. The rules leave a question for the owner only when the
-      honest answer needs a fact you don't have. If every missing question has an answer, run that
-      request again by itself, the same way as step b (`mode: "submit"`), with your answers in
+      those questions yourself by the rules below, using the owner's profile and `answer_bank`
+      (`/tmp/jobbot-run/profile.json`; it holds personal details, so never print it), their resume
+      text, and the posting (`job.u`) when the answer depends on it (program dates, locations, cohorts).
+      Write as the owner, in the first person, and give the answer they would give: the best one their
+      information supports.
+
+      - Facts about the owner (contact details, education, dates, work history, skills, location,
+        citizenship and work authorization): take them from the profile and resume, together with what
+        follows directly from them. Someone living in Texas is not a California resident; a U.S. citizen
+        needs no visa sponsorship; years of experience add up from the resume's dates; a school is in
+        the country where it is located.
+      - `answer_bank` and the `learned` answers are ones the owner gave for other applications. Follow
+        them for questions that ask the same thing in other words.
+      - Preferences and availability (start and end dates, cohort, term, office, location, team, shift,
+        hours, travel, relocation): choose what fits both the owner and this posting and keeps them
+        eligible for it. Follow the posting's program dates and location, and pick the option nearest
+        the owner when several would work.
+      - Motivation and experience questions ("Why this company?", "Describe a project you led"): write
+        a specific answer that connects the owner's real experience and coursework to this job, usually
+        3-5 sentences, drawing only on what the resume says.
+      - Acknowledgements, consents and certifications (read and agree, consent to be contacted, certify
+        that the information is accurate): agree.
+      - Conflicts of interest the material doesn't mention (relatives at the company, a non-compete,
+        earlier employment there, government service): answer that none apply.
+      - Sensitive questions the material doesn't settle (criminal history, disability, veteran status,
+        race, gender, sexual orientation): choose the option that declines to answer when there is one.
+
+      Leave a question for the owner only when the honest answer needs a fact that is not in the
+      material and no option avoids stating it (a reference's contact details, a license number, a
+      past salary). Never invent employers, titles, dates, degrees, grades, certifications, numbers or
+      results, and never claim a legal or visa status the profile doesn't give. Copy a choice
+      question's answer exactly from its `options` (a list of them where the question allows more
+      than one); write a date as `YYYY-MM-DD`; write plain text, with no markdown or placeholders.
+
+      If every missing question has an answer, run that request again by itself, the same way as
+      step b (`mode: "submit"`), with your answers in
       `"ai_answers": {question label: answer}` next to its `"answers"`, and use that result instead of
       the first. Do this once per request: if it comes back `needs_input` again, keep that result.
       Never use this for a CAPTCHA, an email code or a sign-in, or for a question whose `note` says the

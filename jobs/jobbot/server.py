@@ -14,7 +14,7 @@ from .textutil import norm, split_list
 from .worker import Worker
 
 STATIC = Path(__file__).with_name("static")
-SETTING_KEYS = ("profile", "answers", "search", "automation", "llm")
+SETTING_KEYS = ("profile", "answers", "search", "automation")
 ALLOWED_UPLOADS = {".pdf", ".doc", ".docx", ".txt", ".rtf", ".odt"}
 
 
@@ -31,7 +31,7 @@ LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "[::1]", "testserver"}
 SIGNED_OUT = """<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JobBot</title><body style="font:16px system-ui;margin:40px 20px;max-width:30em;color:#222">
 <h2>JobBot</h2><p>This device isn't signed in.</p>
-<p>On your computer, open JobBot and go to <b>Automation &amp; AI &rarr; Phone</b>, then scan the QR code
+<p>On your computer, open JobBot and go to <b>Automation &rarr; Phone</b>, then scan the QR code
 or open its link here.</p></body>"""
 
 
@@ -98,7 +98,6 @@ def create_app(start_background=True, extra_hosts=(), phone_access=False):
         profile = db.get_setting("profile")
         search = db.get_setting("search")
         companies_watched = sum(len(v) for v in search.get("companies", {}).values())
-        llm = db.get_setting("llm")
         fresh, fresh_total = db.fresh_jobs(hours=48, limit=8, min_score=automation.get("alert_min_score", 50))
         for r in fresh:
             r["company_info"] = companies.for_company(r.get("company"))
@@ -132,7 +131,6 @@ def create_app(start_background=True, extra_hosts=(), phone_access=False):
                 "keywords": bool(search.get("field") or split_list(search.get("keywords"))),
                 "companies": companies_watched > 0,
                 "automation": bool(automation.get("enabled")),
-                "ai": bool(llm.get("enabled")),
             },
         }
 
@@ -347,23 +345,12 @@ def create_app(start_background=True, extra_hosts=(), phone_access=False):
     def get_settings(key: str):
         if key not in SETTING_KEYS:
             raise HTTPException(404)
-        value = db.get_setting(key)
-        if key == "llm":
-            import os
-            value = dict(value, has_key=bool(value.get("api_key")), env_key=bool(os.environ.get("ANTHROPIC_API_KEY")),
-                         api_key="")
-        return value
+        return db.get_setting(key)
 
     @app.put("/api/settings/{key}")
     def put_settings(key: str, body=Body(...)):
         if key not in SETTING_KEYS:
             raise HTTPException(404)
-        if key == "llm":
-            old = db.get_setting("llm")
-            body = {k: v for k, v in body.items() if k not in ("has_key", "env_key")}
-            if not body.get("api_key"):
-                body["api_key"] = "" if body.get("clear_key") else old.get("api_key", "")
-            body.pop("clear_key", None)
         if key == "profile":
             old = db.get_setting("profile")
             for f in ("resume_file", "resume_text", "cover_letter_file", "workday_password"):

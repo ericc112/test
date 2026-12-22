@@ -280,25 +280,11 @@ DEFAULT_AUTOMATION = {
     # Actually press Submit without asking. Off by default on purpose.
     "auto_submit": False,
     "submit_min_score": 75,
-    "auto_submit_ai_answers": False,
     "daily_limit": 15,
     "company_limit_30d": 3,
     # Show the browser window. Lets you finish CAPTCHAs or tricky questions yourself.
     "headless": True,
     "assist_timeout_min": 10,
-}
-
-DEFAULT_LLM = {
-    "enabled": False,
-    # Leave blank to use the ANTHROPIC_API_KEY environment variable.
-    "api_key": "",
-    "model": "claude-opus-5-5",
-    # Let Claude answer required free-text questions the profile can't cover.
-    "answer_questions": True,
-    # Also draft optional "Why do you want to work here?" style answers.
-    "answer_optional": False,
-    # Write a tailored cover letter when a form asks for one.
-    "cover_letters": True,
 }
 
 DEFAULTS = {
@@ -309,7 +295,6 @@ DEFAULTS = {
     "learned": [],
     "search": DEFAULT_SEARCH,
     "automation": DEFAULT_AUTOMATION,
-    "llm": DEFAULT_LLM,
 }
 
 
