@@ -226,7 +226,7 @@ async function doAction(id, action) {
 // ------------------------------------------------------------------ views
 const TITLES = {
   dashboard: "Dashboard", jobs: "Jobs", review: "Review queue", applied: "Applied", profile: "Profile",
-  answers: "Answer bank", search: "Search setup", settings: "Automation & AI", activity: "Activity",
+  answers: "Answer bank", search: "Search setup", settings: "Automation", activity: "Activity",
 };
 
 async function viewDashboard(el) {
@@ -689,9 +689,9 @@ async function viewProfile(el) {
     <div class="card">
       <h2 class="section-title">Documents</h2>
       <div class="grid grid-2">
-        <div><label class="field">Resume <span class="hint">PDF works best: JobBot reads it to rank jobs and to ground AI answers.</span>
+        <div><label class="field">Resume <span class="hint">PDF works best: JobBot reads it to rank jobs.</span>
           <input type="file" id="resume-file" accept=".pdf,.doc,.docx,.txt,.rtf,.odt"></label>
-          <div class="small" style="margin-top:6px">${p.resume_file ? `Current: <b>${esc(p.resume_file)}</b> · ${p.resume_text ? `${p.resume_text.length.toLocaleString()} characters of text read` : "no text extracted (use a PDF for AI answers)"}` : '<span class="muted">No resume uploaded yet.</span>'}</div></div>
+          <div class="small" style="margin-top:6px">${p.resume_file ? `Current: <b>${esc(p.resume_file)}</b> · ${p.resume_text ? `${p.resume_text.length.toLocaleString()} characters of text read` : "no text extracted (use a PDF so JobBot can read it)"}` : '<span class="muted">No resume uploaded yet.</span>'}</div></div>
         <div><label class="field">Cover letter file <span class="hint">Optional. Used when a form asks for a cover letter upload.</span>
           <input type="file" id="cl-file" accept=".pdf,.doc,.docx,.txt,.rtf,.odt"></label>
           <div class="small" style="margin-top:6px">${p.cover_letter_file ? `Current: <b>${esc(p.cover_letter_file)}</b>` : '<span class="muted">None.</span>'}</div></div>
@@ -701,7 +701,7 @@ async function viewProfile(el) {
       ${note ? `<p class="muted small" style="margin-top:-6px">${esc(note)}</p>` : ""}
       <div class="form-grid">${fields.map((f) => fieldHtml(f, f[0] === "workday_password" ? "" : p[f[0]] ?? "")).join("")}</div></div>`).join("")}
     <div class="card"><h2 class="section-title">Cover letter template</h2>
-      <p class="muted small" style="margin-top:-6px">Typed into cover-letter text boxes. Placeholders: <code>{company}</code> <code>{title}</code> <code>{name}</code> <code>{summary}</code>. With AI turned on, a tailored letter is written instead.</p>
+      <p class="muted small" style="margin-top:-6px">Typed into cover-letter text boxes. Placeholders: <code>{company}</code> <code>{title}</code> <code>{name}</code> <code>{summary}</code>.</p>
       <textarea name="cover_letter" style="min-height:180px">${esc(p.cover_letter)}</textarea></div>
     <datalist id="eeo-list"><option value="decline"></option></datalist>
     <div class="sticky-save"><button class="btn primary" type="submit">Save profile</button></div>
@@ -890,7 +890,7 @@ async function viewSearch(el) {
   $("#co-name").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } });
 }
 
-// ------------------------------------------------------------------ automation & AI
+// ------------------------------------------------------------------ automation
 function phoneCard(ph) {
   const head = `<div class="card" id="phone-card"><h2 class="section-title">Phone</h2>`;
   if (!ph.enabled) {
@@ -906,8 +906,7 @@ function phoneCard(ph) {
 }
 
 async function viewSettings(el) {
-  const [a, llm, ph] = await Promise.all([api("/api/settings/automation"), api("/api/settings/llm"),
-    api("/api/phone").catch(() => ({ enabled: false }))]);
+  const [a, ph] = await Promise.all([api("/api/settings/automation"), api("/api/phone").catch(() => ({ enabled: false }))]);
   el.innerHTML = `<div class="stack">${phoneCard(ph)}<form id="af" class="stack">
     <div class="card"><h2 class="section-title">Watch employer sites</h2>
       <div class="form-grid">
@@ -928,8 +927,6 @@ async function viewSettings(el) {
         <label class="check"><input type="checkbox" name="auto_submit" ${a.auto_submit ? "checked" : ""}>
           <span>Submit automatically<span class="hint">Greenhouse, Lever, Ashby, Workday and Taleo forms where every required question was answered. Other careers sites wait for you to press Submit.</span></span></label>
         <label class="field">…when the score is at least<input type="number" min="0" max="100" name="submit_min_score" value="${esc(a.submit_min_score)}"></label>
-        <label class="check wide"><input type="checkbox" name="auto_submit_ai_answers" ${a.auto_submit_ai_answers ? "checked" : ""}>
-          <span>Auto-submit even when some answers were written by AI<span class="hint">Off: applications with AI answers wait for you to read them.</span></span></label>
         <label class="field">Daily application limit<input type="number" min="1" name="daily_limit" value="${esc(a.daily_limit)}"></label>
         <label class="field">Max applications per company (30 days)<input type="number" min="1" name="company_limit_30d" value="${esc(a.company_limit_30d)}"></label>
       </div></div>
@@ -938,19 +935,6 @@ async function viewSettings(el) {
         <label class="check wide"><input type="checkbox" name="headless" ${a.headless ? "checked" : ""}>
           <span>Run the browser in the background (headless)<span class="hint">Turn this off to watch JobBot fill forms. When a site shows a CAPTCHA or a question only you can answer, JobBot waits for you to finish in that window.</span></span></label>
         <label class="field">Wait for you this long (minutes)<input type="number" min="1" name="assist_timeout_min" value="${esc(a.assist_timeout_min)}"></label>
-      </div></div>
-    <div class="card"><h2 class="section-title">AI answers (optional)</h2>
-      <p class="muted small" style="margin-top:-6px">Uses Claude to answer the questions your profile and saved answers don't cover, with the best answer your information supports, so applications don't stop for you. It also tailors cover letters.
-        It never invents experience, grades or legal status. AI answers are labelled in the review screen.</p>
-      <div class="form-grid">
-        <label class="check wide"><input type="checkbox" name="llm_enabled" ${llm.enabled ? "checked" : ""}> Use Claude for open questions</label>
-        <label class="field">Anthropic API key <span class="hint">${llm.has_key ? "A key is saved. Leave blank to keep it." : llm.env_key ? "Using ANTHROPIC_API_KEY from the environment." : "Get one at console.anthropic.com. Stored only in your local database."}</span>
-          <input type="password" name="api_key" autocomplete="off" placeholder="${llm.has_key ? "••••••••" : "sk-ant-…"}"></label>
-        <label class="field">Model<input type="text" name="model" value="${esc(llm.model)}"></label>
-        <label class="check"><input type="checkbox" name="answer_questions" ${llm.answer_questions ? "checked" : ""}> Answer required questions</label>
-        <label class="check"><input type="checkbox" name="answer_optional" ${llm.answer_optional ? "checked" : ""}> Also answer optional “Why us?” questions</label>
-        <label class="check"><input type="checkbox" name="cover_letters" ${llm.cover_letters ? "checked" : ""}> Write tailored cover letters</label>
-        ${llm.has_key ? `<label class="check"><input type="checkbox" name="clear_key"> Remove the saved key</label>` : ""}
       </div></div>
     <div class="sticky-save"><button class="btn primary" type="submit">Save settings</button></div>
   </form></div>`;
@@ -975,17 +959,12 @@ async function viewSettings(el) {
         alert_min_score: Math.min(100, Math.max(0, num("alert_min_score"))),
         auto_prepare: f.auto_prepare.checked, prepare_min_score: num("prepare_min_score"),
         auto_submit: f.auto_submit.checked, submit_min_score: num("submit_min_score"),
-        auto_submit_ai_answers: f.auto_submit_ai_answers.checked, daily_limit: Math.max(1, num("daily_limit")),
+        daily_limit: Math.max(1, num("daily_limit")),
         company_limit_30d: Math.max(1, num("company_limit_30d")), headless: f.headless.checked,
         assist_timeout_min: Math.max(1, num("assist_timeout_min")),
       };
       if (auto.auto_submit && !a.auto_submit && !confirm("Turn on automatic submission?\n\nJobBot will submit applications without asking, within your daily and per-company limits.")) return;
       await api("/api/settings/automation", { method: "PUT", body: auto });
-      await api("/api/settings/llm", { method: "PUT", body: {
-        enabled: f.llm_enabled.checked, api_key: f.api_key.value.trim(), model: f.model.value.trim() || "claude-opus-5-5",
-        answer_questions: f.answer_questions.checked, answer_optional: f.answer_optional.checked,
-        cover_letters: f.cover_letters.checked, clear_key: f.clear_key ? f.clear_key.checked : false,
-      } });
       toast("Settings saved");
       refreshState();
       viewSettings(el);

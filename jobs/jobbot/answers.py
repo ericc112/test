@@ -4,7 +4,6 @@ Order of precedence for every question:
   1. your answer for this specific job (typed in the review screen)
   2. your answer bank (patterns you saved once, reused everywhere)
   3. rules that read your profile (name, email, work authorisation, ...)
-  4. Claude, if enabled, for required questions nothing else could answer
 Anything still unanswered and required is reported as missing, never guessed.
 """
 import re
@@ -29,8 +28,7 @@ HUMAN_ONLY = re.compile(
 )
 
 
-# Employer rules about AI use. You agree to these yourself, and JobBot doesn't use
-# AI-written answers on forms that contain them.
+# Employer rules about AI use. You agree to these yourself.
 AI_POLICY = re.compile(
     r"\bai\b.{0,25}(usage|use|policy|attestation|tools?)|(use|usage) of (generative )?(ai|artificial)|"
     r"artificial intelligence|generative|chatgpt|large language model|\bllms?\b",
@@ -83,7 +81,6 @@ class Context:
     overrides: dict = field(default_factory=dict)  # norm(label) -> your answer for this job
     planned: dict = field(default_factory=dict)  # norm(label) -> (answer, source) from the reviewed fill
     files: dict = field(default_factory=dict)
-    llm: object = None
     blocks: dict = field(default_factory=dict)  # work-experience block -> the job from your resume it holds
     learned: list = field(default_factory=list)  # answers you gave on other applications: [{"q", "a", "company"}]
 
@@ -142,7 +139,7 @@ def _years(q, c):
     }
     content = [w for w in words(q.label) if w not in generic and not w.isdigit() and not re.match(r"^\d+\+?$", w)]
     if content:
-        return None  # experience with something specific: ask the human (or Claude)
+        return None  # experience with something specific: ask the human
     if q.kind in TEXT and q.kind != "combobox":
         return yrs
     nums = re.findall(r"\d+", q.label)
@@ -1337,7 +1334,7 @@ def resolve_options(q, a):
 
 
 def answer(q, ctx):
-    """Answer one question without AI."""
+    """Answer one question."""
     if q.kind == "file":
         label = norm(q.label)
         if "autofill" in label:
@@ -1382,39 +1379,11 @@ def answer(q, ctx):
 
 ACK_STATEMENT = re.compile(r"^\W*(\d+\.\s*)?(by (selecting|checking|clicking|submitting|signing)|"
                            r"i (hereby )?(attest|acknowledge|certify|confirm|understand|agree|have read|accept|declare|affirm))\b")
-OPEN_QUESTION = re.compile(r"\?\s*$|^(why|what|how|tell us|describe|share|explain|please (describe|explain|share|tell))\b", re.I)
-
-
-def needs_ai(q, a, optional=False):
-    if a.source in ("human", "skip", "user", "bank") or q.kind == "file" or a.resolved(q):
-        return False
-    if q.required:
-        return True
-    return optional and q.kind in ("textarea", "text") and bool(OPEN_QUESTION.search(q.label or ""))
-
-
 def answer_all(questions, ctx):
-    """Answer every question; ask Claude (once, in a batch) for required leftovers."""
+    """Answer every question."""
     current_from_resume(ctx)
     map_blocks(questions, ctx)
-    answers = {q.key: answer(q, ctx) for q in questions}
-    if ctx.llm is not None:
-        optional = getattr(ctx.llm, "answer_optional", False)
-        todo = [q for q in questions if needs_ai(q, answers[q.key], optional)]
-        cover = [q for q in questions if q.kind in ("textarea", "text") and "cover letter" in norm(q.label)]
-        if todo:
-            for key, (value, note) in ctx.llm.answer_questions(todo, ctx).items():
-                q = next(x for x in questions if x.key == key)
-                a = resolve_options(q, Answer(value, "ai", note=note))
-                if a.resolved(q):
-                    answers[key] = a
-        if cover and getattr(ctx.llm, "write_cover_letters", False):
-            letter = ctx.llm.cover_letter(ctx)
-            if letter:
-                for q in cover:
-                    if answers[q.key].source not in ("user", "bank"):
-                        answers[q.key] = Answer(letter, "ai", note="Tailored cover letter")
-    return answers
+    return {q.key: answer(q, ctx) for q in questions}
 
 
 def missing(questions, answers):

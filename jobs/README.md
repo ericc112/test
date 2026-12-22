@@ -78,7 +78,7 @@ Then, in the app:
 2. **Search setup**: choose internships and/or full-time jobs, pick your business areas and locations, and add **companies to watch**. There's a one-click list of companies with lots of business roles (Stripe, Toast, Brex, Flexport, Ramp…), or type any company name and JobBot finds its Greenhouse, Lever or Ashby board.
 3. Press **Search now**, open a match, and press **Fill application**. JobBot fills the real form in a browser and shows you every answer plus a screenshot. Nothing is sent.
 4. Answer anything it flagged, then **Submit application**.
-5. When you trust it, turn on **Automation & AI → Search automatically** (and, optionally, **Submit automatically**).
+5. When you trust it, turn on **Automation → Search automatically** (and, optionally, **Submit automatically**).
 
 ## Use it on your phone
 
@@ -88,7 +88,7 @@ JobBot runs on your computer, and your phone can open it too:
 python3 -m jobbot --phone
 ```
 
-The terminal (and **Automation & AI → Phone** on the computer) shows a QR code. Scan it with your phone's camera and JobBot opens in your phone's browser. The link carries a private key: the phone stays signed in, and any other device that hasn't opened the link gets nothing. **New link** signs every phone out.
+The terminal (and **Automation → Phone** on the computer) shows a QR code. Scan it with your phone's camera and JobBot opens in your phone's browser. The link carries a private key: the phone stays signed in, and any other device that hasn't opened the link gets nothing. **New link** signs every phone out.
 
 - Your phone has to be on the **same Wi-Fi** as the computer, and the computer has to stay on with JobBot running: it's the computer that searches and fills the forms.
 - The first time, your computer may ask whether Python can accept incoming connections. Choose **Allow** (private networks).
@@ -102,7 +102,7 @@ The JobBot page on claude.ai (see `CLOUD_WORKER.md`) lists the internships and c
 1. Open **Your profile** on the page, fill in your details and upload your resume (PDF). Only you can see it.
 2. Set `JOBBOT_WORKDAY_PASSWORD` in your Claude cloud environment's settings (the environment menu → **Edit** → environment variables): the one password JobBot uses for your accounts on employers' careers sites (Workday, Taleo, iCIMS, SuccessFactors and the rest). Never paste it into a chat or the page.
 3. Tap **Apply** on an internship. That's it: a scheduled Claude cloud session runs JobBot every 3 hours (or right away when you tap **Start now**), fills in the application and sends it. The result, every answer and a screenshot show up under **Applying**.
-4. If the form asks something your profile and saved answers don't cover, the cloud session answers it the way JobBot's AI does (the best answer your information supports; see [AI answers](#ai-answers-optional)) and sends the application, with those answers labelled **AI**. Only a question whose honest answer needs a fact JobBot doesn't have shows up under **Applying** with the employer's own choices: answer it and tap **Apply with these answers**.
+4. If the form asks something your profile and saved answers don't cover, the cloud session answers it itself (the best answer your information supports, by the rules in `CLOUD_WORKER.md`, step b2) and sends the application, with those answers labelled **AI**. Only a question whose honest answer needs a fact JobBot doesn't have shows up under **Applying** with the employer's own choices: answer it and tap **Apply with these answers**.
 
 The page lists the internships JobBot can send by itself; tick **Show ones you apply to on their site** for the rest. A scheduled cloud session rebuilds the list twice a day (`jobs/LIST_REFRESH.md`, which runs `python3 -m jobbot page-feed --search`), so it is never more than a day old, and leaves out postings 30 or more days old. **Add a link** takes a posting from any site, LinkedIn and Indeed included (see *Where it can apply*). The cloud session only sends applications you tapped Apply on, and stops if a site shows a CAPTCHA, a bot check or an email confirmation.
 
@@ -122,7 +122,7 @@ python3 -m jobbot read-listings --text copied.txt --no-find      # just read, do
 | Step | What happens | Sends anything? |
 |---|---|---|
 | **Fill** | Opens the application form, answers every question it can, takes a screenshot. Your resume is only attached at Submit. | No |
-| **Review** | You see each question, the answer, and where it came from (Profile, Answer bank, You, AI) | No |
+| **Review** | You see each question, the answer, and where it came from (Profile, Answer bank, You) | No |
 | **Submit** | Fills the form again with the answers you reviewed, presses Submit, and checks for a confirmation | Yes |
 
 Each answer comes from the first of these that applies:
@@ -131,13 +131,12 @@ Each answer comes from the first of these that applies:
 2. your **answer bank**: "question contains X → answer Y", saved once and reused everywhere (answers you give in the review screen can be saved here with one tick)
 3. rules that read your profile: name, contact details, links, location, work authorisation and sponsorship, education and student questions, salary, start date, "how did you hear about us" (for jobs found on the employer's own site: their website or careers page), EEO questions (default: decline to answer); common screening questions: conflicts of interest, government and political ties, background, availability and shifts, locations, cohorts and areas of interest (this job's first, then near you, then "no preference"), residency, languages, tools you've used, your last available date (from the program dates in the posting), the employer's AI screening and contact about other jobs (agreed; marketing follows your opt-in), with answers matched to however the form words its options ("Not to my knowledge", "I have never been employed by…", a salary or experience range); and ties to the employer: "Have you worked here before?" and "Does anyone in your family work here?" are Yes for the companies you list in your profile and No everywhere else, with their "If yes, give the details" follow-ups left blank or "N/A"
 4. **your answers on other applications**: when a form asks what you've answered before in other words ("What are your salary expectations?" after "Minimum pay desired"), your earlier answer, fitted to this form's options. JobBot remembers every answer you give in the review screen; it reuses one only when every key word of the new question matches the old one, so "years of experience in finance" never borrows your answer to "years of experience"
-5. Claude, if you turn on AI, for required questions nothing else covered: the best answer your information supports (see [AI answers](#ai-answers-optional)); it also sees your earlier answers
 
 **Work experience comes from your resume.** Forms that ask for each job again (Workday's "Work Experience 1, 2, 3…") get every job's title, company, location, From and To dates and bullet points from the resume you uploaded, each block from its own job (the one whose company or title the form already shows, else the one in that place in your resume). A job still going ("August 2024 – Present") ticks "I currently work here" and has no end date.
 
 **Answers from elsewhere.** Answers you gave on the JobBot page, or on another computer, come in with `python -m jobbot import-answers jobbot-answers.json` (or put `jobbot-answers.json` next to the `jobs` folder and Start-JobBot.bat brings it in each time it starts).
 
-Without AI, a required question with no answer is never guessed: the job goes to *Review → Needs you* with the question ready to answer. With AI on, that only happens when the honest answer needs a fact JobBot doesn't have (a reference's phone number, a license number).
+A required question with no answer is never guessed: the job goes to *Review → Needs you* with the question ready to answer.
 
 ### Where it can apply
 
@@ -161,8 +160,8 @@ Filling in can save a draft in your account with that employer (Workday stops at
 ### Things it won't do
 
 - **Solve CAPTCHAs or get past bot checks.** If a site shows one, the job is marked *Blocked* or *Apply on site*. Turn off *headless* in settings and JobBot waits in a visible browser window while you finish it yourself.
-- **Answer questions meant for you.** Questions like "prove you're not a bot" or puzzles are left for you, as are employers' **AI-use attestations**. When a form contains an AI-use policy, AI answers are switched off for that application.
-- **Submit anything you didn't approve.** Auto-submit is off by default. When on, it only submits Greenhouse, Lever, Ashby, Workday or Taleo forms where every required question was answered and the match score clears your threshold. It skips forms with AI-written answers unless you allow them, and it stops at your daily limit (default 15) and your per-company limit (default 3 per 30 days).
+- **Answer questions meant for you.** Questions like "prove you're not a bot" or puzzles are left for you, as are employers' **AI-use attestations**.
+- **Submit anything you didn't approve.** Auto-submit is off by default. When on, it only submits Greenhouse, Lever, Ashby, Workday or Taleo forms where every required question was answered and the match score clears your threshold. It stops at your daily limit (default 15) and your per-company limit (default 3 per 30 days).
 - **Retry an unconfirmed submit.** If Submit was pressed but no confirmation appeared, the job is marked *Unconfirmed*. Check your email instead of applying twice.
 
 ## Job sources
@@ -196,24 +195,6 @@ Every job is classified by its **title** first, because board categories are unr
 **Pay is shown in dollars per hour.** JobBot reads it from the board's salary fields or the pay range in the description ("$29 - $33 per hour", "Base Salary: $45,000 – $60,000"), and ignores dollar figures that aren't wages (funding, stipends, referral bonuses). Yearly or monthly pay is converted at 40 hours a week and marked "≈". When a posting lists rates by degree level, the undergraduate rate is shown.
 
 Jobs are ranked 0-100. The score combines title match, your skills found in the description, location fit, how recent the posting is, and pay against your minimum. Roles that ask for a business degree get a small boost, as do jobs JobBot can apply to directly. A remote job limited to other countries, or an on-site job elsewhere, loses points. The same job on two boards is shown once, preferring the one JobBot can apply to directly.
-
-## AI answers (optional)
-
-In **Automation & AI**, turn on *Use Claude* and paste an Anthropic API key (or set `ANTHROPIC_API_KEY`). Claude then:
-
-- answers the required questions your profile and answer bank don't cover (free text and multiple choice), in one request per page of the form;
-- writes a tailored cover letter when a form has a cover-letter box (optional);
-- optionally drafts answers to optional "Why do you want to work here?" questions.
-
-It sees your profile, your answer bank, your resume text and the job posting, and gives the answer you would give, so applications don't stop for you:
-
-- **facts** come from your profile and resume, and from what follows from them (living in Texas means you're not a California resident; a U.S. citizen needs no sponsorship);
-- **choices** like cohort, start and end dates, office or shift go to whatever fits you and the posting (the program's dates, the location nearest you);
-- **"Why us?" and experience questions** get a specific answer built from your real experience;
-- **acknowledgements and consents** are agreed to, and conflict questions it has no sign of (relatives there, a non-compete) are answered "no";
-- **sensitive questions** (criminal history, disability, demographics) get "decline to answer" when the form offers it.
-
-It never invents employers, dates, grades, certifications or results, or a legal status your profile doesn't give; a question that would need one is left for you. AI answers are labelled **AI** in the review screen. To let applications with AI answers go out on their own, also tick *Auto-submit even when some answers were written by AI*. The default model is `claude-opus-5-5`; with prompt caching, answering a page's leftover questions usually costs a few cents.
 
 ## Command line
 
@@ -252,7 +233,6 @@ jobbot/
   scoring.py      0-100 match score with reasons
   ats.py          recognise Greenhouse/Lever/Ashby, resolve aggregator Apply links
   answers.py      question → answer rules, answer bank, safety checks
-  llm.py          optional Claude answers and cover letters
   apply/          Playwright engine + in-page form extractor (extract.js)
   pipeline.py     search, rescore, auto-submit policy, scheduler, employer-site watcher
   worker.py       background browser worker

@@ -221,7 +221,7 @@ def can_auto_submit(job, attempt, automation):
     if (job.get("score") or 0) < automation.get("submit_min_score", 75):
         return False, "score below auto-submit threshold"
     fields = (attempt or {}).get("fields") or []
-    if any(f.get("source") == "ai" for f in fields) and not automation.get("auto_submit_ai_answers"):
+    if any(f.get("source") == "ai" for f in fields):
         return False, "contains AI-written answers for you to review"
     if db.applied_since(24) + db.unconfirmed_since(24) >= automation.get("daily_limit", 15):
         return False, "daily limit reached"

@@ -7,7 +7,6 @@ from .answers import Context
 from .apply.engine import Engine
 from .apply.taleo import TaleoEngine, is_taleo
 from .apply.workday import WorkdayEngine, is_workday, password
-from .llm import Claude
 from .textutil import norm
 
 ACTIVE = ("queued", "preparing", "submitting")
@@ -34,7 +33,6 @@ def build_context(job, mode):
         overrides={norm(k): v for k, v in (job.get("answers") or {}).items()},
         planned=planned,
         files=files,
-        llm=Claude.from_settings(db.get_setting("llm")),
         learned=learned(),
     )
 

@@ -608,28 +608,15 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual(missing([question], answers), [question])
 
 
-class FakeLLM:
-    answer_optional = False
-    write_cover_letters = False
-
-    def __init__(self):
-        self.asked = []
-
-    def answer_questions(self, questions, ctx):
-        self.asked += [x.label for x in questions]
-        return {x.key: ("I scaled Postgres to 10TB.", "test") for x in questions}
-
-
-class LLMFallbackTests(unittest.TestCase):
-    def test_llm_only_gets_unanswered_required_questions(self):
+class UnansweredTests(unittest.TestCase):
+    def test_required_question_nothing_covers_is_left_for_you(self):
         qs = [Question("a", "text", "First Name", True), Question("b", "textarea", "Describe a time you scaled a database.", True),
-              Question("c", "textarea", "Anything else?", False), Question("d", "text", "Prove you are not a bot", True)]
-        llm = FakeLLM()
-        out = answer_all(qs, Context(profile=PROFILE, bank=DEFAULT_ANSWERS, llm=llm))
-        self.assertEqual(llm.asked, ["Describe a time you scaled a database."])
-        self.assertEqual(out["b"].source, "ai")
+              Question("d", "text", "Prove you are not a bot", True)]
+        out = answer_all(qs, Context(profile=PROFILE, bank=DEFAULT_ANSWERS))
         self.assertEqual(out["a"].source, "profile")
+        self.assertFalse(out["b"].resolved(qs[1]))
         self.assertEqual(out["d"].source, "human")
+        self.assertEqual([q.key for q in missing(qs, out)], ["b", "d"])
 
 
 if __name__ == "__main__":

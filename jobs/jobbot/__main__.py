@@ -31,7 +31,7 @@ def cmd_serve(args):
         where = "" if args.phone_address else " (same Wi-Fi)"
         print(f"\nPhone access is on. On your phone{where}, scan this or open the link:\n")
         phone.qr_terminal(link)
-        print(f"\n  {link}\n\nKeep it private: it signs a device in. The same QR is in Automation & AI on this computer.")
+        print(f"\n  {link}\n\nKeep it private: it signs a device in. The same QR is in Automation on this computer.")
     if not args.no_browser:
         threading.Timer(1.5, lambda: webbrowser.open(url)).start()
     extra = [] if args.host in ("127.0.0.1", "localhost", "0.0.0.0") else [args.host]
@@ -87,8 +87,8 @@ def cmd_apply_batch(args):
     Used by the cloud runner behind the JobBot page: requests come from the page's Apply
     button, and the results go back to it. Results are saved after each request. Each request:
     {"k", "mode": "prepare"|"submit", "title", "company", "url", "source", "location", "answers": {question: answer},
-     "ai_answers": {question: answer}}. "ai_answers" are ones Claude wrote (the cloud runner answers what JobBot
-    couldn't, as llm.SYSTEM says); they're used like "answers", which win over them, and are labelled AI.
+     "ai_answers": {question: answer}}. "ai_answers" are ones the cloud runner wrote for questions JobBot
+    couldn't answer (CLOUD_WORKER.md, step b2); they're used like "answers", which win over them, and are labelled AI.
     """
     import shutil
     import time
@@ -400,7 +400,7 @@ def main(argv=None):
     s.add_argument("--out", help="write the listings as JSON here")
     s.set_defaults(fn=cmd_read_listings)
     s = sub.add_parser("settings", help="show or set a settings block as JSON")
-    s.add_argument("key", choices=["profile", "answers", "search", "automation", "llm"])
+    s.add_argument("key", choices=["profile", "answers", "search", "automation"])
     s.add_argument("value", nargs="?")
     s.set_defaults(fn=cmd_settings)
     argv = sys.argv[1:] if argv is None else argv

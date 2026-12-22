@@ -66,15 +66,9 @@ class ServerTests(unittest.TestCase):
         r = self.client.post("/api/upload/resume", files={"file": ("x.exe", b"MZ", "application/octet-stream")})
         self.assertEqual(r.status_code, 400)
 
-    def test_api_key_is_never_returned(self):
-        self.client.put("/api/settings/llm", json={"enabled": True, "api_key": "sk-ant-secret", "model": "claude-opus-5-5"})
-        got = self.client.get("/api/settings/llm").json()
-        self.assertEqual((got["api_key"], got["has_key"]), ("", True))
-        # Saving again without a key keeps the stored one.
-        self.client.put("/api/settings/llm", json={"enabled": True, "api_key": ""})
-        self.assertEqual(db.get_setting("llm")["api_key"], "sk-ant-secret")
-        self.client.put("/api/settings/llm", json={"enabled": False, "api_key": "", "clear_key": True})
-        self.assertEqual(db.get_setting("llm")["api_key"], "")
+    def test_there_are_no_ai_settings(self):
+        self.assertEqual(self.client.get("/api/settings/llm").status_code, 404)
+        self.assertEqual(self.client.put("/api/settings/llm", json={"enabled": True}).status_code, 404)
 
     def test_job_actions(self):
         for action, status in (("skip", "skipped"), ("restore", "new"), ("mark_applied", "applied")):
