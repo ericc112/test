@@ -1,0 +1,8198 @@
+{
+ "date": "2026-12-17",
+ "pulled": "2026-12-17T20:52Z",
+ "games": 3,
+ "props": 1675,
+ "n_sims": 50000,
+ "model_version": "v3 candidate: v2 + shrink to the market past an 8-point disagreement (user audit) + headroom minutes sharing + assist-share fix + team margin and total anchored to DraftKings' line (simulation study 2026-11-07)",
+ "shadow_version": null,
+ "track": {
+  "graded": 3354,
+  "holdout": 750,
+  "labels": [
+   {
+    "label": "High",
+    "stat": "all",
+    "legs": 49,
+    "pred": 0.6720612244897959,
+    "real": 0.7551020408163265,
+    "gap": 0.0830408163265306,
+    "se": 0.06143238339855825
+   },
+   {
+    "label": "Low",
+    "stat": "all",
+    "legs": 891,
+    "pred": 0.5133904601571267,
+    "real": 0.5331088664421998,
+    "gap": 0.019718406285073042,
+    "se": 0.016713865926589907
+   },
+   {
+    "label": "Medium",
+    "stat": "all",
+    "legs": 2414,
+    "pred": 0.5675784589892294,
+    "real": 0.5140845070422535,
+    "gap": -0.053493951946975926,
+    "se": 0.010172530441569742
+   }
+  ],
+  "published": {
+   "n": 212,
+   "hit": 0.5660377358490566,
+   "pred": 0.6147235849056605
+  },
+  "skill_holdout": {
+   "model": {
+    "n": 750,
+    "brier": 0.2677128773333333,
+    "logloss": 0.7330603917238835
+   },
+   "market": {
+    "n": 587,
+    "brier": 0.252662541737649,
+    "logloss": 0.6985579914080906
+   },
+   "hist": {
+    "n": 303,
+    "brier": 0.3042635088778878,
+    "logloss": 1.0698365789760367
+   },
+   "final": {
+    "n": 750,
+    "brier": 0.26135339924,
+    "logloss": 0.7175224058261909
+   },
+   "same_legs_n": 587,
+   "same_legs": {
+    "p_model": {
+     "n": 587,
+     "brier": 0.26227560988074955,
+     "logloss": 0.7200850490660761
+    },
+    "p_market": {
+     "n": 587,
+     "brier": 0.252662541737649,
+     "logloss": 0.6985579914080906
+    },
+    "p_final": {
+     "n": 587,
+     "brier": 0.25596757451448043,
+     "logloss": 0.7053090139462905
+    }
+   }
+  }
+ },
+ "clv": {
+  "legs": 492,
+  "with_clv": 72,
+  "missing": {
+   "no DraftKings price before tip": 396,
+   "no DraftKings price when priced": 24
+  },
+  "mean_clv": 0.0,
+  "beat_close": 0.0,
+  "by_list_stat": {
+   "model:assists": {
+    "n": 7,
+    "mean": 0.0
+   },
+   "history:pts + reb + ast": {
+    "n": 22,
+    "mean": 0.0
+   },
+   "history:pts + reb": {
+    "n": 5,
+    "mean": 0.0
+   },
+   "history:points": {
+    "n": 8,
+    "mean": 0.0
+   },
+   "model:points": {
+    "n": 6,
+    "mean": 0.0
+   },
+   "history:pts + ast": {
+    "n": 3,
+    "mean": 0.0
+   },
+   "history:3-pointers made": {
+    "n": 2,
+    "mean": 0.0
+   },
+   "history:reb + ast": {
+    "n": 5,
+    "mean": 0.0
+   },
+   "model:pts + reb + ast": {
+    "n": 2,
+    "mean": 0.0
+   },
+   "history:rebounds": {
+    "n": 5,
+    "mean": 0.0
+   },
+   "model:pts + reb": {
+    "n": 5,
+    "mean": 0.0
+   },
+   "model:rebounds": {
+    "n": 1,
+    "mean": 0.0
+   },
+   "history:assists": {
+    "n": 1,
+    "mean": 0.0
+   }
+  },
+  "flags": []
+ },
+ "tilt": {
+  "pra": {
+   "all": -0.1797095424650462,
+   "top5": -0.29308399017709375,
+   "bench": 0.11918672877580622
+  },
+  "pa": {
+   "all": -0.2421789840139221,
+   "top5": -0.26824872094706953
+  },
+  "pr": {
+   "all": -0.2266929130658058,
+   "top5": -0.29080087662872306,
+   "bench": 0.07247758356114146
+  },
+  "pts": {
+   "all": -0.14585629914727827,
+   "top5": -0.2814821205026126,
+   "bench": 0.14626085454113427
+  },
+  "ra": {
+   "all": -0.27827600256407115,
+   "top5": -0.27221389871026375
+  },
+  "reb": {
+   "all": -0.2728697954756078,
+   "top5": -0.2376077319431549,
+   "bench": -0.42097046231191015
+  },
+  "ast": {
+   "all": -0.2085906577030017,
+   "top5": -0.2085906577030017
+  },
+  "tpm": {
+   "all": 0.06703447402877526,
+   "bench": 0.17618941100519367
+  }
+ },
+ "bias": {
+  "pts + reb + ast": -0.22,
+  "pts + ast": -0.26,
+  "pts + reb": -0.11,
+  "points": -0.08,
+  "reb + ast": -0.15,
+  "rebounds": -0.04,
+  "assists": -0.25,
+  "3-pointers made": -0.15
+ },
+ "entry": null,
+ "likely_dropped": [
+  {
+   "player": "Aaron Nesmith",
+   "team": "IND",
+   "side": "under",
+   "line": 20.5,
+   "stat": "pts + reb + ast",
+   "p": 0.558,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Aaron Nesmith",
+   "team": "IND",
+   "side": "under",
+   "line": 6.5,
+   "stat": "reb + ast",
+   "p": 0.557,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Trevon Brazile",
+   "team": "DEN",
+   "side": "under",
+   "line": 7.5,
+   "stat": "reb + ast",
+   "p": 0.552,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "Onyeka Okongwu",
+   "team": "ATL",
+   "side": "under",
+   "line": 23.5,
+   "stat": "pts + reb",
+   "p": 0.551,
+   "against": [
+    "matchup",
+    "usage"
+   ]
+  },
+  {
+   "player": "Jamal Murray",
+   "team": "DEN",
+   "side": "under",
+   "line": 33.5,
+   "stat": "pts + reb + ast",
+   "p": 0.55,
+   "against": [
+    "history"
+   ]
+  },
+  {
+   "player": "Zaccharie Risacher",
+   "team": "DAL",
+   "side": "under",
+   "line": 11.5,
+   "stat": "points",
+   "p": 0.549,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "Obi Toppin",
+   "team": "IND",
+   "side": "over",
+   "line": 5.5,
+   "stat": "reb + ast",
+   "p": 0.546,
+   "against": [
+    "history",
+    "matchup"
+   ]
+  },
+  {
+   "player": "Kingston Flemings",
+   "team": "ATL",
+   "side": "under",
+   "line": 16.5,
+   "stat": "pts + reb",
+   "p": 0.546,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "Donovan Clingan",
+   "team": "POR",
+   "side": "under",
+   "line": 26.5,
+   "stat": "pts + reb + ast",
+   "p": 0.545,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "Scoot Henderson",
+   "team": "POR",
+   "side": "under",
+   "line": 14.5,
+   "stat": "points",
+   "p": 0.545,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Santi Aldama",
+   "team": "DAL",
+   "side": "over",
+   "line": 6.5,
+   "stat": "points",
+   "p": 0.54,
+   "against": [
+    "history"
+   ]
+  },
+  {
+   "player": "Dominick Barlow",
+   "team": "PHI",
+   "side": "over",
+   "line": 2.5,
+   "stat": "rebounds",
+   "p": 0.558,
+   "against": [
+    "matchup"
+   ]
+  },
+  {
+   "player": "Daniel Gafford",
+   "team": "DAL",
+   "side": "under",
+   "line": 20.5,
+   "stat": "pts + reb",
+   "p": 0.54,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Deni Avdija",
+   "team": "POR",
+   "side": "under",
+   "line": 7.0,
+   "stat": "assists",
+   "p": 0.539,
+   "against": [
+    "history",
+    "matchup",
+    "usage"
+   ]
+  },
+  {
+   "player": "Aaron Nesmith",
+   "team": "IND",
+   "side": "under",
+   "line": 17.5,
+   "stat": "pts + reb",
+   "p": 0.537,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Onyeka Okongwu",
+   "team": "ATL",
+   "side": "under",
+   "line": 26.5,
+   "stat": "pts + reb + ast",
+   "p": 0.537,
+   "against": [
+    "matchup",
+    "usage"
+   ]
+  },
+  {
+   "player": "Aaron Wiggins",
+   "team": "ATL",
+   "side": "under",
+   "line": 20.5,
+   "stat": "pts + reb",
+   "p": 0.537,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Naji Marshall",
+   "team": "DAL",
+   "side": "under",
+   "line": 15.5,
+   "stat": "pts + reb",
+   "p": 0.535,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "Donovan Clingan",
+   "team": "POR",
+   "side": "under",
+   "line": 23.5,
+   "stat": "pts + reb",
+   "p": 0.534,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Naji Marshall",
+   "team": "DAL",
+   "side": "under",
+   "line": 6.5,
+   "stat": "reb + ast",
+   "p": 0.534,
+   "against": [
+    "matchup",
+    "usage"
+   ]
+  },
+  {
+   "player": "Caleb Martin",
+   "team": "DAL",
+   "side": "under",
+   "line": 15.5,
+   "stat": "pts + reb + ast",
+   "p": 0.53,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Ja Morant",
+   "team": "POR",
+   "side": "under",
+   "line": 30.5,
+   "stat": "pts + reb + ast",
+   "p": 0.528,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "Ja Morant",
+   "team": "POR",
+   "side": "under",
+   "line": 20.5,
+   "stat": "points",
+   "p": 0.527,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "Aaron Nesmith",
+   "team": "IND",
+   "side": "under",
+   "line": 13.5,
+   "stat": "points",
+   "p": 0.527,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Cooper Flagg",
+   "team": "DAL",
+   "side": "under",
+   "line": 34.5,
+   "stat": "pts + reb",
+   "p": 0.527,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Nickeil Alexander-Walker",
+   "team": "ATL",
+   "side": "under",
+   "line": 25.5,
+   "stat": "pts + reb",
+   "p": 0.526,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "Trevon Brazile",
+   "team": "DEN",
+   "side": "under",
+   "line": 7.5,
+   "stat": "points",
+   "p": 0.525,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "VJ Edgecombe",
+   "team": "PHI",
+   "side": "over",
+   "line": 5.0,
+   "stat": "rebounds",
+   "p": 0.525,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Scoot Henderson",
+   "team": "POR",
+   "side": "under",
+   "line": 19.5,
+   "stat": "pts + reb + ast",
+   "p": 0.524,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Naji Marshall",
+   "team": "DAL",
+   "side": "under",
+   "line": 12.5,
+   "stat": "points",
+   "p": 0.522,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "Dyson Daniels",
+   "team": "ATL",
+   "side": "under",
+   "line": 19.5,
+   "stat": "pts + reb",
+   "p": 0.52,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Scoot Henderson",
+   "team": "POR",
+   "side": "under",
+   "line": 16.5,
+   "stat": "pts + reb",
+   "p": 0.519,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Ja Morant",
+   "team": "POR",
+   "side": "under",
+   "line": 24.5,
+   "stat": "pts + reb",
+   "p": 0.518,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "Daniel Gafford",
+   "team": "DAL",
+   "side": "under",
+   "line": 12.5,
+   "stat": "points",
+   "p": 0.518,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Kingston Flemings",
+   "team": "ATL",
+   "side": "under",
+   "line": 23.5,
+   "stat": "pts + reb + ast",
+   "p": 0.517,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "Aaron Wiggins",
+   "team": "ATL",
+   "side": "under",
+   "line": 16.5,
+   "stat": "points",
+   "p": 0.516,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Scoot Henderson",
+   "team": "POR",
+   "side": "under",
+   "line": 2.5,
+   "stat": "assists",
+   "p": 0.515,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "Max Christie",
+   "team": "DAL",
+   "side": "under",
+   "line": 6.5,
+   "stat": "points",
+   "p": 0.515,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "Ivica Zubac",
+   "team": "IND",
+   "side": "under",
+   "line": 25.5,
+   "stat": "pts + reb",
+   "p": 0.514,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "VJ Edgecombe",
+   "team": "PHI",
+   "side": "under",
+   "line": 12.5,
+   "stat": "points",
+   "p": 0.513,
+   "against": [
+    "history",
+    "matchup"
+   ]
+  },
+  {
+   "player": "Santi Aldama",
+   "team": "DAL",
+   "side": "over",
+   "line": 10.5,
+   "stat": "pts + reb",
+   "p": 0.51,
+   "against": [
+    "history",
+    "matchup"
+   ]
+  },
+  {
+   "player": "Dyson Daniels",
+   "team": "ATL",
+   "side": "under",
+   "line": 7.0,
+   "stat": "assists",
+   "p": 0.509,
+   "against": [
+    "matchup",
+    "usage"
+   ]
+  },
+  {
+   "player": "Kentavious Caldwell-Pope",
+   "team": "PHI",
+   "side": "under",
+   "line": 1.5,
+   "stat": "assists",
+   "p": 0.508,
+   "against": [
+    "history",
+    "matchup",
+    "usage"
+   ]
+  },
+  {
+   "player": "Nickeil Alexander-Walker",
+   "team": "ATL",
+   "side": "under",
+   "line": 28.5,
+   "stat": "pts + reb + ast",
+   "p": 0.507,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "Naji Marshall",
+   "team": "DAL",
+   "side": "under",
+   "line": 18.5,
+   "stat": "pts + reb + ast",
+   "p": 0.506,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "Nikola Jokić",
+   "team": "DEN",
+   "side": "under",
+   "line": 25.5,
+   "stat": "points",
+   "p": 0.506,
+   "against": [
+    "matchup"
+   ]
+  },
+  {
+   "player": "Nikola Jokić",
+   "team": "DEN",
+   "side": "under",
+   "line": 12.0,
+   "stat": "rebounds",
+   "p": 0.504,
+   "against": [
+    "matchup"
+   ]
+  },
+  {
+   "player": "Ivica Zubac",
+   "team": "IND",
+   "side": "under",
+   "line": 27.5,
+   "stat": "pts + reb + ast",
+   "p": 0.503,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Trevon Brazile",
+   "team": "DEN",
+   "side": "under",
+   "line": 14.0,
+   "stat": "pts + reb",
+   "p": 0.503,
+   "against": [
+    "usage"
+   ]
+  },
+  {
+   "player": "Donovan Clingan",
+   "team": "POR",
+   "side": "under",
+   "line": 11.5,
+   "stat": "points",
+   "p": 0.501,
+   "against": [
+    "history",
+    "usage"
+   ]
+  },
+  {
+   "player": "Pascal Siakam",
+   "team": "IND",
+   "side": "under",
+   "line": 30.5,
+   "stat": "pts + reb + ast",
+   "p": 0.5,
+   "against": [
+    "history"
+   ]
+  },
+  {
+   "player": "Anfernee Simons",
+   "team": "PHI",
+   "side": "over",
+   "line": 7.5,
+   "stat": "points",
+   "p": 0.5,
+   "against": [
+    "history",
+    "usage"
+   ]
+  }
+ ],
+ "model": [
+  {
+   "id": "5421",
+   "event_id": "401910130",
+   "player_id": "4431736",
+   "stat_key": "pr",
+   "p_uncal": 0.5636,
+   "se_p": 0.0052,
+   "top5": true,
+   "player": "Toumani Camara",
+   "team": "POR",
+   "game": "POR @ IND",
+   "opp": "IND",
+   "stat": "pts + reb",
+   "side": "over",
+   "line": 18.5,
+   "p": 0.5636,
+   "conf": "Medium",
+   "verdict": "LEAN (Medium: show, don't enter)",
+   "model": 0.553,
+   "market": 0.523,
+   "hist": null,
+   "hist_n": 0,
+   "median": 19,
+   "mean": 19.8,
+   "q25": 13,
+   "q75": 25,
+   "minutes": 34.1,
+   "dk": {
+    "line": 19.5,
+    "over": "-104",
+    "under": "-127",
+    "book": "DraftKings",
+    "q": 0.4768,
+    "carried": 0.523
+   },
+   "dk2": {
+    "book": "Dabble",
+    "line": 18.5,
+    "over": 2,
+    "under": 2,
+    "q": 0.5,
+    "carried": 0.5
+   },
+   "role": {
+    "starter": true,
+    "min": 35.2,
+    "min_sd": 4.7,
+    "season_min": 31.4,
+    "last5_min": [
+     34.0,
+     37.0,
+     32.0,
+     37.0,
+     35.0
+    ]
+   },
+   "rotation": [
+    {
+     "name": "Deni Avdija",
+     "min": 35.7,
+     "season": 32.9,
+     "starter": true
+    },
+    {
+     "name": "Toumani Camara",
+     "min": 35.2,
+     "season": 31.4,
+     "starter": true
+    },
+    {
+     "name": "Ja Morant",
+     "min": 33.6,
+     "season": 29.6,
+     "starter": true
+    },
+    {
+     "name": "Donovan Clingan",
+     "min": 28.8,
+     "season": 27.4,
+     "starter": true
+    },
+    {
+     "name": "Scoot Henderson",
+     "min": 28.1,
+     "season": 25.1,
+     "starter": false
+    },
+    {
+     "name": "Sidy Cissoko",
+     "min": 26.0,
+     "season": 25.6,
+     "starter": false
+    },
+    {
+     "name": "Jayson Kent",
+     "min": 16.8,
+     "season": 13.1,
+     "starter": true
+    },
+    {
+     "name": "Robert Williams III",
+     "min": 15.9,
+     "season": 16.4,
+     "starter": false
+    },
+    {
+     "name": "Micah Potter",
+     "min": 8.7,
+     "season": 8.7,
+     "starter": false
+    },
+    {
+     "name": "Chris Youngblood",
+     "min": 7.2,
+     "season": 11.2,
+     "starter": false
+    }
+   ],
+   "team_injuries": [
+    {
+     "name": "Jrue Holiday",
+     "status": "Out"
+    },
+    {
+     "name": "Damian Lillard",
+     "status": "Out"
+    }
+   ],
+   "outs": [
+    {
+     "name": "Damian Lillard",
+     "value": 2.77
+    },
+    {
+     "name": "Jrue Holiday",
+     "value": 0.92
+    }
+   ],
+   "with_without": [
+    {
+     "name": "Damian Lillard",
+     "with": {
+      "n": 18,
+      "min": 30.0,
+      "avg": 15.3
+     },
+     "without": {
+      "n": 8,
+      "min": 34.6,
+      "avg": 21.0
+     }
+    },
+    {
+     "name": "Jrue Holiday",
+     "with": {
+      "n": 22,
+      "min": 30.7,
+      "avg": 16.9
+     },
+     "without": {
+      "n": 4,
+      "min": 35.2,
+      "avg": 18.2
+     }
+    }
+   ],
+   "held": [],
+   "pulled": "2026-12-17T20:52Z",
+   "odds_type": "standard",
+   "p_home": 0.43,
+   "season": [
+    10,
+    16,
+    26
+   ],
+   "last5": [
+    3,
+    2,
+    5
+   ],
+   "h2h": [
+    2,
+    2,
+    4
+   ],
+   "per36": 19.6,
+   "h2h_per36": 21.1,
+   "season_avg": 17.1,
+   "last_games": [
+    26.0,
+    11.0,
+    21.0,
+    24.0,
+    17.0
+   ],
+   "h2h_games": [
+    [
+     "2024-11-28",
+     12.0,
+     24.0
+    ],
+    [
+     "2025-02-05",
+     20.0,
+     36.0
+    ],
+    [
+     "2026-03-09",
+     18.0,
+     28.0
+    ],
+    [
+     "2026-03-18",
+     19.0,
+     30.0
+    ]
+   ],
+   "opp_allows": null,
+   "flags": false,
+   "verified": "VERIFIED with warnings",
+   "warns": [
+    "tilt: tonight's raw simulation-vs-DraftKings tilt on pr is -0.29 logit (limit 0.25) with no cause logged in data/nba_tilt_causes.json"
+   ],
+   "start": "2026-12-17T19:00:00.000-05:00",
+   "games": [
+    [
+     "2026-10-22",
+     "PHX",
+     1,
+     23.0,
+     20.0
+    ],
+    [
+     "2026-10-24",
+     "SAC",
+     0,
+     27.0,
+     21.0
+    ],
+    [
+     "2026-10-28",
+     "LAL",
+     0,
+     24.0,
+     13.0
+    ],
+    [
+     "2026-10-30",
+     "MEM",
+     1,
+     26.0,
+     15.0
+    ],
+    [
+     "2026-10-31",
+     "UTAH",
+     0,
+     31.0,
+     18.0
+    ],
+    [
+     "2026-11-03",
+     "DEN",
+     0,
+     31.0,
+     14.0
+    ],
+    [
+     "2026-11-05",
+     "PHX",
+     0,
+     32.0,
+     15.0
+    ],
+    [
+     "2026-11-07",
+     "LAL",
+     0,
+     30.0,
+     24.0
+    ],
+    [
+     "2026-11-08",
+     "SA",
+     1,
+     21.0,
+     8.0
+    ],
+    [
+     "2026-11-11",
+     "OKC",
+     1,
+     30.0,
+     15.0
+    ],
+    [
+     "2026-11-12",
+     "OKC",
+     1,
+     38.0,
+     19.0
+    ],
+    [
+     "2026-11-14",
+     "SAC",
+     0,
+     36.0,
+     16.0
+    ],
+    [
+     "2026-11-17",
+     "MIN",
+     0,
+     26.0,
+     3.0
+    ],
+    [
+     "2026-11-18",
+     "MIN",
+     0,
+     33.0,
+     18.0
+    ],
+    [
+     "2026-11-20",
+     "MIL",
+     0,
+     37.0,
+     24.0
+    ],
+    [
+     "2026-11-22",
+     "NY",
+     0,
+     35.0,
+     11.0
+    ],
+    [
+     "2026-11-24",
+     "PHI",
+     0,
+     29.0,
+     10.0
+    ],
+    [
+     "2026-11-26",
+     "SA",
+     1,
+     31.0,
+     12.0
+    ],
+    [
+     "2026-11-28",
+     "GS",
+     1,
+     31.0,
+     28.0
+    ],
+    [
+     "2026-11-29",
+     "NO",
+     1,
+     33.0,
+     11.0
+    ],
+    [
+     "2026-12-02",
+     "MIN",
+     1,
+     38.0,
+     30.0
+    ],
+    [
+     "2026-12-04",
+     "UTAH",
+     1,
+     34.0,
+     26.0
+    ],
+    [
+     "2026-12-06",
+     "MEM",
+     1,
+     37.0,
+     11.0
+    ],
+    [
+     "2026-12-11",
+     "DAL",
+     0,
+     32.0,
+     21.0
+    ],
+    [
+     "2026-12-13",
+     "ATL",
+     1,
+     37.0,
+     24.0
+    ],
+    [
+     "2026-12-16",
+     "DEN",
+     1,
+     35.0,
+     17.0
+    ]
+   ],
+   "dist": {
+    "lo": 4,
+    "w": 2,
+    "p": [
+     0.0163,
+     0.0303,
+     0.0492,
+     0.0662,
+     0.0823,
+     0.0905,
+     0.0948,
+     0.093,
+     0.0856,
+     0.0797,
+     0.0688,
+     0.056,
+     0.0467,
+     0.035,
+     0.0279,
+     0.0201,
+     0.0154,
+     0.0112,
+     0.0073,
+     0.0054,
+     0.0038
+    ]
+   },
+   "ml": null,
+   "usage": {
+    "tonight": 0.12070648928364874,
+    "season": 0.10913583544810986,
+    "out": [
+     {
+      "name": "Damian Lillard",
+      "value": 2.77,
+      "missed": 0.31
+     },
+     {
+      "name": "Jrue Holiday",
+      "value": 0.92,
+      "missed": 0.15
+     }
+    ],
+    "min_tonight": 35.1764,
+    "min_season": 31.42,
+    "self_absent": false
+   },
+   "pos": "F",
+   "pos_allows": {
+    "pts": {
+     "per_game": 41.46153846153846,
+     "league_per_game": 42.55681818181818,
+     "rank": 18,
+     "per_100": 40.31896113222225,
+     "league_per_100": 42.002177309129046,
+     "rank_100": 20,
+     "all": 113.76923076923077,
+     "all_rank": 13,
+     "league": 112.66919191919192,
+     "all_100": 110.63403249453935,
+     "league_all_100": 111.20078000305062
+    },
+    "reb": {
+     "per_game": 18.923076923076923,
+     "league_per_game": 18.276515151515152,
+     "rank": 10,
+     "per_100": 18.401603782053197,
+     "league_per_100": 18.038318248023824,
+     "rank_100": 10,
+     "all": 44.92307692307692,
+     "all_rank": 8,
+     "league": 43.50126262626262,
+     "all_100": 43.68510816552467,
+     "league_all_100": 42.934312856591696
+    }
+   },
+   "reasons": [
+    {
+     "name": "simulation median",
+     "verdict": "supports",
+     "text": "median 19 (25-75th 13-25)"
+    },
+    {
+     "name": "DraftKings",
+     "verdict": "supports",
+     "text": "52% for this side after the vig (line 19.5)"
+    },
+    {
+     "name": "history",
+     "verdict": "against",
+     "text": "10/26 over this season (avg 17.1) · his season rate at tonight's 35 min gives 19.1 · last 5: 3/5 over, avg 19.8, up from 17.1 · vs IND: 4 games on 30 min a game (not counted: tonight projects 35)"
+    },
+    {
+     "name": "matchup",
+     "verdict": "neutral",
+     "text": "IND allows 58.7 pts+reb per 100 possessions to Fs (ESPN's G / F / C), about the league's 60.0 (ranks pts 20/30, reb 10/30; 60.4 a game); 154.3 per 100 to all players, about the league's 154.1"
+    },
+    {
+     "name": "usage",
+     "verdict": "supports",
+     "text": "12% of team possessions tonight vs 11% this season, 35 min vs 31: about 24% more volume; out: Damian Lillard, Jrue Holiday"
+    }
+   ]
+  },
+  {
+   "id": "5414",
+   "event_id": "401910131",
+   "player_id": "4873153",
+   "stat_key": "pra",
+   "p_uncal": 0.562,
+   "se_p": 0.0048,
+   "top5": true,
+   "player": "Morez Johnson Jr.",
+   "team": "DAL",
+   "game": "DAL @ PHI",
+   "opp": "PHI",
+   "stat": "pts + reb + ast",
+   "side": "under",
+   "line": 18.5,
+   "p": 0.562,
+   "conf": "Medium",
+   "verdict": "LEAN (Medium: show, don't enter)",
+   "model": 0.52,
+   "market": 0.546,
+   "hist": null,
+   "hist_n": 0,
+   "median": 17,
+   "mean": 18.0,
+   "q25": 12,
+   "q75": 23,
+   "minutes": 24.7,
+   "dk": {
+    "line": 17.5,
+    "over": "-117",
+    "under": "-112",
+    "book": "DraftKings",
+    "q": 0.5051,
+    "carried": 0.4536
+   },
+   "dk2": {
+    "book": "Dabble",
+    "line": 18.5,
+    "over": 2,
+    "under": 2,
+    "q": 0.5,
+    "carried": 0.5
+   },
+   "role": {
+    "starter": true,
+    "min": 25.6,
+    "min_sd": 4.5,
+    "season_min": 18.5,
+    "last5_min": [
+     15.0,
+     14.0,
+     18.0,
+     22.0,
+     30.0
+    ]
+   },
+   "rotation": [
+    {
+     "name": "Cooper Flagg",
+     "min": 40.4,
+     "season": 34.8,
+     "starter": true
+    },
+    {
+     "name": "Daniel Gafford",
+     "min": 32.8,
+     "season": 24.0,
+     "starter": true
+    },
+    {
+     "name": "Caleb Martin",
+     "min": 30.7,
+     "season": 22.8,
+     "starter": true
+    },
+    {
+     "name": "Zaccharie Risacher",
+     "min": 27.3,
+     "season": 24.0,
+     "starter": false
+    },
+    {
+     "name": "Morez Johnson Jr.",
+     "min": 25.6,
+     "season": 18.5,
+     "starter": true
+    },
+    {
+     "name": "Naji Marshall",
+     "min": 24.9,
+     "season": 22.9,
+     "starter": false
+    },
+    {
+     "name": "Santi Aldama",
+     "min": 23.9,
+     "season": 14.6,
+     "starter": false
+    },
+    {
+     "name": "Max Christie",
+     "min": 17.4,
+     "season": 16.4,
+     "starter": false
+    },
+    {
+     "name": "Walter Clayton Jr.",
+     "min": 17.1,
+     "season": 16.6,
+     "starter": false
+    }
+   ],
+   "team_injuries": [
+    {
+     "name": "Kyrie Irving",
+     "status": "Out"
+    },
+    {
+     "name": "P.J. Washington",
+     "status": "Out"
+    }
+   ],
+   "outs": [
+    {
+     "name": "Kyrie Irving",
+     "value": 3.89
+    },
+    {
+     "name": "P.J. Washington",
+     "value": 0.79
+    }
+   ],
+   "with_without": [
+    {
+     "name": "Kyrie Irving",
+     "with": {
+      "n": 20,
+      "min": 18.4,
+      "avg": 13.2
+     },
+     "without": {
+      "n": 4,
+      "min": 19.2,
+      "avg": 12.0
+     }
+    },
+    {
+     "name": "P.J. Washington",
+     "with": {
+      "n": 21,
+      "min": 18.0,
+      "avg": 12.2
+     },
+     "without": {
+      "n": 3,
+      "min": 22.3,
+      "avg": 18.3
+     }
+    }
+   ],
+   "held": [],
+   "pulled": "2026-12-17T20:52Z",
+   "odds_type": "standard",
+   "p_home": 0.724,
+   "season": [
+    4,
+    20,
+    24
+   ],
+   "last5": [
+    1,
+    4,
+    5
+   ],
+   "h2h": [
+    0,
+    0,
+    0
+   ],
+   "per36": 25.2,
+   "h2h_per36": null,
+   "season_avg": 13.0,
+   "last_games": [
+    14.0,
+    7.0,
+    13.0,
+    11.0,
+    22.0
+   ],
+   "h2h_games": [],
+   "opp_allows": null,
+   "flags": false,
+   "verified": "VERIFIED with warnings",
+   "warns": [
+    "tilt: tonight's raw simulation-vs-DraftKings tilt on pra is -0.27 logit (limit 0.25) with no cause logged in data/nba_tilt_causes.json"
+   ],
+   "start": "2026-12-17T19:00:00.000-05:00",
+   "games": [
+    [
+     "2026-10-22",
+     "HOU",
+     0,
+     14.0,
+     10.0
+    ],
+    [
+     "2026-10-23",
+     "IND",
+     0,
+     17.0,
+     14.0
+    ],
+    [
+     "2026-10-25",
+     "SA",
+     1,
+     12.0,
+     9.0
+    ],
+    [
+     "2026-10-26",
+     "MIA",
+     0,
+     15.0,
+     9.0
+    ],
+    [
+     "2026-10-29",
+     "OKC",
+     1,
+     18.0,
+     19.0
+    ],
+    [
+     "2026-10-31",
+     "HOU",
+     1,
+     17.0,
+     5.0
+    ],
+    [
+     "2026-11-03",
+     "SAC",
+     1,
+     17.0,
+     16.0
+    ],
+    [
+     "2026-11-05",
+     "SA",
+     0,
+     18.0,
+     12.0
+    ],
+    [
+     "2026-11-07",
+     "UTAH",
+     1,
+     24.0,
+     32.0
+    ],
+    [
+     "2026-11-09",
+     "BKN",
+     1,
+     19.0,
+     14.0
+    ],
+    [
+     "2026-11-13",
+     "MIN",
+     0,
+     13.0,
+     2.0
+    ],
+    [
+     "2026-11-15",
+     "CLE",
+     0,
+     15.0,
+     6.0
+    ],
+    [
+     "2026-11-15",
+     "BOS",
+     0,
+     26.0,
+     12.0
+    ],
+    [
+     "2026-11-19",
+     "GS",
+     1,
+     15.0,
+     5.0
+    ],
+    [
+     "2026-11-22",
+     "LAC",
+     1,
+     17.0,
+     18.0
+    ],
+    [
+     "2026-11-23",
+     "UTAH",
+     0,
+     20.0,
+     15.0
+    ],
+    [
+     "2026-11-25",
+     "DEN",
+     0,
+     19.0,
+     20.0
+    ],
+    [
+     "2026-11-28",
+     "PHX",
+     0,
+     26.0,
+     12.0
+    ],
+    [
+     "2026-12-01",
+     "BOS",
+     1,
+     23.0,
+     14.0
+    ],
+    [
+     "2026-12-03",
+     "ORL",
+     1,
+     15.0,
+     14.0
+    ],
+    [
+     "2026-12-05",
+     "SA",
+     1,
+     14.0,
+     7.0
+    ],
+    [
+     "2026-12-11",
+     "POR",
+     1,
+     18.0,
+     13.0
+    ],
+    [
+     "2026-12-15",
+     "MIL",
+     1,
+     22.0,
+     11.0
+    ],
+    [
+     "2026-12-17",
+     "BKN",
+     0,
+     30.0,
+     22.0
+    ]
+   ],
+   "dist": {
+    "lo": 4,
+    "w": 1,
+    "p": [
+     0.0076,
+     0.0111,
+     0.0156,
+     0.022,
+     0.0276,
+     0.0356,
+     0.0402,
+     0.045,
+     0.0492,
+     0.0499,
+     0.0533,
+     0.0537,
+     0.0541,
+     0.0529,
+     0.0496,
+     0.0473,
+     0.0448,
+     0.0402,
+     0.0385,
+     0.0336,
+     0.0314,
+     0.0274,
+     0.0244,
+     0.0208,
+     0.0182,
+     0.0158,
+     0.0135,
+     0.0123,
+     0.0104,
+     0.008,
+     0.0067,
+     0.0055,
+     0.0043,
+     0.0044,
+     0.0037,
+     0.0028,
+     0.0021
+    ]
+   },
+   "ml": null,
+   "usage": {
+    "tonight": 0.10385601760421334,
+    "season": 0.07056607132261301,
+    "out": [
+     {
+      "name": "Kyrie Irving",
+      "value": 3.89,
+      "missed": 0.2
+     },
+     {
+      "name": "P.J. Washington",
+      "value": 0.79,
+      "missed": 0.12
+     }
+    ],
+    "min_tonight": 25.551,
+    "min_season": 18.5,
+    "self_absent": false
+   },
+   "pos": "F",
+   "pos_allows": {
+    "pts": {
+     "per_game": 41.22222222222222,
+     "league_per_game": 42.55681818181818,
+     "rank": 20,
+     "per_100": 41.11137377737064,
+     "league_per_100": 42.002177309129046,
+     "rank_100": 17,
+     "all": 112.29629629629629,
+     "all_rank": 15,
+     "league": 112.66919191919192,
+     "all_100": 111.99432640879404,
+     "league_all_100": 111.20078000305062
+    },
+    "reb": {
+     "per_game": 16.0,
+     "league_per_game": 18.276515151515152,
+     "rank": 28,
+     "per_100": 15.956975266688334,
+     "league_per_100": 18.038318248023824,
+     "rank_100": 27,
+     "all": 45.333333333333336,
+     "all_rank": 6,
+     "league": 43.50126262626262,
+     "all_100": 45.21142992228361,
+     "league_all_100": 42.934312856591696
+    },
+    "ast": {
+     "per_game": 7.222222222222222,
+     "league_per_game": 8.116161616161616,
+     "rank": 27,
+     "per_100": 7.202801335657928,
+     "league_per_100": 8.010384089692376,
+     "rank_100": 27,
+     "all": 26.77777777777778,
+     "all_rank": 14,
+     "league": 26.28787878787879,
+     "all_100": 26.70577110605478,
+     "league_all_100": 25.94527018472235
+    }
+   },
+   "reasons": [
+    {
+     "name": "simulation median",
+     "verdict": "supports",
+     "text": "median 17 (25-75th 12-23)"
+    },
+    {
+     "name": "DraftKings",
+     "verdict": "supports",
+     "text": "55% for this side after the vig (line 17.5)"
+    },
+    {
+     "name": "history",
+     "verdict": "supports",
+     "text": "20/24 under this season (avg 13.0) · his season rate at tonight's 26 min gives 17.9 · last 5: 4/5 under, avg 13.4"
+    },
+    {
+     "name": "matchup",
+     "verdict": "supports",
+     "text": "PHI allows 64.3 pts+reb+ast per 100 possessions to Fs (ESPN's G / F / C), tougher than the league's 68.1 (ranks pts 17/30, reb 27/30, ast 27/30; 64.4 a game); 183.9 per 100 to all players, about the league's 180.1"
+    },
+    {
+     "name": "usage",
+     "verdict": "against",
+     "text": "10% of team possessions tonight vs 7% this season, 26 min vs 18: about 103% more volume; out: Kyrie Irving, P.J. Washington"
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "id": "5437",
+   "event_id": "401910130",
+   "player_id": "4279888",
+   "stat_key": "pa",
+   "p_uncal": 0.4824,
+   "se_p": 0.0061,
+   "top5": true,
+   "player": "Ja Morant",
+   "team": "POR",
+   "game": "POR @ IND",
+   "opp": "IND",
+   "stat": "pts + ast",
+   "side": "under",
+   "line": 27.5,
+   "p": 0.4824,
+   "conf": "Low",
+   "verdict": "PASS (below the gate)",
+   "model": 0.561,
+   "market": 0.522,
+   "hist": null,
+   "hist_n": 0,
+   "median": 24,
+   "mean": 25.4,
+   "q25": 18,
+   "q75": 31,
+   "minutes": 32.6,
+   "dk": {
+    "line": 27.5,
+    "over": "-104",
+    "under": "-126",
+    "book": "DraftKings",
+    "q": 0.4776,
+    "carried": 0.4776
+   },
+   "dk2": {
+    "book": "Dabble",
+    "line": 26.5,
+    "over": 2,
+    "under": 2,
+    "q": 0.5,
+    "carried": 0.4586
+   },
+   "role": {
+    "starter": true,
+    "min": 33.6,
+    "min_sd": 4.6,
+    "season_min": 29.6,
+    "last5_min": [
+     26.0,
+     33.0,
+     32.0,
+     39.0,
+     34.0
+    ]
+   },
+   "rotation": [
+    {
+     "name": "Deni Avdija",
+     "min": 35.7,
+     "season": 32.9,
+     "starter": true
+    },
+    {
+     "name": "Toumani Camara",
+     "min": 35.2,
+     "season": 31.4,
+     "starter": true
+    },
+    {
+     "name": "Ja Morant",
+     "min": 33.6,
+     "season": 29.6,
+     "starter": true
+    },
+    {
+     "name": "Donovan Clingan",
+     "min": 28.8,
+     "season": 27.4,
+     "starter": true
+    },
+    {
+     "name": "Scoot Henderson",
+     "min": 28.1,
+     "season": 25.1,
+     "starter": false
+    },
+    {
+     "name": "Sidy Cissoko",
+     "min": 26.0,
+     "season": 25.6,
+     "starter": false
+    },
+    {
+     "name": "Jayson Kent",
+     "min": 16.8,
+     "season": 13.1,
+     "starter": true
+    },
+    {
+     "name": "Robert Williams III",
+     "min": 15.9,
+     "season": 16.4,
+     "starter": false
+    },
+    {
+     "name": "Micah Potter",
+     "min": 8.7,
+     "season": 8.7,
+     "starter": false
+    },
+    {
+     "name": "Chris Youngblood",
+     "min": 7.2,
+     "season": 11.2,
+     "starter": false
+    }
+   ],
+   "team_injuries": [
+    {
+     "name": "Jrue Holiday",
+     "status": "Out"
+    },
+    {
+     "name": "Damian Lillard",
+     "status": "Out"
+    }
+   ],
+   "outs": [
+    {
+     "name": "Damian Lillard",
+     "value": 2.77
+    },
+    {
+     "name": "Jrue Holiday",
+     "value": 0.92
+    }
+   ],
+   "with_without": [
+    {
+     "name": "Damian Lillard",
+     "with": {
+      "n": 4,
+      "min": 26.0,
+      "avg": 21.2
+     },
+     "without": {
+      "n": 7,
+      "min": 31.6,
+      "avg": 22.6
+     }
+    },
+    {
+     "name": "Jrue Holiday",
+     "with": {
+      "n": 7,
+      "min": 26.7,
+      "avg": 21.7
+     },
+     "without": {
+      "n": 4,
+      "min": 34.5,
+      "avg": 22.8
+     }
+    }
+   ],
+   "held": [],
+   "pulled": "2026-12-17T20:52Z",
+   "odds_type": "standard",
+   "p_home": 0.43,
+   "season": [
+    1,
+    10,
+    11
+   ],
+   "last5": [
+    0,
+    5,
+    5
+   ],
+   "h2h": [
+    0,
+    3,
+    3
+   ],
+   "per36": 26.9,
+   "h2h_per36": 30.9,
+   "season_avg": 22.1,
+   "last_games": [
+    18.0,
+    27.0,
+    12.0,
+    27.0,
+    25.0
+   ],
+   "h2h_games": [
+    [
+     "2024-12-01",
+     27.0,
+     27.0
+    ],
+    [
+     "2025-02-21",
+     18.0,
+     30.0
+    ],
+    [
+     "2025-10-26",
+     27.0,
+     27.0
+    ]
+   ],
+   "opp_allows": null,
+   "flags": false,
+   "verified": "VERIFIED with warnings",
+   "warns": [
+    "correlation: same game script as open legs: #5421 Toumani Camara over 18.5 -> one leg per script"
+   ],
+   "start": "2026-12-17T19:00:00.000-05:00",
+   "games": [
+    [
+     "2026-10-22",
+     "PHX",
+     1,
+     23.0,
+     22.0
+    ],
+    [
+     "2026-10-24",
+     "SAC",
+     0,
+     27.0,
+     19.0
+    ],
+    [
+     "2026-10-28",
+     "LAL",
+     0,
+     31.0,
+     27.0
+    ],
+    [
+     "2026-10-30",
+     "MEM",
+     1,
+     23.0,
+     17.0
+    ],
+    [
+     "2026-11-29",
+     "NO",
+     1,
+     28.0,
+     34.0
+    ],
+    [
+     "2026-12-02",
+     "MIN",
+     1,
+     29.0,
+     15.0
+    ],
+    [
+     "2026-12-04",
+     "UTAH",
+     1,
+     26.0,
+     18.0
+    ],
+    [
+     "2026-12-06",
+     "MEM",
+     1,
+     33.0,
+     27.0
+    ],
+    [
+     "2026-12-11",
+     "DAL",
+     0,
+     32.0,
+     12.0
+    ],
+    [
+     "2026-12-13",
+     "ATL",
+     1,
+     39.0,
+     27.0
+    ],
+    [
+     "2026-12-16",
+     "DEN",
+     1,
+     34.0,
+     25.0
+    ]
+   ],
+   "dist": {
+    "lo": 7,
+    "w": 2,
+    "p": [
+     0.0114,
+     0.0207,
+     0.0337,
+     0.048,
+     0.0581,
+     0.0738,
+     0.0804,
+     0.0833,
+     0.0859,
+     0.0812,
+     0.0766,
+     0.0669,
+     0.0565,
+     0.0493,
+     0.0397,
+     0.0327,
+     0.0255,
+     0.0192,
+     0.0144,
+     0.0106,
+     0.008,
+     0.0057,
+     0.0037
+    ]
+   },
+   "ml": null,
+   "usage": {
+    "tonight": 0.19331705119438117,
+    "season": 0.15894141988080152,
+    "out": [
+     {
+      "name": "Damian Lillard",
+      "value": 2.77,
+      "missed": 0.31
+     },
+     {
+      "name": "Jrue Holiday",
+      "value": 0.92,
+      "missed": 0.15
+     }
+    ],
+    "min_tonight": 33.6258,
+    "min_season": 29.55,
+    "self_absent": false
+   },
+   "pos": "G",
+   "pos_allows": {
+    "pts": {
+     "per_game": 57.88461538461539,
+     "league_per_game": 55.76767676767677,
+     "rank": 10,
+     "per_100": 56.28945872355704,
+     "league_per_100": 55.040859438944125,
+     "rank_100": 13,
+     "all": 113.76923076923077,
+     "all_rank": 13,
+     "league": 112.66919191919192,
+     "all_100": 110.63403249453935,
+     "league_all_100": 111.20078000305062
+    },
+    "ast": {
+     "per_game": 15.0,
+     "league_per_game": 15.204545454545455,
+     "rank": 15,
+     "per_100": 14.586637144310462,
+     "league_per_100": 15.006385377734224,
+     "rank_100": 17,
+     "all": 26.076923076923077,
+     "all_rank": 17,
+     "league": 26.28787878787879,
+     "all_100": 25.35830765087819,
+     "league_all_100": 25.94527018472235
+    }
+   },
+   "reasons": [
+    {
+     "name": "simulation median",
+     "verdict": "supports",
+     "text": "median 24 (25-75th 18-31)"
+    },
+    {
+     "name": "DraftKings",
+     "verdict": "supports",
+     "text": "52% for this side after the vig (line 27.5)"
+    },
+    {
+     "name": "history",
+     "verdict": "supports",
+     "text": "10/11 under this season (avg 22.1) · his season rate at tonight's 34 min gives 25.1 · last 5: 5/5 under, avg 21.8 · vs IND: 3 games on 28 min a game (not counted: tonight projects 34)"
+    },
+    {
+     "name": "matchup",
+     "verdict": "neutral",
+     "text": "IND allows 70.9 pts+ast per 100 possessions to Gs (ESPN's G / F / C), about the league's 70.0 (ranks pts 13/30, ast 17/30; 72.9 a game); 136.0 per 100 to all players, about the league's 137.1"
+    },
+    {
+     "name": "usage",
+     "verdict": "against",
+     "text": "19% of team possessions tonight vs 16% this season, 34 min vs 30: about 38% more volume; out: Damian Lillard, Jrue Holiday"
+    }
+   ]
+  },
+  {
+   "id": "5438",
+   "event_id": "401910131",
+   "player_id": "4873153",
+   "stat_key": "pr",
+   "p_uncal": 0.5328,
+   "se_p": 0.0068,
+   "top5": true,
+   "player": "Morez Johnson Jr.",
+   "team": "DAL",
+   "game": "DAL @ PHI",
+   "opp": "PHI",
+   "stat": "pts + reb",
+   "side": "under",
+   "line": 16.5,
+   "p": 0.5328,
+   "conf": "Low",
+   "verdict": "PASS (below the gate)",
+   "model": 0.543,
+   "market": 0.498,
+   "hist": null,
+   "hist_n": 0,
+   "median": 15,
+   "mean": 16.0,
+   "q25": 11,
+   "q75": 20,
+   "minutes": 24.7,
+   "dk": {
+    "line": 16.5,
+    "over": 1.99,
+    "under": 2.01,
+    "book": "Dabble",
+    "q": 0.5025,
+    "carried": 0.5025
+   },
+   "dk2": null,
+   "role": {
+    "starter": true,
+    "min": 25.6,
+    "min_sd": 4.5,
+    "season_min": 18.5,
+    "last5_min": [
+     15.0,
+     14.0,
+     18.0,
+     22.0,
+     30.0
+    ]
+   },
+   "rotation": [
+    {
+     "name": "Cooper Flagg",
+     "min": 40.4,
+     "season": 34.8,
+     "starter": true
+    },
+    {
+     "name": "Daniel Gafford",
+     "min": 32.8,
+     "season": 24.0,
+     "starter": true
+    },
+    {
+     "name": "Caleb Martin",
+     "min": 30.7,
+     "season": 22.8,
+     "starter": true
+    },
+    {
+     "name": "Zaccharie Risacher",
+     "min": 27.3,
+     "season": 24.0,
+     "starter": false
+    },
+    {
+     "name": "Morez Johnson Jr.",
+     "min": 25.6,
+     "season": 18.5,
+     "starter": true
+    },
+    {
+     "name": "Naji Marshall",
+     "min": 24.9,
+     "season": 22.9,
+     "starter": false
+    },
+    {
+     "name": "Santi Aldama",
+     "min": 23.9,
+     "season": 14.6,
+     "starter": false
+    },
+    {
+     "name": "Max Christie",
+     "min": 17.4,
+     "season": 16.4,
+     "starter": false
+    },
+    {
+     "name": "Walter Clayton Jr.",
+     "min": 17.1,
+     "season": 16.6,
+     "starter": false
+    }
+   ],
+   "team_injuries": [
+    {
+     "name": "Kyrie Irving",
+     "status": "Out"
+    },
+    {
+     "name": "P.J. Washington",
+     "status": "Out"
+    }
+   ],
+   "outs": [
+    {
+     "name": "Kyrie Irving",
+     "value": 3.89
+    },
+    {
+     "name": "P.J. Washington",
+     "value": 0.79
+    }
+   ],
+   "with_without": [
+    {
+     "name": "Kyrie Irving",
+     "with": {
+      "n": 20,
+      "min": 18.4,
+      "avg": 11.8
+     },
+     "without": {
+      "n": 4,
+      "min": 19.2,
+      "avg": 10.0
+     }
+    },
+    {
+     "name": "P.J. Washington",
+     "with": {
+      "n": 21,
+      "min": 18.0,
+      "avg": 10.8
+     },
+     "without": {
+      "n": 3,
+      "min": 22.3,
+      "avg": 16.7
+     }
+    }
+   ],
+   "held": [],
+   "pulled": "2026-12-17T20:52Z",
+   "odds_type": "standard",
+   "p_home": 0.724,
+   "season": [
+    3,
+    21,
+    24
+   ],
+   "last5": [
+    1,
+    4,
+    5
+   ],
+   "h2h": [
+    0,
+    0,
+    0
+   ],
+   "per36": 22.4,
+   "h2h_per36": null,
+   "season_avg": 11.5,
+   "last_games": [
+    13.0,
+    6.0,
+    11.0,
+    10.0,
+    21.0
+   ],
+   "h2h_games": [],
+   "opp_allows": null,
+   "flags": false,
+   "verified": "VERIFIED with warnings",
+   "warns": [
+    "correlation: same game script as open legs: #5414 Morez Johnson Jr. under 18.5 -> one leg per script",
+    "tilt: tonight's raw simulation-vs-DraftKings tilt on pr is -0.29 logit (limit 0.25) with no cause logged in data/nba_tilt_causes.json"
+   ],
+   "start": "2026-12-17T19:00:00.000-05:00",
+   "games": [
+    [
+     "2026-10-22",
+     "HOU",
+     0,
+     14.0,
+     9.0
+    ],
+    [
+     "2026-10-23",
+     "IND",
+     0,
+     17.0,
+     14.0
+    ],
+    [
+     "2026-10-25",
+     "SA",
+     1,
+     12.0,
+     7.0
+    ],
+    [
+     "2026-10-26",
+     "MIA",
+     0,
+     15.0,
+     8.0
+    ],
+    [
+     "2026-10-29",
+     "OKC",
+     1,
+     18.0,
+     16.0
+    ],
+    [
+     "2026-10-31",
+     "HOU",
+     1,
+     17.0,
+     4.0
+    ],
+    [
+     "2026-11-03",
+     "SAC",
+     1,
+     17.0,
+     15.0
+    ],
+    [
+     "2026-11-05",
+     "SA",
+     0,
+     18.0,
+     11.0
+    ],
+    [
+     "2026-11-07",
+     "UTAH",
+     1,
+     24.0,
+     30.0
+    ],
+    [
+     "2026-11-09",
+     "BKN",
+     1,
+     19.0,
+     13.0
+    ],
+    [
+     "2026-11-13",
+     "MIN",
+     0,
+     13.0,
+     2.0
+    ],
+    [
+     "2026-11-15",
+     "CLE",
+     0,
+     15.0,
+     6.0
+    ],
+    [
+     "2026-11-15",
+     "BOS",
+     0,
+     26.0,
+     8.0
+    ],
+    [
+     "2026-11-19",
+     "GS",
+     1,
+     15.0,
+     4.0
+    ],
+    [
+     "2026-11-22",
+     "LAC",
+     1,
+     17.0,
+     16.0
+    ],
+    [
+     "2026-11-23",
+     "UTAH",
+     0,
+     20.0,
+     13.0
+    ],
+    [
+     "2026-11-25",
+     "DEN",
+     0,
+     19.0,
+     19.0
+    ],
+    [
+     "2026-11-28",
+     "PHX",
+     0,
+     26.0,
+     8.0
+    ],
+    [
+     "2026-12-01",
+     "BOS",
+     1,
+     23.0,
+     12.0
+    ],
+    [
+     "2026-12-03",
+     "ORL",
+     1,
+     15.0,
+     13.0
+    ],
+    [
+     "2026-12-05",
+     "SA",
+     1,
+     14.0,
+     6.0
+    ],
+    [
+     "2026-12-11",
+     "POR",
+     1,
+     18.0,
+     11.0
+    ],
+    [
+     "2026-12-15",
+     "MIL",
+     1,
+     22.0,
+     10.0
+    ],
+    [
+     "2026-12-17",
+     "BKN",
+     0,
+     30.0,
+     21.0
+    ]
+   ],
+   "dist": {
+    "lo": 3,
+    "w": 1,
+    "p": [
+     0.0083,
+     0.0122,
+     0.0191,
+     0.025,
+     0.0335,
+     0.04,
+     0.0461,
+     0.0511,
+     0.0555,
+     0.0557,
+     0.0574,
+     0.0575,
+     0.0573,
+     0.0546,
+     0.0486,
+     0.0468,
+     0.0444,
+     0.0376,
+     0.0335,
+     0.0325,
+     0.0282,
+     0.0235,
+     0.0209,
+     0.0176,
+     0.0153,
+     0.0128,
+     0.0106,
+     0.0084,
+     0.0079,
+     0.006,
+     0.0043,
+     0.0043,
+     0.0037,
+     0.0031,
+     0.0024
+    ]
+   },
+   "ml": null,
+   "usage": {
+    "tonight": 0.10385601760421334,
+    "season": 0.07056607132261301,
+    "out": [
+     {
+      "name": "Kyrie Irving",
+      "value": 3.89,
+      "missed": 0.2
+     },
+     {
+      "name": "P.J. Washington",
+      "value": 0.79,
+      "missed": 0.12
+     }
+    ],
+    "min_tonight": 25.551,
+    "min_season": 18.5,
+    "self_absent": false
+   },
+   "pos": "F",
+   "pos_allows": {
+    "pts": {
+     "per_game": 41.22222222222222,
+     "league_per_game": 42.55681818181818,
+     "rank": 20,
+     "per_100": 41.11137377737064,
+     "league_per_100": 42.002177309129046,
+     "rank_100": 17,
+     "all": 112.29629629629629,
+     "all_rank": 15,
+     "league": 112.66919191919192,
+     "all_100": 111.99432640879404,
+     "league_all_100": 111.20078000305062
+    },
+    "reb": {
+     "per_game": 16.0,
+     "league_per_game": 18.276515151515152,
+     "rank": 28,
+     "per_100": 15.956975266688334,
+     "league_per_100": 18.038318248023824,
+     "rank_100": 27,
+     "all": 45.333333333333336,
+     "all_rank": 6,
+     "league": 43.50126262626262,
+     "all_100": 45.21142992228361,
+     "league_all_100": 42.934312856591696
+    }
+   },
+   "reasons": [
+    {
+     "name": "simulation median",
+     "verdict": "supports",
+     "text": "median 15 (25-75th 11-20)"
+    },
+    {
+     "name": "Dabble",
+     "verdict": "neutral",
+     "text": "50% for this side after the vig (line 16.5)"
+    },
+    {
+     "name": "history",
+     "verdict": "supports",
+     "text": "21/24 under this season (avg 11.5) · his season rate at tonight's 26 min gives 15.9 · last 5: 4/5 under, avg 12.2, up from 11.5"
+    },
+    {
+     "name": "matchup",
+     "verdict": "supports",
+     "text": "PHI allows 57.1 pts+reb per 100 possessions to Fs (ESPN's G / F / C), tougher than the league's 60.0 (ranks pts 17/30, reb 27/30; 57.2 a game); 157.2 per 100 to all players, about the league's 154.1"
+    },
+    {
+     "name": "usage",
+     "verdict": "against",
+     "text": "10% of team possessions tonight vs 7% this season, 26 min vs 18: about 103% more volume; out: Kyrie Irving, P.J. Washington"
+    }
+   ]
+  },
+  {
+   "id": "5439",
+   "event_id": "401910130",
+   "player_id": "4703889",
+   "stat_key": "pra",
+   "p_uncal": 0.5528,
+   "se_p": 0.0126,
+   "top5": false,
+   "player": "Jayson Kent",
+   "team": "POR",
+   "game": "POR @ IND",
+   "opp": "IND",
+   "stat": "pts + reb + ast",
+   "side": "under",
+   "line": 12.5,
+   "p": 0.5112,
+   "conf": "Low",
+   "verdict": "PASS (below the gate)",
+   "model": 0.613,
+   "market": 0.511,
+   "hist": null,
+   "hist_n": 0,
+   "median": 10,
+   "mean": 10.8,
+   "q25": 5,
+   "q75": 15,
+   "minutes": 17.5,
+   "dk": {
+    "line": 12.5,
+    "over": 2.05,
+    "under": 1.96,
+    "book": "Dabble",
+    "q": 0.4888,
+    "carried": 0.4888
+   },
+   "dk2": null,
+   "role": {
+    "starter": true,
+    "min": 16.8,
+    "min_sd": 7.6,
+    "season_min": 13.1,
+    "last5_min": [
+     6.0,
+     7.0,
+     8.0,
+     26.0,
+     26.0
+    ]
+   },
+   "rotation": [
+    {
+     "name": "Deni Avdija",
+     "min": 35.7,
+     "season": 32.9,
+     "starter": true
+    },
+    {
+     "name": "Toumani Camara",
+     "min": 35.2,
+     "season": 31.4,
+     "starter": true
+    },
+    {
+     "name": "Ja Morant",
+     "min": 33.6,
+     "season": 29.6,
+     "starter": true
+    },
+    {
+     "name": "Donovan Clingan",
+     "min": 28.8,
+     "season": 27.4,
+     "starter": true
+    },
+    {
+     "name": "Scoot Henderson",
+     "min": 28.1,
+     "season": 25.1,
+     "starter": false
+    },
+    {
+     "name": "Sidy Cissoko",
+     "min": 26.0,
+     "season": 25.6,
+     "starter": false
+    },
+    {
+     "name": "Jayson Kent",
+     "min": 16.8,
+     "season": 13.1,
+     "starter": true
+    },
+    {
+     "name": "Robert Williams III",
+     "min": 15.9,
+     "season": 16.4,
+     "starter": false
+    },
+    {
+     "name": "Micah Potter",
+     "min": 8.7,
+     "season": 8.7,
+     "starter": false
+    },
+    {
+     "name": "Chris Youngblood",
+     "min": 7.2,
+     "season": 11.2,
+     "starter": false
+    }
+   ],
+   "team_injuries": [
+    {
+     "name": "Jrue Holiday",
+     "status": "Out"
+    },
+    {
+     "name": "Damian Lillard",
+     "status": "Out"
+    }
+   ],
+   "outs": [
+    {
+     "name": "Damian Lillard",
+     "value": 2.77
+    },
+    {
+     "name": "Jrue Holiday",
+     "value": 0.92
+    }
+   ],
+   "with_without": [
+    {
+     "name": "Damian Lillard",
+     "with": {
+      "n": 9,
+      "min": 12.0,
+      "avg": 5.7
+     },
+     "without": {
+      "n": 6,
+      "min": 14.7,
+      "avg": 8.0
+     }
+    },
+    {
+     "name": "Jrue Holiday",
+     "with": {
+      "n": 11,
+      "min": 11.7,
+      "avg": 5.5
+     },
+     "without": {
+      "n": 4,
+      "min": 16.8,
+      "avg": 9.5
+     }
+    }
+   ],
+   "held": [],
+   "pulled": "2026-12-17T20:52Z",
+   "odds_type": "standard",
+   "p_home": 0.43,
+   "season": [
+    2,
+    13,
+    15
+   ],
+   "last5": [
+    2,
+    3,
+    5
+   ],
+   "h2h": [
+    0,
+    0,
+    0
+   ],
+   "per36": 18.2,
+   "h2h_per36": null,
+   "season_avg": 6.6,
+   "last_games": [
+    5.0,
+    0.0,
+    4.0,
+    18.0,
+    16.0
+   ],
+   "h2h_games": [],
+   "opp_allows": null,
+   "flags": false,
+   "verified": "VERIFIED with warnings",
+   "warns": [
+    "correlation: same game script as open legs: #5421 Toumani Camara over 18.5 -> one leg per script",
+    "tilt: tonight's raw simulation-vs-DraftKings tilt on pra is -0.27 logit (limit 0.25) with no cause logged in data/nba_tilt_causes.json"
+   ],
+   "start": "2026-12-17T19:00:00.000-05:00",
+   "games": [
+    [
+     "2026-10-22",
+     "PHX",
+     1,
+     7.0,
+     1.0
+    ],
+    [
+     "2026-11-08",
+     "SA",
+     1,
+     12.0,
+     6.0
+    ],
+    [
+     "2026-11-14",
+     "SAC",
+     0,
+     11.0,
+     4.0
+    ],
+    [
+     "2026-11-17",
+     "MIN",
+     0,
+     11.0,
+     8.0
+    ],
+    [
+     "2026-11-18",
+     "MIN",
+     0,
+     27.0,
+     11.0
+    ],
+    [
+     "2026-11-20",
+     "MIL",
+     0,
+     17.0,
+     5.0
+    ],
+    [
+     "2026-11-22",
+     "NY",
+     0,
+     3.0,
+     1.0
+    ],
+    [
+     "2026-11-24",
+     "PHI",
+     0,
+     14.0,
+     12.0
+    ],
+    [
+     "2026-11-26",
+     "SA",
+     1,
+     6.0,
+     3.0
+    ],
+    [
+     "2026-11-28",
+     "GS",
+     1,
+     15.0,
+     5.0
+    ],
+    [
+     "2026-12-04",
+     "UTAH",
+     1,
+     6.0,
+     5.0
+    ],
+    [
+     "2026-12-06",
+     "MEM",
+     1,
+     7.0,
+     0.0
+    ],
+    [
+     "2026-12-11",
+     "DAL",
+     0,
+     8.0,
+     4.0
+    ],
+    [
+     "2026-12-13",
+     "ATL",
+     1,
+     26.0,
+     18.0
+    ],
+    [
+     "2026-12-16",
+     "DEN",
+     1,
+     26.0,
+     16.0
+    ]
+   ],
+   "dist": {
+    "lo": 0,
+    "w": 1,
+    "p": [
+     0.0445,
+     0.0304,
+     0.0327,
+     0.0466,
+     0.0505,
+     0.0527,
+     0.0577,
+     0.0597,
+     0.0589,
+     0.0569,
+     0.0549,
+     0.0505,
+     0.0495,
+     0.0452,
+     0.0406,
+     0.0367,
+     0.0335,
+     0.0291,
+     0.0258,
+     0.0227,
+     0.0191,
+     0.0162,
+     0.0141,
+     0.0107,
+     0.0102,
+     0.0096,
+     0.0072,
+     0.0066,
+     0.0049,
+     0.0037,
+     0.0037,
+     0.0024,
+     0.0023,
+     0.0017
+    ]
+   },
+   "ml": null,
+   "usage": {
+    "tonight": 0.058369241759991954,
+    "season": 0.04281296159527322,
+    "out": [
+     {
+      "name": "Damian Lillard",
+      "value": 2.77,
+      "missed": 0.31
+     },
+     {
+      "name": "Jrue Holiday",
+      "value": 0.92,
+      "missed": 0.15
+     }
+    ],
+    "min_tonight": 16.7673,
+    "min_season": 13.07,
+    "self_absent": false
+   },
+   "pos": "G",
+   "pos_allows": {
+    "pts": {
+     "per_game": 57.88461538461539,
+     "league_per_game": 55.76767676767677,
+     "rank": 10,
+     "per_100": 56.28945872355704,
+     "league_per_100": 55.040859438944125,
+     "rank_100": 13,
+     "all": 113.76923076923077,
+     "all_rank": 13,
+     "league": 112.66919191919192,
+     "all_100": 110.63403249453935,
+     "league_all_100": 111.20078000305062
+    },
+    "reb": {
+     "per_game": 15.615384615384615,
+     "league_per_game": 15.012626262626263,
+     "rank": 11,
+     "per_100": 15.185063283564224,
+     "league_per_100": 14.816967458998498,
+     "rank_100": 12,
+     "all": 44.92307692307692,
+     "all_rank": 8,
+     "league": 43.50126262626262,
+     "all_100": 43.68510816552467,
+     "league_all_100": 42.934312856591696
+    },
+    "ast": {
+     "per_game": 15.0,
+     "league_per_game": 15.204545454545455,
+     "rank": 15,
+     "per_100": 14.586637144310462,
+     "league_per_100": 15.006385377734224,
+     "rank_100": 17,
+     "all": 26.076923076923077,
+     "all_rank": 17,
+     "league": 26.28787878787879,
+     "all_100": 25.35830765087819,
+     "league_all_100": 25.94527018472235
+    }
+   },
+   "reasons": [
+    {
+     "name": "simulation median",
+     "verdict": "supports",
+     "text": "median 10 (25-75th 5-15)"
+    },
+    {
+     "name": "Dabble",
+     "verdict": "neutral",
+     "text": "51% for this side after the vig (line 12.5)"
+    },
+    {
+     "name": "history",
+     "verdict": "supports",
+     "text": "13/15 under this season (avg 6.6) · his season rate at tonight's 17 min gives 8.5 · last 5: 3/5 under, avg 8.6, up from 6.6"
+    },
+    {
+     "name": "matchup",
+     "verdict": "neutral",
+     "text": "IND allows 86.1 pts+reb+ast per 100 possessions to Gs (ESPN's G / F / C), about the league's 84.9 (ranks pts 13/30, reb 12/30, ast 17/30; 88.5 a game); 179.7 per 100 to all players, about the league's 180.1"
+    },
+    {
+     "name": "usage",
+     "verdict": "against",
+     "text": "6% of team possessions tonight vs 4% this season, 17 min vs 13: about 75% more volume; out: Damian Lillard, Jrue Holiday"
+    }
+   ]
+  },
+  {
+   "id": "5440",
+   "event_id": "401910132",
+   "player_id": "5149077",
+   "stat_key": "pra",
+   "p_uncal": 0.5171,
+   "se_p": 0.0033,
+   "top5": true,
+   "player": "Kingston Flemings",
+   "team": "ATL",
+   "game": "ATL @ DEN",
+   "opp": "DEN",
+   "stat": "pts + reb + ast",
+   "side": "under",
+   "line": 23.5,
+   "p": 0.5171,
+   "conf": "Low",
+   "verdict": "PASS (below the gate)",
+   "model": 0.505,
+   "market": 0.494,
+   "hist": null,
+   "hist_n": 0,
+   "median": 22,
+   "mean": 23.2,
+   "q25": 17,
+   "q75": 29,
+   "minutes": 32.0,
+   "dk": {
+    "line": 23.5,
+    "over": "-118",
+    "under": "-112",
+    "book": "DraftKings",
+    "q": 0.5061,
+    "carried": 0.5061
+   },
+   "dk2": {
+    "book": "Dabble",
+    "line": 24.5,
+    "over": 2.2,
+    "under": 1.83,
+    "q": 0.4541,
+    "carried": 0.4988
+   },
+   "role": {
+    "starter": true,
+    "min": 33.1,
+    "min_sd": 6.0,
+    "season_min": 24.5,
+    "last5_min": [
+     25.0,
+     31.0,
+     25.0,
+     39.0,
+     34.0
+    ]
+   },
+   "rotation": [
+    {
+     "name": "Dyson Daniels",
+     "min": 33.9,
+     "season": 32.2,
+     "starter": true
+    },
+    {
+     "name": "Nickeil Alexander-Walker",
+     "min": 33.7,
+     "season": 31.6,
+     "starter": true
+    },
+    {
+     "name": "Kingston Flemings",
+     "min": 33.1,
+     "season": 24.5,
+     "starter": true
+    },
+    {
+     "name": "Aaron Wiggins",
+     "min": 32.0,
+     "season": 26.4,
+     "starter": false
+    },
+    {
+     "name": "Onyeka Okongwu",
+     "min": 30.9,
+     "season": 30.7,
+     "starter": true
+    },
+    {
+     "name": "Luguentz Dort",
+     "min": 24.4,
+     "season": 24.6,
+     "starter": true
+    },
+    {
+     "name": "Corey Kispert",
+     "min": 20.7,
+     "season": 14.9,
+     "starter": false
+    },
+    {
+     "name": "Zuby Ejiofor",
+     "min": 20.7,
+     "season": 14.7,
+     "starter": false
+    },
+    {
+     "name": "Jock Landale",
+     "min": 10.8,
+     "season": 14.8,
+     "starter": false
+    }
+   ],
+   "team_injuries": [
+    {
+     "name": "CJ McCollum",
+     "status": "Out"
+    },
+    {
+     "name": "Jalen Johnson",
+     "status": "Out"
+    }
+   ],
+   "outs": [
+    {
+     "name": "Jalen Johnson",
+     "value": 3.76
+    },
+    {
+     "name": "CJ McCollum",
+     "value": 1.24
+    }
+   ],
+   "with_without": [
+    {
+     "name": "Jalen Johnson",
+     "with": {
+      "n": 18,
+      "min": 24.1,
+      "avg": 14.8
+     },
+     "without": {
+      "n": 3,
+      "min": 27.3,
+      "avg": 21.7
+     }
+    },
+    {
+     "name": "CJ McCollum",
+     "with": {
+      "n": 12,
+      "min": 21.5,
+      "avg": 14.3
+     },
+     "without": {
+      "n": 9,
+      "min": 28.6,
+      "avg": 17.8
+     }
+    }
+   ],
+   "held": [],
+   "pulled": "2026-12-17T20:52Z",
+   "odds_type": "standard",
+   "p_home": 0.62,
+   "season": [
+    3,
+    18,
+    21
+   ],
+   "last5": [
+    2,
+    3,
+    5
+   ],
+   "h2h": [
+    0,
+    0,
+    0
+   ],
+   "per36": 23.2,
+   "h2h_per36": null,
+   "season_avg": 15.8,
+   "last_games": [
+    20.0,
+    19.0,
+    8.0,
+    37.0,
+    26.0
+   ],
+   "h2h_games": [],
+   "opp_allows": null,
+   "flags": false,
+   "verified": "VERIFIED with warnings",
+   "warns": [
+    "correlation: same game script as open legs: #5429 Jamal Murray under 28.5 -> one leg per script",
+    "tilt: tonight's raw simulation-vs-DraftKings tilt on pra is -0.27 logit (limit 0.25) with no cause logged in data/nba_tilt_causes.json"
+   ],
+   "start": "2026-12-17T21:00:00.000-05:00",
+   "games": [
+    [
+     "2026-10-21",
+     "ORL",
+     0,
+     15.0,
+     7.0
+    ],
+    [
+     "2026-10-23",
+     "CHA",
+     0,
+     25.0,
+     19.0
+    ],
+    [
+     "2026-10-25",
+     "HOU",
+     1,
+     15.0,
+     5.0
+    ],
+    [
+     "2026-10-27",
+     "HOU",
+     0,
+     18.0,
+     11.0
+    ],
+    [
+     "2026-10-28",
+     "MIA",
+     1,
+     28.0,
+     33.0
+    ],
+    [
+     "2026-10-30",
+     "CLE",
+     1,
+     16.0,
+     8.0
+    ],
+    [
+     "2026-10-31",
+     "NO",
+     0,
+     25.0,
+     20.0
+    ],
+    [
+     "2026-11-05",
+     "WSH",
+     0,
+     23.0,
+     21.0
+    ],
+    [
+     "2026-11-07",
+     "WSH",
+     1,
+     25.0,
+     18.0
+    ],
+    [
+     "2026-11-08",
+     "BKN",
+     1,
+     27.0,
+     13.0
+    ],
+    [
+     "2026-11-10",
+     "LAL",
+     1,
+     24.0,
+     15.0
+    ],
+    [
+     "2026-11-14",
+     "CHI",
+     0,
+     17.0,
+     2.0
+    ],
+    [
+     "2026-11-22",
+     "DET",
+     1,
+     27.0,
+     21.0
+    ],
+    [
+     "2026-11-28",
+     "BOS",
+     0,
+     25.0,
+     7.0
+    ],
+    [
+     "2026-11-29",
+     "NY",
+     0,
+     30.0,
+     13.0
+    ],
+    [
+     "2026-12-02",
+     "MIA",
+     0,
+     21.0,
+     9.0
+    ],
+    [
+     "2026-12-03",
+     "IND",
+     1,
+     25.0,
+     20.0
+    ],
+    [
+     "2026-12-05",
+     "PHI",
+     1,
+     31.0,
+     19.0
+    ],
+    [
+     "2026-12-09",
+     "BOS",
+     1,
+     25.0,
+     8.0
+    ],
+    [
+     "2026-12-13",
+     "POR",
+     0,
+     39.0,
+     37.0
+    ],
+    [
+     "2026-12-15",
+     "PHX",
+     0,
+     34.0,
+     26.0
+    ]
+   ],
+   "dist": {
+    "lo": 6,
+    "w": 2,
+    "p": [
+     0.0126,
+     0.0249,
+     0.0384,
+     0.0536,
+     0.0688,
+     0.0821,
+     0.0899,
+     0.0937,
+     0.0892,
+     0.0805,
+     0.0718,
+     0.065,
+     0.0506,
+     0.0419,
+     0.0344,
+     0.0258,
+     0.0198,
+     0.0145,
+     0.0099,
+     0.0078,
+     0.0056,
+     0.0044
+    ]
+   },
+   "ml": null,
+   "usage": {
+    "tonight": 0.12095132017835712,
+    "season": 0.08130450286899842,
+    "out": [
+     {
+      "name": "Jalen Johnson",
+      "value": 3.76,
+      "missed": 0.16
+     },
+     {
+      "name": "CJ McCollum",
+      "value": 1.24,
+      "missed": 0.44
+     }
+    ],
+    "min_tonight": 33.0565,
+    "min_season": 24.52,
+    "self_absent": false
+   },
+   "pos": "G",
+   "pos_allows": {
+    "pts": {
+     "per_game": 50.125,
+     "league_per_game": 55.76767676767677,
+     "rank": 28,
+     "per_100": 49.15581125476031,
+     "league_per_100": 55.040859438944125,
+     "rank_100": 27,
+     "all": 115.91666666666667,
+     "all_rank": 10,
+     "league": 112.66919191919192,
+     "all_100": 113.67536734060114,
+     "league_all_100": 111.20078000305062
+    },
+    "reb": {
+     "per_game": 14.541666666666666,
+     "league_per_game": 15.012626262626263,
+     "rank": 19,
+     "per_100": 14.260497196933787,
+     "league_per_100": 14.816967458998498,
+     "rank_100": 19,
+     "all": 43.916666666666664,
+     "all_rank": 16,
+     "league": 43.50126262626262,
+     "all_100": 43.067518755209775,
+     "league_all_100": 42.934312856591696
+    },
+    "ast": {
+     "per_game": 15.416666666666666,
+     "league_per_game": 15.204545454545455,
+     "rank": 13,
+     "per_100": 15.11857869015903,
+     "league_per_100": 15.006385377734224,
+     "rank_100": 14,
+     "all": 29.0,
+     "all_rank": 2,
+     "league": 26.28787878787879,
+     "all_100": 28.439272346893745,
+     "league_all_100": 25.94527018472235
+    }
+   },
+   "reasons": [
+    {
+     "name": "simulation median",
+     "verdict": "supports",
+     "text": "median 22 (25-75th 17-29)"
+    },
+    {
+     "name": "DraftKings",
+     "verdict": "neutral",
+     "text": "49% for this side after the vig (line 23.5)"
+    },
+    {
+     "name": "history",
+     "verdict": "supports",
+     "text": "18/21 under this season (avg 15.8) · his season rate at tonight's 33 min gives 21.3 · last 5: 3/5 under, avg 22.0, up from 15.8"
+    },
+    {
+     "name": "matchup",
+     "verdict": "supports",
+     "text": "DEN allows 78.5 pts+reb+ast per 100 possessions to Gs (ESPN's G / F / C), tougher than the league's 84.9 (ranks pts 27/30, reb 19/30, ast 14/30; 80.1 a game); 185.2 per 100 to all players, about the league's 180.1"
+    },
+    {
+     "name": "usage",
+     "verdict": "against",
+     "text": "12% of team possessions tonight vs 8% this season, 33 min vs 25: about 101% more volume; out: Jalen Johnson, CJ McCollum"
+    }
+   ]
+  },
+  {
+   "id": "5441",
+   "event_id": "401910130",
+   "player_id": "4017837",
+   "stat_key": "pa",
+   "p_uncal": 0.4928,
+   "se_p": 0.0134,
+   "top5": true,
+   "player": "Ivica Zubac",
+   "team": "IND",
+   "game": "POR @ IND",
+   "opp": "POR",
+   "stat": "pts + ast",
+   "side": "under",
+   "line": 16.5,
+   "p": 0.4928,
+   "conf": "Low",
+   "verdict": "PASS (below the gate)",
+   "model": 0.627,
+   "market": 0.518,
+   "hist": null,
+   "hist_n": 0,
+   "median": 13,
+   "mean": 13.9,
+   "q25": 9,
+   "q75": 18,
+   "minutes": 27.2,
+   "dk": {
+    "line": 16.5,
+    "over": "-106",
+    "under": "-124",
+    "book": "DraftKings",
+    "q": 0.4817,
+    "carried": 0.4817
+   },
+   "dk2": {
+    "book": "Dabble",
+    "line": 16.5,
+    "over": 2.04,
+    "under": 1.97,
+    "q": 0.4913,
+    "carried": 0.4913
+   },
+   "role": {
+    "starter": true,
+    "min": 28.3,
+    "min_sd": 6.5,
+    "season_min": 25.8,
+    "last5_min": [
+     19.0,
+     24.0,
+     32.0,
+     36.0,
+     24.0
+    ]
+   },
+   "rotation": [
+    {
+     "name": "Andrew Nembhard",
+     "min": 32.0,
+     "season": 32.3,
+     "starter": true
+    },
+    {
+     "name": "Kelly Oubre Jr.",
+     "min": 30.9,
+     "season": 26.3,
+     "starter": false
+    },
+    {
+     "name": "Aaron Nesmith",
+     "min": 30.4,
+     "season": 28.5,
+     "starter": true
+    },
+    {
+     "name": "Ivica Zubac",
+     "min": 28.3,
+     "season": 25.8,
+     "starter": true
+    },
+    {
+     "name": "Pascal Siakam",
+     "min": 28.0,
+     "season": 31.2,
+     "starter": true
+    },
+    {
+     "name": "Obi Toppin",
+     "min": 21.1,
+     "season": 20.3,
+     "starter": false
+    },
+    {
+     "name": "T.J. McConnell",
+     "min": 17.0,
+     "season": 14.8,
+     "starter": false
+    },
+    {
+     "name": "Jalen Slawson",
+     "min": 13.6,
+     "season": 14.1,
+     "starter": false
+    },
+    {
+     "name": "Braden Smith",
+     "min": 12.5,
+     "season": 14.8,
+     "starter": false
+    },
+    {
+     "name": "Jay Huff",
+     "min": 10.5,
+     "season": 13.9,
+     "starter": false
+    }
+   ],
+   "team_injuries": [
+    {
+     "name": "Tyrese Haliburton",
+     "status": "Out"
+    },
+    {
+     "name": "T.J. McConnell",
+     "status": "Day-To-Day"
+    }
+   ],
+   "outs": [
+    {
+     "name": "Tyrese Haliburton",
+     "value": 4.21
+    },
+    {
+     "name": "Braden Smith",
+     "value": -0.77
+    }
+   ],
+   "with_without": [
+    {
+     "name": "Tyrese Haliburton",
+     "with": {
+      "n": 7,
+      "min": 25.0,
+      "avg": 11.6
+     },
+     "without": {
+      "n": 14,
+      "min": 26.1,
+      "avg": 14.6
+     }
+    },
+    {
+     "name": "Braden Smith",
+     "with": {
+      "n": 11,
+      "min": 25.2,
+      "avg": 14.8
+     },
+     "without": {
+      "n": 10,
+      "min": 26.4,
+      "avg": 12.3
+     }
+    }
+   ],
+   "held": [],
+   "pulled": "2026-12-17T20:52Z",
+   "odds_type": "standard",
+   "p_home": 0.43,
+   "season": [
+    5,
+    16,
+    21
+   ],
+   "last5": [
+    2,
+    3,
+    5
+   ],
+   "h2h": [
+    2,
+    3,
+    5
+   ],
+   "per36": 19.0,
+   "h2h_per36": 18.6,
+   "season_avg": 13.6,
+   "last_games": [
+    14.0,
+    20.0,
+    15.0,
+    31.0,
+    9.0
+   ],
+   "h2h_games": [
+    [
+     "2024-10-31",
+     7.0,
+     31.0
+    ],
+    [
+     "2024-12-04",
+     10.0,
+     28.0
+    ],
+    [
+     "2025-01-17",
+     13.0,
+     28.0
+    ],
+    [
+     "2025-10-27",
+     24.0,
+     35.0
+    ],
+    [
+     "2026-03-18",
+     21.0,
+     23.0
+    ]
+   ],
+   "opp_allows": null,
+   "flags": false,
+   "verified": "VERIFIED with warnings",
+   "warns": [
+    "correlation: same game script as open legs: #5421 Toumani Camara over 18.5 -> one leg per script"
+   ],
+   "start": "2026-12-17T19:00:00.000-05:00",
+   "games": [
+    [
+     "2026-10-22",
+     "NO",
+     0,
+     34.0,
+     16.0
+    ],
+    [
+     "2026-10-23",
+     "DAL",
+     1,
+     24.0,
+     11.0
+    ],
+    [
+     "2026-10-25",
+     "BKN",
+     0,
+     7.0,
+     4.0
+    ],
+    [
+     "2026-11-05",
+     "MEM",
+     0,
+     19.0,
+     3.0
+    ],
+    [
+     "2026-11-07",
+     "DEN",
+     1,
+     19.0,
+     15.0
+    ],
+    [
+     "2026-11-10",
+     "DAL",
+     0,
+     28.0,
+     16.0
+    ],
+    [
+     "2026-11-12",
+     "WSH",
+     1,
+     31.0,
+     21.0
+    ],
+    [
+     "2026-11-14",
+     "NY",
+     1,
+     26.0,
+     13.0
+    ],
+    [
+     "2026-11-15",
+     "PHI",
+     0,
+     22.0,
+     10.0
+    ],
+    [
+     "2026-11-19",
+     "HOU",
+     1,
+     24.0,
+     8.0
+    ],
+    [
+     "2026-11-21",
+     "CLE",
+     0,
+     27.0,
+     23.0
+    ],
+    [
+     "2026-11-23",
+     "NY",
+     0,
+     31.0,
+     11.0
+    ],
+    [
+     "2026-11-24",
+     "OKC",
+     1,
+     26.0,
+     15.0
+    ],
+    [
+     "2026-11-28",
+     "PHI",
+     1,
+     24.0,
+     7.0
+    ],
+    [
+     "2026-11-29",
+     "CHI",
+     0,
+     34.0,
+     18.0
+    ],
+    [
+     "2026-12-02",
+     "CLE",
+     0,
+     30.0,
+     6.0
+    ],
+    [
+     "2026-12-03",
+     "ATL",
+     0,
+     19.0,
+     14.0
+    ],
+    [
+     "2026-12-08",
+     "MIA",
+     1,
+     24.0,
+     20.0
+    ],
+    [
+     "2026-12-11",
+     "WSH",
+     0,
+     32.0,
+     15.0
+    ],
+    [
+     "2026-12-13",
+     "DET",
+     1,
+     36.0,
+     31.0
+    ],
+    [
+     "2026-12-17",
+     "GS",
+     1,
+     24.0,
+     9.0
+    ]
+   ],
+   "dist": {
+    "lo": 2,
+    "w": 1,
+    "p": [
+     0.0117,
+     0.0153,
+     0.024,
+     0.0291,
+     0.0392,
+     0.0451,
+     0.0537,
+     0.0554,
+     0.0613,
+     0.059,
+     0.0614,
+     0.061,
+     0.0577,
+     0.0531,
+     0.0506,
+     0.045,
+     0.0406,
+     0.0371,
+     0.0329,
+     0.0262,
+     0.0248,
+     0.0192,
+     0.0176,
+     0.0142,
+     0.0118,
+     0.0095,
+     0.0073,
+     0.006,
+     0.0049,
+     0.0037,
+     0.0031,
+     0.0025
+    ]
+   },
+   "ml": null,
+   "usage": {
+    "tonight": 0.11039587769465357,
+    "season": 0.10143911943665802,
+    "out": [
+     {
+      "name": "Tyrese Haliburton",
+      "value": 4.21,
+      "missed": 0.69
+     },
+     {
+      "name": "Braden Smith",
+      "value": -0.77,
+      "missed": 0.42
+     }
+    ],
+    "min_tonight": 28.2896,
+    "min_season": 25.76,
+    "self_absent": false
+   },
+   "pos": "C",
+   "pos_allows": {
+    "pts": {
+     "per_game": 14.884615384615385,
+     "league_per_game": 14.344696969696969,
+     "rank": 10,
+     "per_100": 14.604214466851829,
+     "league_per_100": 14.157743254977454,
+     "rank_100": 13,
+     "all": 110.92307692307692,
+     "all_rank": 20,
+     "league": 112.66919191919192,
+     "all_100": 108.8334742180896,
+     "league_all_100": 111.20078000305062
+    },
+    "ast": {
+     "per_game": 2.8461538461538463,
+     "league_per_game": 2.967171717171717,
+     "rank": 18,
+     "per_100": 2.7925371331964737,
+     "league_per_100": 2.9285007172957505,
+     "rank_100": 19,
+     "all": 23.192307692307693,
+     "all_rank": 30,
+     "league": 26.28787878787879,
+     "all_100": 22.75540393672262,
+     "league_all_100": 25.94527018472235
+    }
+   },
+   "reasons": [
+    {
+     "name": "simulation median",
+     "verdict": "supports",
+     "text": "median 13 (25-75th 9-18)"
+    },
+    {
+     "name": "DraftKings",
+     "verdict": "neutral",
+     "text": "52% for this side after the vig (line 16.5)"
+    },
+    {
+     "name": "history",
+     "verdict": "against",
+     "text": "16/21 under this season (avg 13.6) · his season rate at tonight's 28 min gives 15.0 · last 5: 3/5 under, avg 17.8, up from 13.6 · vs POR: 3/5 under on 29 min a game"
+    },
+    {
+     "name": "matchup",
+     "verdict": "supports",
+     "text": "POR allows 17.4 pts+ast per 100 possessions to Cs (ESPN's G / F / C), about the league's 17.1 (ranks pts 13/30, ast 19/30; 17.7 a game); 131.6 per 100 to all players, tougher than the league's 137.1"
+    },
+    {
+     "name": "usage",
+     "verdict": "against",
+     "text": "11% of team possessions tonight vs 10% this season, 28 min vs 26: about 20% more volume; out: Tyrese Haliburton, Braden Smith"
+    }
+   ]
+  },
+  {
+   "id": "5442",
+   "event_id": "401910132",
+   "player_id": "4397183",
+   "stat_key": "pra",
+   "p_uncal": 0.4992,
+   "se_p": 0.0075,
+   "top5": true,
+   "player": "Aaron Wiggins",
+   "team": "ATL",
+   "game": "ATL @ DEN",
+   "opp": "DEN",
+   "stat": "pts + reb + ast",
+   "side": "under",
+   "line": 22.5,
+   "p": 0.4992,
+   "conf": "Low",
+   "verdict": "PASS (below the gate)",
+   "model": 0.436,
+   "market": 0.489,
+   "hist": null,
+   "hist_n": 0,
+   "median": 23,
+   "mean": 23.8,
+   "q25": 17,
+   "q75": 30,
+   "minutes": 31.0,
+   "dk": {
+    "line": 22.5,
+    "over": "-120",
+    "under": "-109",
+    "book": "DraftKings",
+    "q": 0.5112,
+    "carried": 0.5112
+   },
+   "dk2": {
+    "book": "Dabble",
+    "line": 22.5,
+    "over": 2,
+    "under": 2,
+    "q": 0.5,
+    "carried": 0.5
+   },
+   "role": {
+    "starter": false,
+    "min": 32.0,
+    "min_sd": 4.3,
+    "season_min": 26.4,
+    "last5_min": [
+     26.0,
+     31.0,
+     34.0,
+     35.0,
+     28.0
+    ]
+   },
+   "rotation": [
+    {
+     "name": "Dyson Daniels",
+     "min": 33.9,
+     "season": 32.2,
+     "starter": true
+    },
+    {
+     "name": "Nickeil Alexander-Walker",
+     "min": 33.7,
+     "season": 31.6,
+     "starter": true
+    },
+    {
+     "name": "Kingston Flemings",
+     "min": 33.1,
+     "season": 24.5,
+     "starter": true
+    },
+    {
+     "name": "Aaron Wiggins",
+     "min": 32.0,
+     "season": 26.4,
+     "starter": false
+    },
+    {
+     "name": "Onyeka Okongwu",
+     "min": 30.9,
+     "season": 30.7,
+     "starter": true
+    },
+    {
+     "name": "Luguentz Dort",
+     "min": 24.4,
+     "season": 24.6,
+     "starter": true
+    },
+    {
+     "name": "Corey Kispert",
+     "min": 20.7,
+     "season": 14.9,
+     "starter": false
+    },
+    {
+     "name": "Zuby Ejiofor",
+     "min": 20.7,
+     "season": 14.7,
+     "starter": false
+    },
+    {
+     "name": "Jock Landale",
+     "min": 10.8,
+     "season": 14.8,
+     "starter": false
+    }
+   ],
+   "team_injuries": [
+    {
+     "name": "CJ McCollum",
+     "status": "Out"
+    },
+    {
+     "name": "Jalen Johnson",
+     "status": "Out"
+    }
+   ],
+   "outs": [
+    {
+     "name": "Jalen Johnson",
+     "value": 3.76
+    },
+    {
+     "name": "CJ McCollum",
+     "value": 1.24
+    }
+   ],
+   "with_without": [
+    {
+     "name": "Jalen Johnson",
+     "with": {
+      "n": 21,
+      "min": 26.1,
+      "avg": 19.8
+     },
+     "without": {
+      "n": 4,
+      "min": 27.5,
+      "avg": 20.0
+     }
+    },
+    {
+     "name": "CJ McCollum",
+     "with": {
+      "n": 14,
+      "min": 25.9,
+      "avg": 20.1
+     },
+     "without": {
+      "n": 11,
+      "min": 27.0,
+      "avg": 19.5
+     }
+    }
+   ],
+   "held": [],
+   "pulled": "2026-12-17T20:52Z",
+   "odds_type": "standard",
+   "p_home": 0.62,
+   "season": [
+    6,
+    19,
+    25
+   ],
+   "last5": [
+    1,
+    4,
+    5
+   ],
+   "h2h": [
+    0,
+    5,
+    5
+   ],
+   "per36": 27.0,
+   "h2h_per36": 22.4,
+   "season_avg": 19.8,
+   "last_games": [
+    21.0,
+    28.0,
+    18.0,
+    20.0,
+    21.0
+   ],
+   "h2h_games": [
+    [
+     "2025-03-11",
+     13.0,
+     22.0
+    ],
+    [
+     "2026-02-02",
+     20.0,
+     25.0
+    ],
+    [
+     "2026-02-28",
+     4.0,
+     8.0
+    ],
+    [
+     "2026-03-09",
+     5.0,
+     18.0
+    ],
+    [
+     "2026-04-11",
+     19.0,
+     25.0
+    ]
+   ],
+   "opp_allows": null,
+   "flags": false,
+   "verified": "VERIFIED with warnings",
+   "warns": [
+    "correlation: same game script as open legs: #5429 Jamal Murray under 28.5 -> one leg per script",
+    "tilt: tonight's raw simulation-vs-DraftKings tilt on pra is -0.27 logit (limit 0.25) with no cause logged in data/nba_tilt_causes.json"
+   ],
+   "start": "2026-12-17T21:00:00.000-05:00",
+   "games": [
+    [
+     "2026-10-21",
+     "ORL",
+     0,
+     32.0,
+     19.0
+    ],
+    [
+     "2026-10-23",
+     "CHA",
+     0,
+     22.0,
+     21.0
+    ],
+    [
+     "2026-10-25",
+     "HOU",
+     1,
+     29.0,
+     23.0
+    ],
+    [
+     "2026-10-27",
+     "HOU",
+     0,
+     27.0,
+     19.0
+    ],
+    [
+     "2026-10-28",
+     "MIA",
+     1,
+     24.0,
+     17.0
+    ],
+    [
+     "2026-10-30",
+     "CLE",
+     1,
+     24.0,
+     30.0
+    ],
+    [
+     "2026-10-31",
+     "NO",
+     0,
+     23.0,
+     13.0
+    ],
+    [
+     "2026-11-03",
+     "IND",
+     0,
+     24.0,
+     12.0
+    ],
+    [
+     "2026-11-05",
+     "WSH",
+     0,
+     29.0,
+     21.0
+    ],
+    [
+     "2026-11-07",
+     "WSH",
+     1,
+     29.0,
+     26.0
+    ],
+    [
+     "2026-11-08",
+     "BKN",
+     1,
+     26.0,
+     30.0
+    ],
+    [
+     "2026-11-10",
+     "LAL",
+     1,
+     23.0,
+     21.0
+    ],
+    [
+     "2026-11-14",
+     "CHI",
+     0,
+     26.0,
+     16.0
+    ],
+    [
+     "2026-11-16",
+     "MIL",
+     0,
+     24.0,
+     13.0
+    ],
+    [
+     "2026-11-19",
+     "OKC",
+     0,
+     26.0,
+     18.0
+    ],
+    [
+     "2026-11-21",
+     "CHA",
+     1,
+     34.0,
+     24.0
+    ],
+    [
+     "2026-11-22",
+     "DET",
+     1,
+     19.0,
+     16.0
+    ],
+    [
+     "2026-11-28",
+     "BOS",
+     0,
+     21.0,
+     13.0
+    ],
+    [
+     "2026-11-29",
+     "NY",
+     0,
+     22.0,
+     20.0
+    ],
+    [
+     "2026-12-02",
+     "MIA",
+     0,
+     21.0,
+     15.0
+    ],
+    [
+     "2026-12-03",
+     "IND",
+     1,
+     26.0,
+     21.0
+    ],
+    [
+     "2026-12-05",
+     "PHI",
+     1,
+     31.0,
+     28.0
+    ],
+    [
+     "2026-12-09",
+     "BOS",
+     1,
+     34.0,
+     18.0
+    ],
+    [
+     "2026-12-13",
+     "POR",
+     0,
+     35.0,
+     20.0
+    ],
+    [
+     "2026-12-15",
+     "PHX",
+     0,
+     28.0,
+     21.0
+    ]
+   ],
+   "dist": {
+    "lo": 6,
+    "w": 2,
+    "p": [
+     0.0141,
+     0.0245,
+     0.038,
+     0.0548,
+     0.0668,
+     0.0759,
+     0.0818,
+     0.0851,
+     0.0821,
+     0.0781,
+     0.0712,
+     0.0621,
+     0.0551,
+     0.0457,
+     0.0357,
+     0.0295,
+     0.0229,
+     0.0192,
+     0.0128,
+     0.0107,
+     0.0081,
+     0.0057,
+     0.0035
+    ]
+   },
+   "ml": null,
+   "usage": {
+    "tonight": 0.15224454167568974,
+    "season": 0.12063713235796313,
+    "out": [
+     {
+      "name": "Jalen Johnson",
+      "value": 3.76,
+      "missed": 0.16
+     },
+     {
+      "name": "CJ McCollum",
+      "value": 1.24,
+      "missed": 0.44
+     }
+    ],
+    "min_tonight": 31.9536,
+    "min_season": 26.36,
+    "self_absent": false
+   },
+   "pos": "G",
+   "pos_allows": {
+    "pts": {
+     "per_game": 50.125,
+     "league_per_game": 55.76767676767677,
+     "rank": 28,
+     "per_100": 49.15581125476031,
+     "league_per_100": 55.040859438944125,
+     "rank_100": 27,
+     "all": 115.91666666666667,
+     "all_rank": 10,
+     "league": 112.66919191919192,
+     "all_100": 113.67536734060114,
+     "league_all_100": 111.20078000305062
+    },
+    "reb": {
+     "per_game": 14.541666666666666,
+     "league_per_game": 15.012626262626263,
+     "rank": 19,
+     "per_100": 14.260497196933787,
+     "league_per_100": 14.816967458998498,
+     "rank_100": 19,
+     "all": 43.916666666666664,
+     "all_rank": 16,
+     "league": 43.50126262626262,
+     "all_100": 43.067518755209775,
+     "league_all_100": 42.934312856591696
+    },
+    "ast": {
+     "per_game": 15.416666666666666,
+     "league_per_game": 15.204545454545455,
+     "rank": 13,
+     "per_100": 15.11857869015903,
+     "league_per_100": 15.006385377734224,
+     "rank_100": 14,
+     "all": 29.0,
+     "all_rank": 2,
+     "league": 26.28787878787879,
+     "all_100": 28.439272346893745,
+     "league_all_100": 25.94527018472235
+    }
+   },
+   "reasons": [
+    {
+     "name": "simulation median",
+     "verdict": "against",
+     "text": "median 23 (25-75th 17-30)"
+    },
+    {
+     "name": "DraftKings",
+     "verdict": "neutral",
+     "text": "49% for this side after the vig (line 22.5)"
+    },
+    {
+     "name": "history",
+     "verdict": "against",
+     "text": "19/25 under this season (avg 19.8) · his season rate at tonight's 32 min gives 24.0 · last 5: 4/5 under, avg 21.6, up from 19.8 · vs DEN: 5 games on 20 min a game (not counted: tonight projects 32)"
+    },
+    {
+     "name": "matchup",
+     "verdict": "supports",
+     "text": "DEN allows 78.5 pts+reb+ast per 100 possessions to Gs (ESPN's G / F / C), tougher than the league's 84.9 (ranks pts 27/30, reb 19/30, ast 14/30; 80.1 a game); 185.2 per 100 to all players, about the league's 180.1"
+    },
+    {
+     "name": "usage",
+     "verdict": "against",
+     "text": "15% of team possessions tonight vs 12% this season, 32 min vs 26: about 53% more volume; out: Jalen Johnson, CJ McCollum"
+    }
+   ]
+  },
+  {
+   "id": "5443",
+   "event_id": "401910131",
+   "player_id": "4278594",
+   "stat_key": "pr",
+   "p_uncal": 0.5349,
+   "se_p": 0.0026,
+   "top5": false,
+   "player": "Naji Marshall",
+   "team": "DAL",
+   "game": "DAL @ PHI",
+   "opp": "PHI",
+   "stat": "pts + reb",
+   "side": "under",
+   "line": 15.5,
+   "p": 0.5349,
+   "conf": "Low",
+   "verdict": "PASS (below the gate)",
+   "model": 0.511,
+   "market": 0.508,
+   "hist": null,
+   "hist_n": 0,
+   "median": 15,
+   "mean": 15.7,
+   "q25": 10,
+   "q75": 20,
+   "minutes": 26.5,
+   "dk": {
+    "line": 15.5,
+    "over": "-111",
+    "under": "-119",
+    "book": "DraftKings",
+    "q": 0.4919,
+    "carried": 0.4919
+   },
+   "dk2": {
+    "book": "Dabble",
+    "line": 15.5,
+    "over": 2,
+    "under": 2,
+    "q": 0.5,
+    "carried": 0.5
+   },
+   "role": {
+    "starter": false,
+    "min": 24.9,
+    "min_sd": 6.2,
+    "season_min": 22.9,
+    "last5_min": [
+     19.0,
+     5.0,
+     19.0,
+     19.0,
+     29.0
+    ]
+   },
+   "rotation": [
+    {
+     "name": "Cooper Flagg",
+     "min": 40.4,
+     "season": 34.8,
+     "starter": true
+    },
+    {
+     "name": "Daniel Gafford",
+     "min": 32.8,
+     "season": 24.0,
+     "starter": true
+    },
+    {
+     "name": "Caleb Martin",
+     "min": 30.7,
+     "season": 22.8,
+     "starter": true
+    },
+    {
+     "name": "Zaccharie Risacher",
+     "min": 27.3,
+     "season": 24.0,
+     "starter": false
+    },
+    {
+     "name": "Morez Johnson Jr.",
+     "min": 25.6,
+     "season": 18.5,
+     "starter": true
+    },
+    {
+     "name": "Naji Marshall",
+     "min": 24.9,
+     "season": 22.9,
+     "starter": false
+    },
+    {
+     "name": "Santi Aldama",
+     "min": 23.9,
+     "season": 14.6,
+     "starter": false
+    },
+    {
+     "name": "Max Christie",
+     "min": 17.4,
+     "season": 16.4,
+     "starter": false
+    },
+    {
+     "name": "Walter Clayton Jr.",
+     "min": 17.1,
+     "season": 16.6,
+     "starter": false
+    }
+   ],
+   "team_injuries": [
+    {
+     "name": "Kyrie Irving",
+     "status": "Out"
+    },
+    {
+     "name": "P.J. Washington",
+     "status": "Out"
+    }
+   ],
+   "outs": [
+    {
+     "name": "Kyrie Irving",
+     "value": 3.89
+    },
+    {
+     "name": "P.J. Washington",
+     "value": 0.79
+    }
+   ],
+   "with_without": [
+    {
+     "name": "Kyrie Irving",
+     "with": {
+      "n": 18,
+      "min": 22.7,
+      "avg": 13.1
+     },
+     "without": {
+      "n": 4,
+      "min": 23.8,
+      "avg": 10.8
+     }
+    },
+    {
+     "name": "P.J. Washington",
+     "with": {
+      "n": 19,
+      "min": 22.9,
+      "avg": 12.7
+     },
+     "without": {
+      "n": 3,
+      "min": 22.7,
+      "avg": 12.3
+     }
+    }
+   ],
+   "held": [],
+   "pulled": "2026-12-17T20:52Z",
+   "odds_type": "standard",
+   "p_home": 0.724,
+   "season": [
+    6,
+    16,
+    22
+   ],
+   "last5": [
+    1,
+    4,
+    5
+   ],
+   "h2h": [
+    3,
+    1,
+    4
+   ],
+   "per36": 19.9,
+   "h2h_per36": 28.4,
+   "season_avg": 12.6,
+   "last_games": [
+    9.0,
+    1.0,
+    10.0,
+    6.0,
+    24.0
+   ],
+   "h2h_games": [
+    [
+     "2025-02-05",
+     23.0,
+     26.0
+    ],
+    [
+     "2025-03-16",
+     29.0,
+     36.0
+    ],
+    [
+     "2025-12-21",
+     31.0,
+     34.0
+    ],
+    [
+     "2026-01-02",
+     10.0,
+     22.0
+    ]
+   ],
+   "opp_allows": null,
+   "flags": false,
+   "verified": "VERIFIED with warnings",
+   "warns": [
+    "correlation: same game script as open legs: #5414 Morez Johnson Jr. under 18.5 -> one leg per script",
+    "tilt: tonight's raw simulation-vs-DraftKings tilt on pr is -0.29 logit (limit 0.25) with no cause logged in data/nba_tilt_causes.json"
+   ],
+   "start": "2026-12-17T19:00:00.000-05:00",
+   "games": [
+    [
+     "2026-10-22",
+     "HOU",
+     0,
+     29.0,
+     18.0
+    ],
+    [
+     "2026-10-23",
+     "IND",
+     0,
+     33.0,
+     19.0
+    ],
+    [
+     "2026-10-25",
+     "SA",
+     1,
+     21.0,
+     14.0
+    ],
+    [
+     "2026-11-03",
+     "SAC",
+     1,
+     24.0,
+     7.0
+    ],
+    [
+     "2026-11-05",
+     "SA",
+     0,
+     26.0,
+     27.0
+    ],
+    [
+     "2026-11-07",
+     "UTAH",
+     1,
+     25.0,
+     8.0
+    ],
+    [
+     "2026-11-09",
+     "BKN",
+     1,
+     15.0,
+     9.0
+    ],
+    [
+     "2026-11-10",
+     "IND",
+     1,
+     25.0,
+     11.0
+    ],
+    [
+     "2026-11-13",
+     "MIN",
+     0,
+     23.0,
+     14.0
+    ],
+    [
+     "2026-11-15",
+     "CLE",
+     0,
+     30.0,
+     15.0
+    ],
+    [
+     "2026-11-15",
+     "BOS",
+     0,
+     23.0,
+     15.0
+    ],
+    [
+     "2026-11-19",
+     "GS",
+     1,
+     27.0,
+     17.0
+    ],
+    [
+     "2026-11-22",
+     "LAC",
+     1,
+     14.0,
+     7.0
+    ],
+    [
+     "2026-11-23",
+     "UTAH",
+     0,
+     25.0,
+     6.0
+    ],
+    [
+     "2026-11-25",
+     "DEN",
+     0,
+     22.0,
+     15.0
+    ],
+    [
+     "2026-11-28",
+     "PHX",
+     0,
+     31.0,
+     16.0
+    ],
+    [
+     "2026-12-01",
+     "BOS",
+     1,
+     20.0,
+     10.0
+    ],
+    [
+     "2026-12-03",
+     "ORL",
+     1,
+     19.0,
+     9.0
+    ],
+    [
+     "2026-12-05",
+     "SA",
+     1,
+     5.0,
+     1.0
+    ],
+    [
+     "2026-12-11",
+     "POR",
+     1,
+     19.0,
+     10.0
+    ],
+    [
+     "2026-12-15",
+     "MIL",
+     1,
+     19.0,
+     6.0
+    ],
+    [
+     "2026-12-17",
+     "BKN",
+     0,
+     29.0,
+     24.0
+    ]
+   ],
+   "dist": {
+    "lo": 2,
+    "w": 1,
+    "p": [
+     0.0091,
+     0.0132,
+     0.0184,
+     0.0245,
+     0.0297,
+     0.0367,
+     0.0422,
+     0.0466,
+     0.0483,
+     0.0513,
+     0.0555,
+     0.054,
+     0.0528,
+     0.0503,
+     0.0505,
+     0.0478,
+     0.0418,
+     0.0391,
+     0.0347,
+     0.0315,
+     0.0286,
+     0.0272,
+     0.0241,
+     0.0211,
+     0.0182,
+     0.0156,
+     0.0132,
+     0.0109,
+     0.0089,
+     0.0081,
+     0.0071,
+     0.0055,
+     0.0049,
+     0.0042,
+     0.0031,
+     0.0027,
+     0.0024
+    ]
+   },
+   "ml": null,
+   "usage": {
+    "tonight": 0.11173357219528778,
+    "season": 0.09789541848793891,
+    "out": [
+     {
+      "name": "Kyrie Irving",
+      "value": 3.89,
+      "missed": 0.2
+     },
+     {
+      "name": "P.J. Washington",
+      "value": 0.79,
+      "missed": 0.12
+     }
+    ],
+    "min_tonight": 24.8718,
+    "min_season": 22.91,
+    "self_absent": false
+   },
+   "pos": "F",
+   "pos_allows": {
+    "pts": {
+     "per_game": 41.22222222222222,
+     "league_per_game": 42.55681818181818,
+     "rank": 20,
+     "per_100": 41.11137377737064,
+     "league_per_100": 42.002177309129046,
+     "rank_100": 17,
+     "all": 112.29629629629629,
+     "all_rank": 15,
+     "league": 112.66919191919192,
+     "all_100": 111.99432640879404,
+     "league_all_100": 111.20078000305062
+    },
+    "reb": {
+     "per_game": 16.0,
+     "league_per_game": 18.276515151515152,
+     "rank": 28,
+     "per_100": 15.956975266688334,
+     "league_per_100": 18.038318248023824,
+     "rank_100": 27,
+     "all": 45.333333333333336,
+     "all_rank": 6,
+     "league": 43.50126262626262,
+     "all_100": 45.21142992228361,
+     "league_all_100": 42.934312856591696
+    }
+   },
+   "reasons": [
+    {
+     "name": "simulation median",
+     "verdict": "supports",
+     "text": "median 15 (25-75th 10-20)"
+    },
+    {
+     "name": "DraftKings",
+     "verdict": "neutral",
+     "text": "51% for this side after the vig (line 15.5)"
+    },
+    {
+     "name": "history",
+     "verdict": "supports",
+     "text": "16/22 under this season (avg 12.6) · his season rate at tonight's 25 min gives 13.7 · last 5: 4/5 under, avg 10.0, down from 12.6 · vs PHI: 4 games on 30 min a game (not counted: tonight projects 25)"
+    },
+    {
+     "name": "matchup",
+     "verdict": "supports",
+     "text": "PHI allows 57.1 pts+reb per 100 possessions to Fs (ESPN's G / F / C), tougher than the league's 60.0 (ranks pts 17/30, reb 27/30; 57.2 a game); 157.2 per 100 to all players, about the league's 154.1"
+    },
+    {
+     "name": "usage",
+     "verdict": "against",
+     "text": "11% of team possessions tonight vs 10% this season, 25 min vs 23: about 24% more volume; out: Kyrie Irving, P.J. Washington"
+    }
+   ]
+  },
+  {
+   "id": "5444",
+   "event_id": "401910131",
+   "player_id": "4278049",
+   "stat_key": "pr",
+   "p_uncal": 0.5405,
+   "se_p": 0.0077,
+   "top5": true,
+   "player": "Daniel Gafford",
+   "team": "DAL",
+   "game": "DAL @ PHI",
+   "opp": "PHI",
+   "stat": "pts + reb",
+   "side": "under",
+   "line": 20.5,
+   "p": 0.5405,
+   "conf": "Low",
+   "verdict": "PASS (below the gate)",
+   "model": 0.471,
+   "market": 0.525,
+   "hist": null,
+   "hist_n": 0,
+   "median": 20,
+   "mean": 21.2,
+   "q25": 15,
+   "q75": 26,
+   "minutes": 31.8,
+   "dk": {
+    "line": 20.5,
+    "over": "-103",
+    "under": "-128",
+    "book": "DraftKings",
+    "q": 0.4747,
+    "carried": 0.4747
+   },
+   "dk2": {
+    "book": "Dabble",
+    "line": 20.5,
+    "over": 2,
+    "under": 2,
+    "q": 0.5,
+    "carried": 0.5
+   },
+   "role": {
+    "starter": true,
+    "min": 32.8,
+    "min_sd": 5.5,
+    "season_min": 24.0,
+    "last5_min": [
+     33.0,
+     33.0,
+     31.0,
+     29.0,
+     30.0
+    ]
+   },
+   "rotation": [
+    {
+     "name": "Cooper Flagg",
+     "min": 40.4,
+     "season": 34.8,
+     "starter": true
+    },
+    {
+     "name": "Daniel Gafford",
+     "min": 32.8,
+     "season": 24.0,
+     "starter": true
+    },
+    {
+     "name": "Caleb Martin",
+     "min": 30.7,
+     "season": 22.8,
+     "starter": true
+    },
+    {
+     "name": "Zaccharie Risacher",
+     "min": 27.3,
+     "season": 24.0,
+     "starter": false
+    },
+    {
+     "name": "Morez Johnson Jr.",
+     "min": 25.6,
+     "season": 18.5,
+     "starter": true
+    },
+    {
+     "name": "Naji Marshall",
+     "min": 24.9,
+     "season": 22.9,
+     "starter": false
+    },
+    {
+     "name": "Santi Aldama",
+     "min": 23.9,
+     "season": 14.6,
+     "starter": false
+    },
+    {
+     "name": "Max Christie",
+     "min": 17.4,
+     "season": 16.4,
+     "starter": false
+    },
+    {
+     "name": "Walter Clayton Jr.",
+     "min": 17.1,
+     "season": 16.6,
+     "starter": false
+    }
+   ],
+   "team_injuries": [
+    {
+     "name": "Kyrie Irving",
+     "status": "Out"
+    },
+    {
+     "name": "P.J. Washington",
+     "status": "Out"
+    }
+   ],
+   "outs": [
+    {
+     "name": "Kyrie Irving",
+     "value": 3.89
+    },
+    {
+     "name": "P.J. Washington",
+     "value": 0.79
+    }
+   ],
+   "with_without": [
+    {
+     "name": "Kyrie Irving",
+     "with": {
+      "n": 21,
+      "min": 23.9,
+      "avg": 15.0
+     },
+     "without": {
+      "n": 4,
+      "min": 24.8,
+      "avg": 22.8
+     }
+    },
+    {
+     "name": "P.J. Washington",
+     "with": {
+      "n": 22,
+      "min": 23.2,
+      "avg": 16.2
+     },
+     "without": {
+      "n": 3,
+      "min": 29.7,
+      "avg": 16.7
+     }
+    }
+   ],
+   "held": [],
+   "pulled": "2026-12-17T20:52Z",
+   "odds_type": "standard",
+   "p_home": 0.724,
+   "season": [
+    7,
+    18,
+    25
+   ],
+   "last5": [
+    3,
+    2,
+    5
+   ],
+   "h2h": [
+    0,
+    3,
+    3
+   ],
+   "per36": 24.4,
+   "h2h_per36": 23.0,
+   "season_avg": 16.3,
+   "last_games": [
+    13.0,
+    43.0,
+    31.0,
+    27.0,
+    16.0
+   ],
+   "h2h_games": [
+    [
+     "2025-02-05",
+     18.0,
+     33.0
+    ],
+    [
+     "2025-12-21",
+     6.0,
+     14.0
+    ],
+    [
+     "2026-01-02",
+     13.0,
+     11.0
+    ]
+   ],
+   "opp_allows": null,
+   "flags": false,
+   "verified": "VERIFIED with warnings",
+   "warns": [
+    "correlation: same game script as open legs: #5414 Morez Johnson Jr. under 18.5 -> one leg per script",
+    "tilt: tonight's raw simulation-vs-DraftKings tilt on pr is -0.29 logit (limit 0.25) with no cause logged in data/nba_tilt_causes.json"
+   ],
+   "start": "2026-12-17T19:00:00.000-05:00",
+   "games": [
+    [
+     "2026-10-22",
+     "HOU",
+     0,
+     22.0,
+     5.0
+    ],
+    [
+     "2026-10-23",
+     "IND",
+     0,
+     15.0,
+     7.0
+    ],
+    [
+     "2026-10-25",
+     "SA",
+     1,
+     23.0,
+     21.0
+    ],
+    [
+     "2026-10-26",
+     "MIA",
+     0,
+     26.0,
+     17.0
+    ],
+    [
+     "2026-10-29",
+     "OKC",
+     1,
+     27.0,
+     18.0
+    ],
+    [
+     "2026-10-31",
+     "HOU",
+     1,
+     29.0,
+     25.0
+    ],
+    [
+     "2026-11-03",
+     "SAC",
+     1,
+     26.0,
+     27.0
+    ],
+    [
+     "2026-11-05",
+     "SA",
+     0,
+     18.0,
+     6.0
+    ],
+    [
+     "2026-11-07",
+     "UTAH",
+     1,
+     18.0,
+     8.0
+    ],
+    [
+     "2026-11-09",
+     "BKN",
+     1,
+     19.0,
+     23.0
+    ],
+    [
+     "2026-11-10",
+     "IND",
+     1,
+     20.0,
+     10.0
+    ],
+    [
+     "2026-11-13",
+     "MIN",
+     0,
+     16.0,
+     6.0
+    ],
+    [
+     "2026-11-15",
+     "CLE",
+     0,
+     17.0,
+     13.0
+    ],
+    [
+     "2026-11-15",
+     "BOS",
+     0,
+     19.0,
+     7.0
+    ],
+    [
+     "2026-11-19",
+     "GS",
+     1,
+     24.0,
+     12.0
+    ],
+    [
+     "2026-11-22",
+     "LAC",
+     1,
+     31.0,
+     20.0
+    ],
+    [
+     "2026-11-23",
+     "UTAH",
+     0,
+     28.0,
+     14.0
+    ],
+    [
+     "2026-11-25",
+     "DEN",
+     0,
+     27.0,
+     19.0
+    ],
+    [
+     "2026-11-28",
+     "PHX",
+     0,
+     21.0,
+     16.0
+    ],
+    [
+     "2026-12-01",
+     "BOS",
+     1,
+     18.0,
+     3.0
+    ],
+    [
+     "2026-12-03",
+     "ORL",
+     1,
+     33.0,
+     13.0
+    ],
+    [
+     "2026-12-05",
+     "SA",
+     1,
+     33.0,
+     43.0
+    ],
+    [
+     "2026-12-11",
+     "POR",
+     1,
+     31.0,
+     31.0
+    ],
+    [
+     "2026-12-15",
+     "MIL",
+     1,
+     29.0,
+     27.0
+    ],
+    [
+     "2026-12-17",
+     "BKN",
+     0,
+     30.0,
+     16.0
+    ]
+   ],
+   "dist": {
+    "lo": 6,
+    "w": 1,
+    "p": [
+     0.0077,
+     0.0112,
+     0.0151,
+     0.0198,
+     0.0253,
+     0.0289,
+     0.0323,
+     0.0366,
+     0.0413,
+     0.0437,
+     0.047,
+     0.0483,
+     0.0477,
+     0.048,
+     0.0452,
+     0.0466,
+     0.044,
+     0.0432,
+     0.0404,
+     0.0354,
+     0.0332,
+     0.031,
+     0.0276,
+     0.0255,
+     0.0233,
+     0.0189,
+     0.0191,
+     0.0153,
+     0.0139,
+     0.0117,
+     0.0108,
+     0.0078,
+     0.0071,
+     0.0061,
+     0.0054,
+     0.0044,
+     0.0039,
+     0.0033,
+     0.0027,
+     0.0025
+    ]
+   },
+   "ml": null,
+   "usage": {
+    "tonight": 0.11046518638036924,
+    "season": 0.07634261632211382,
+    "out": [
+     {
+      "name": "Kyrie Irving",
+      "value": 3.89,
+      "missed": 0.2
+     },
+     {
+      "name": "P.J. Washington",
+      "value": 0.79,
+      "missed": 0.12
+     }
+    ],
+    "min_tonight": 32.8066,
+    "min_season": 24.0,
+    "self_absent": false
+   },
+   "pos": "F",
+   "pos_allows": {
+    "pts": {
+     "per_game": 41.22222222222222,
+     "league_per_game": 42.55681818181818,
+     "rank": 20,
+     "per_100": 41.11137377737064,
+     "league_per_100": 42.002177309129046,
+     "rank_100": 17,
+     "all": 112.29629629629629,
+     "all_rank": 15,
+     "league": 112.66919191919192,
+     "all_100": 111.99432640879404,
+     "league_all_100": 111.20078000305062
+    },
+    "reb": {
+     "per_game": 16.0,
+     "league_per_game": 18.276515151515152,
+     "rank": 28,
+     "per_100": 15.956975266688334,
+     "league_per_100": 18.038318248023824,
+     "rank_100": 27,
+     "all": 45.333333333333336,
+     "all_rank": 6,
+     "league": 43.50126262626262,
+     "all_100": 45.21142992228361,
+     "league_all_100": 42.934312856591696
+    }
+   },
+   "reasons": [
+    {
+     "name": "simulation median",
+     "verdict": "supports",
+     "text": "median 20 (25-75th 15-26)"
+    },
+    {
+     "name": "DraftKings",
+     "verdict": "supports",
+     "text": "53% for this side after the vig (line 20.5)"
+    },
+    {
+     "name": "history",
+     "verdict": "against",
+     "text": "18/25 under this season (avg 16.3) · his season rate at tonight's 33 min gives 22.2 · last 5: 2/5 under, avg 26.0, up from 16.3 · vs PHI: 3 games on 19 min a game (not counted: tonight projects 33)"
+    },
+    {
+     "name": "matchup",
+     "verdict": "supports",
+     "text": "PHI allows 57.1 pts+reb per 100 possessions to Fs (ESPN's G / F / C), tougher than the league's 60.0 (ranks pts 17/30, reb 27/30; 57.2 a game); 157.2 per 100 to all players, about the league's 154.1"
+    },
+    {
+     "name": "usage",
+     "verdict": "against",
+     "text": "11% of team possessions tonight vs 8% this season, 33 min vs 24: about 98% more volume; out: Kyrie Irving, P.J. Washington"
+    }
+   ]
+  }
+ ],
+ "likely": [
+  {
+   "id": "5425",
+   "event_id": "401910130",
+   "player_id": "4066211",
+   "stat_key": "pra",
+   "p_uncal": 0.5502,
+   "se_p": 0.0025,
+   "top5": false,
+   "player": "Robert Williams III",
+   "team": "POR",
+   "game": "POR @ IND",
+   "opp": "IND",
+   "stat": "pts + reb + ast",
+   "side": "under",
+   "line": 13.5,
+   "p": 0.5502,
+   "conf": "Medium",
+   "verdict": "LEAN (Medium: show, don't enter)",
+   "model": 0.527,
+   "market": 0.53,
+   "hist": null,
+   "hist_n": 0,
+   "median": 13,
+   "mean": 13.3,
+   "q25": 9,
+   "q75": 17,
+   "minutes": 16.8,
+   "dk": {
+    "line": 13.5,
+    "over": 2.13,
+    "under": 1.89,
+    "book": "Dabble",
+    "q": 0.4701,
+    "carried": 0.4701
+   },
+   "dk2": null,
+   "role": {
+    "starter": false,
+    "min": 15.9,
+    "min_sd": 3.0,
+    "season_min": 16.4,
+    "last5_min": [
+     16.0,
+     17.0,
+     19.0,
+     13.0,
+     15.0
+    ]
+   },
+   "rotation": [
+    {
+     "name": "Deni Avdija",
+     "min": 35.7,
+     "season": 32.9,
+     "starter": true
+    },
+    {
+     "name": "Toumani Camara",
+     "min": 35.2,
+     "season": 31.4,
+     "starter": true
+    },
+    {
+     "name": "Ja Morant",
+     "min": 33.6,
+     "season": 29.6,
+     "starter": true
+    },
+    {
+     "name": "Donovan Clingan",
+     "min": 28.8,
+     "season": 27.4,
+     "starter": true
+    },
+    {
+     "name": "Scoot Henderson",
+     "min": 28.1,
+     "season": 25.1,
+     "starter": false
+    },
+    {
+     "name": "Sidy Cissoko",
+     "min": 26.0,
+     "season": 25.6,
+     "starter": false
+    },
+    {
+     "name": "Jayson Kent",
+     "min": 16.8,
+     "season": 13.1,
+     "starter": true
+    },
+    {
+     "name": "Robert Williams III",
+     "min": 15.9,
+     "season": 16.4,
+     "starter": false
+    },
+    {
+     "name": "Micah Potter",
+     "min": 8.7,
+     "season": 8.7,
+     "starter": false
+    },
+    {
+     "name": "Chris Youngblood",
+     "min": 7.2,
+     "season": 11.2,
+     "starter": false
+    }
+   ],
+   "team_injuries": [
+    {
+     "name": "Jrue Holiday",
+     "status": "Out"
+    },
+    {
+     "name": "Damian Lillard",
+     "status": "Out"
+    }
+   ],
+   "outs": [
+    {
+     "name": "Damian Lillard",
+     "value": 2.77
+    },
+    {
+     "name": "Jrue Holiday",
+     "value": 0.92
+    }
+   ],
+   "with_without": [
+    {
+     "name": "Damian Lillard",
+     "with": {
+      "n": 15,
+      "min": 16.6,
+      "avg": 13.3
+     },
+     "without": {
+      "n": 5,
+      "min": 16.0,
+      "avg": 10.8
+     }
+    },
+    {
+     "name": "Jrue Holiday",
+     "with": {
+      "n": 16,
+      "min": 16.6,
+      "avg": 13.7
+     },
+     "without": {
+      "n": 4,
+      "min": 16.0,
+      "avg": 8.5
+     }
+    }
+   ],
+   "held": [],
+   "pulled": "2026-12-17T20:52Z",
+   "odds_type": "standard",
+   "p_home": 0.43,
+   "season": [
+    7,
+    13,
+    20
+   ],
+   "last5": [
+    1,
+    4,
+    5
+   ],
+   "h2h": [
+    3,
+    0,
+    3
+   ],
+   "per36": 27.7,
+   "h2h_per36": 29.4,
+   "season_avg": 12.7,
+   "last_games": [
+    20.0,
+    11.0,
+    13.0,
+    3.0,
+    7.0
+   ],
+   "h2h_games": [
+    [
+     "2025-02-05",
+     18.0,
+     24.0
+    ],
+    [
+     "2026-03-09",
+     21.0,
+     20.0
+    ],
+    [
+     "2026-03-18",
+     14.0,
+     21.0
+    ]
+   ],
+   "opp_allows": null,
+   "flags": false,
+   "verified": "VERIFIED with warnings",
+   "warns": [
+    "correlation: same game script as open legs: #5421 Toumani Camara over 18.5 -> one leg per script",
+    "tilt: tonight's raw simulation-vs-DraftKings tilt on pra is -0.27 logit (limit 0.25) with no cause logged in data/nba_tilt_causes.json"
+   ],
+   "start": "2026-12-17T19:00:00.000-05:00",
+   "games": [
+    [
+     "2026-10-22",
+     "PHX",
+     1,
+     15.0,
+     13.0
+    ],
+    [
+     "2026-10-24",
+     "SAC",
+     0,
+     18.0,
+     19.0
+    ],
+    [
+     "2026-10-28",
+     "LAL",
+     0,
+     21.0,
+     25.0
+    ],
+    [
+     "2026-10-31",
+     "UTAH",
+     0,
+     14.0,
+     7.0
+    ],
+    [
+     "2026-11-03",
+     "DEN",
+     0,
+     15.0,
+     10.0
+    ],
+    [
+     "2026-11-05",
+     "PHX",
+     0,
+     16.0,
+     18.0
+    ],
+    [
+     "2026-11-07",
+     "LAL",
+     0,
+     16.0,
+     16.0
+    ],
+    [
+     "2026-11-11",
+     "OKC",
+     1,
+     15.0,
+     10.0
+    ],
+    [
+     "2026-11-12",
+     "OKC",
+     1,
+     17.0,
+     17.0
+    ],
+    [
+     "2026-11-14",
+     "SAC",
+     0,
+     17.0,
+     10.0
+    ],
+    [
+     "2026-11-17",
+     "MIN",
+     0,
+     15.0,
+     9.0
+    ],
+    [
+     "2026-11-18",
+     "MIN",
+     0,
+     16.0,
+     18.0
+    ],
+    [
+     "2026-11-22",
+     "NY",
+     0,
+     17.0,
+     7.0
+    ],
+    [
+     "2026-11-24",
+     "PHI",
+     0,
+     16.0,
+     13.0
+    ],
+    [
+     "2026-11-26",
+     "SA",
+     1,
+     21.0,
+     7.0
+    ],
+    [
+     "2026-11-28",
+     "GS",
+     1,
+     16.0,
+     20.0
+    ],
+    [
+     "2026-12-06",
+     "MEM",
+     1,
+     17.0,
+     11.0
+    ],
+    [
+     "2026-12-11",
+     "DAL",
+     0,
+     19.0,
+     13.0
+    ],
+    [
+     "2026-12-13",
+     "ATL",
+     1,
+     13.0,
+     3.0
+    ],
+    [
+     "2026-12-16",
+     "DEN",
+     1,
+     15.0,
+     7.0
+    ]
+   ],
+   "dist": {
+    "lo": 2,
+    "w": 1,
+    "p": [
+     0.0074,
+     0.0136,
+     0.0225,
+     0.031,
+     0.0413,
+     0.0512,
+     0.057,
+     0.0634,
+     0.068,
+     0.0688,
+     0.0688,
+     0.0652,
+     0.062,
+     0.0556,
+     0.0534,
+     0.0436,
+     0.0385,
+     0.0334,
+     0.0275,
+     0.0225,
+     0.0196,
+     0.0166,
+     0.014,
+     0.0112,
+     0.0087,
+     0.0072,
+     0.0055,
+     0.0045,
+     0.0033,
+     0.0023
+    ]
+   },
+   "ml": {
+    "score": [
+     110,
+     119
+    ],
+    "home": "IND",
+    "away": "POR",
+    "line": {
+     "id": "4066211",
+     "name": "Robert Williams III",
+     "min": 16.768090296565543,
+     "pts": 6,
+     "reb": 6,
+     "ast": 1,
+     "tpm": 0
+    },
+    "value": 13,
+    "gap": -0.5,
+    "maxZ": 1.2684384028584739
+   },
+   "usage": {
+    "tonight": 0.04232022255860666,
+    "season": 0.043685935429886275,
+    "out": [
+     {
+      "name": "Damian Lillard",
+      "value": 2.77,
+      "missed": 0.31
+     },
+     {
+      "name": "Jrue Holiday",
+      "value": 0.92,
+      "missed": 0.15
+     }
+    ],
+    "min_tonight": 15.9477,
+    "min_season": 16.45,
+    "self_absent": false
+   },
+   "pos": "C",
+   "pos_allows": {
+    "pts": {
+     "per_game": 14.423076923076923,
+     "league_per_game": 14.344696969696969,
+     "rank": 15,
+     "per_100": 14.025612638760059,
+     "league_per_100": 14.157743254977454,
+     "rank_100": 15,
+     "all": 113.76923076923077,
+     "all_rank": 13,
+     "league": 112.66919191919192,
+     "all_100": 110.63403249453935,
+     "league_all_100": 111.20078000305062
+    },
+    "reb": {
+     "per_game": 10.384615384615385,
+     "league_per_game": 10.212121212121213,
+     "rank": 12,
+     "per_100": 10.098441099907243,
+     "league_per_100": 10.079027149569374,
+     "rank_100": 13,
+     "all": 44.92307692307692,
+     "all_rank": 8,
+     "league": 43.50126262626262,
+     "all_100": 43.68510816552467,
+     "league_all_100": 42.934312856591696
+    },
+    "ast": {
+     "per_game": 2.576923076923077,
+     "league_per_game": 2.967171717171717,
+     "rank": 23,
+     "per_100": 2.5059094581251307,
+     "league_per_100": 2.9285007172957505,
+     "rank_100": 24,
+     "all": 26.076923076923077,
+     "all_rank": 17,
+     "league": 26.28787878787879,
+     "all_100": 25.35830765087819,
+     "league_all_100": 25.94527018472235
+    }
+   },
+   "reasons": [
+    {
+     "name": "most likely game",
+     "verdict": "supports",
+     "text": "13 in the most likely game vs a 13.5 line"
+    },
+    {
+     "name": "simulation median",
+     "verdict": "supports",
+     "text": "median 13 (25-75th 9-17)"
+    },
+    {
+     "name": "Dabble",
+     "verdict": "supports",
+     "text": "53% for this side after the vig (line 13.5)"
+    },
+    {
+     "name": "history",
+     "verdict": "supports",
+     "text": "13/20 under this season (avg 12.7) · his season rate at tonight's 16 min gives 12.2 · last 5: 4/5 under, avg 10.8, down from 12.7 · vs IND: 3 games on 22 min a game (not counted: tonight projects 16)"
+    },
+    {
+     "name": "matchup",
+     "verdict": "neutral",
+     "text": "IND allows 26.6 pts+reb+ast per 100 possessions to Cs (ESPN's G / F / C), about the league's 27.2 (ranks pts 15/30, reb 13/30, ast 24/30; 27.4 a game); 179.7 per 100 to all players, about the league's 180.1"
+    },
+    {
+     "name": "usage",
+     "verdict": "supports",
+     "text": "4% of team possessions tonight vs 4% this season, 16 min vs 16: about 6% less volume; out: Damian Lillard, Jrue Holiday"
+    }
+   ]
+  },
+  {
+   "id": "5432",
+   "event_id": "401910132",
+   "player_id": "4397020",
+   "stat_key": "pts",
+   "p_uncal": 0.5469,
+   "se_p": 0.0091,
+   "top5": false,
+   "player": "Luguentz Dort",
+   "team": "ATL",
+   "game": "ATL @ DEN",
+   "opp": "DEN",
+   "stat": "points",
+   "side": "under",
+   "line": 11.5,
+   "p": 0.5469,
+   "conf": "Medium",
+   "verdict": "LEAN (Medium: show, don't enter)",
+   "model": 0.591,
+   "market": 0.523,
+   "hist": null,
+   "hist_n": 0,
+   "median": 10,
+   "mean": 10.6,
+   "q25": 6,
+   "q75": 14,
+   "minutes": 25.8,
+   "dk": {
+    "line": 11.5,
+    "over": "-102",
+    "under": "-124",
+    "book": "DraftKings",
+    "q": 0.477,
+    "carried": 0.477
+   },
+   "dk2": {
+    "book": "Dabble",
+    "line": 11.5,
+    "over": 2,
+    "under": 2,
+    "q": 0.5,
+    "carried": 0.5
+   },
+   "role": {
+    "starter": true,
+    "min": 24.4,
+    "min_sd": 6.5,
+    "season_min": 24.6,
+    "last5_min": [
+     28.0,
+     32.0,
+     24.0,
+     4.0,
+     29.0
+    ]
+   },
+   "rotation": [
+    {
+     "name": "Dyson Daniels",
+     "min": 33.9,
+     "season": 32.2,
+     "starter": true
+    },
+    {
+     "name": "Nickeil Alexander-Walker",
+     "min": 33.7,
+     "season": 31.6,
+     "starter": true
+    },
+    {
+     "name": "Kingston Flemings",
+     "min": 33.1,
+     "season": 24.5,
+     "starter": true
+    },
+    {
+     "name": "Aaron Wiggins",
+     "min": 32.0,
+     "season": 26.4,
+     "starter": false
+    },
+    {
+     "name": "Onyeka Okongwu",
+     "min": 30.9,
+     "season": 30.7,
+     "starter": true
+    },
+    {
+     "name": "Luguentz Dort",
+     "min": 24.4,
+     "season": 24.6,
+     "starter": true
+    },
+    {
+     "name": "Corey Kispert",
+     "min": 20.7,
+     "season": 14.9,
+     "starter": false
+    },
+    {
+     "name": "Zuby Ejiofor",
+     "min": 20.7,
+     "season": 14.7,
+     "starter": false
+    },
+    {
+     "name": "Jock Landale",
+     "min": 10.8,
+     "season": 14.8,
+     "starter": false
+    }
+   ],
+   "team_injuries": [
+    {
+     "name": "CJ McCollum",
+     "status": "Out"
+    },
+    {
+     "name": "Jalen Johnson",
+     "status": "Out"
+    }
+   ],
+   "outs": [
+    {
+     "name": "Jalen Johnson",
+     "value": 3.76
+    },
+    {
+     "name": "CJ McCollum",
+     "value": 1.24
+    }
+   ],
+   "with_without": [
+    {
+     "name": "Jalen Johnson",
+     "with": {
+      "n": 19,
+      "min": 23.4,
+      "avg": 9.0
+     },
+     "without": {
+      "n": 4,
+      "min": 30.8,
+      "avg": 12.5
+     }
+    },
+    {
+     "name": "CJ McCollum",
+     "with": {
+      "n": 14,
+      "min": 24.0,
+      "avg": 8.9
+     },
+     "without": {
+      "n": 9,
+      "min": 25.7,
+      "avg": 10.7
+     }
+    }
+   ],
+   "held": [],
+   "pulled": "2026-12-17T20:52Z",
+   "odds_type": "standard",
+   "p_home": 0.62,
+   "season": [
+    7,
+    16,
+    23
+   ],
+   "last5": [
+    2,
+    3,
+    5
+   ],
+   "h2h": [
+    1,
+    4,
+    5
+   ],
+   "per36": 14.0,
+   "h2h_per36": 12.8,
+   "season_avg": 9.6,
+   "last_games": [
+    16.0,
+    17.0,
+    7.0,
+    3.0,
+    5.0
+   ],
+   "h2h_games": [
+    [
+     "2025-03-11",
+     26.0,
+     34.0
+    ],
+    [
+     "2026-02-02",
+     6.0,
+     32.0
+    ],
+    [
+     "2026-02-28",
+     8.0,
+     28.0
+    ],
+    [
+     "2026-03-09",
+     6.0,
+     30.0
+    ],
+    [
+     "2026-04-11",
+     5.0,
+     20.0
+    ]
+   ],
+   "opp_allows": {
+    "per_game": 115.91666666666667,
+    "league": 112.66919191919192,
+    "rank": 10,
+    "teams": 30
+   },
+   "flags": false,
+   "verified": "VERIFIED with warnings",
+   "warns": [
+    "correlation: same game script as open legs: #5429 Jamal Murray under 28.5 -> one leg per script"
+   ],
+   "start": "2026-12-17T21:00:00.000-05:00",
+   "games": [
+    [
+     "2026-10-21",
+     "ORL",
+     0,
+     28.0,
+     8.0
+    ],
+    [
+     "2026-10-23",
+     "CHA",
+     0,
+     19.0,
+     9.0
+    ],
+    [
+     "2026-10-25",
+     "HOU",
+     1,
+     23.0,
+     7.0
+    ],
+    [
+     "2026-10-27",
+     "HOU",
+     0,
+     21.0,
+     11.0
+    ],
+    [
+     "2026-10-28",
+     "MIA",
+     1,
+     24.0,
+     8.0
+    ],
+    [
+     "2026-10-30",
+     "CLE",
+     1,
+     22.0,
+     6.0
+    ],
+    [
+     "2026-10-31",
+     "NO",
+     0,
+     29.0,
+     11.0
+    ],
+    [
+     "2026-11-03",
+     "IND",
+     0,
+     31.0,
+     14.0
+    ],
+    [
+     "2026-11-05",
+     "WSH",
+     0,
+     31.0,
+     6.0
+    ],
+    [
+     "2026-11-07",
+     "WSH",
+     1,
+     32.0,
+     25.0
+    ],
+    [
+     "2026-11-08",
+     "BKN",
+     1,
+     20.0,
+     3.0
+    ],
+    [
+     "2026-11-10",
+     "LAL",
+     1,
+     18.0,
+     4.0
+    ],
+    [
+     "2026-11-14",
+     "CHI",
+     0,
+     20.0,
+     10.0
+    ],
+    [
+     "2026-11-16",
+     "MIL",
+     0,
+     18.0,
+     3.0
+    ],
+    [
+     "2026-11-19",
+     "OKC",
+     0,
+     31.0,
+     16.0
+    ],
+    [
+     "2026-11-21",
+     "CHA",
+     1,
+     23.0,
+     2.0
+    ],
+    [
+     "2026-11-22",
+     "DET",
+     1,
+     31.0,
+     16.0
+    ],
+    [
+     "2026-11-28",
+     "BOS",
+     0,
+     29.0,
+     14.0
+    ],
+    [
+     "2026-11-29",
+     "NY",
+     0,
+     28.0,
+     16.0
+    ],
+    [
+     "2026-12-02",
+     "MIA",
+     0,
+     32.0,
+     17.0
+    ],
+    [
+     "2026-12-03",
+     "IND",
+     1,
+     24.0,
+     7.0
+    ],
+    [
+     "2026-12-05",
+     "PHI",
+     1,
+     4.0,
+     3.0
+    ],
+    [
+     "2026-12-15",
+     "PHX",
+     0,
+     29.0,
+     5.0
+    ]
+   ],
+   "dist": {
+    "lo": 0,
+    "w": 1,
+    "p": [
+     0.031,
+     0.0058,
+     0.0468,
+     0.0431,
+     0.0473,
+     0.0621,
+     0.0603,
+     0.0642,
+     0.0667,
+     0.0632,
+     0.0614,
+     0.0577,
+     0.0536,
+     0.0489,
+     0.0429,
+     0.0386,
+     0.0347,
+     0.0302,
+     0.0247,
+     0.0207,
+     0.0173,
+     0.0155,
+     0.0129,
+     0.0099,
+     0.0078,
+     0.0069,
+     0.0052,
+     0.0046,
+     0.0036,
+     0.0023
+    ]
+   },
+   "ml": {
+    "score": [
+     120,
+     111
+    ],
+    "home": "DEN",
+    "away": "ATL",
+    "line": {
+     "id": "4397020",
+     "name": "Luguentz Dort",
+     "min": 16.37896260853136,
+     "pts": 3,
+     "reb": 1,
+     "ast": 0,
+     "tpm": 1
+    },
+    "value": 3,
+    "gap": -8.5,
+    "maxZ": 1.0788157141184855
+   },
+   "usage": {
+    "tonight": 0.08971149410235923,
+    "season": 0.08643678160919517,
+    "out": [
+     {
+      "name": "Jalen Johnson",
+      "value": 3.76,
+      "missed": 0.16
+     },
+     {
+      "name": "CJ McCollum",
+      "value": 1.24,
+      "missed": 0.44
+     }
+    ],
+    "min_tonight": 24.3516,
+    "min_season": 24.65,
+    "self_absent": false
+   },
+   "pos": "G",
+   "pos_allows": {
+    "pts": {
+     "per_game": 50.125,
+     "league_per_game": 55.76767676767677,
+     "rank": 28,
+     "per_100": 49.15581125476031,
+     "league_per_100": 55.040859438944125,
+     "rank_100": 27,
+     "all": 115.91666666666667,
+     "all_rank": 10,
+     "league": 112.66919191919192,
+     "all_100": 113.67536734060114,
+     "league_all_100": 111.20078000305062
+    }
+   },
+   "reasons": [
+    {
+     "name": "most likely game",
+     "verdict": "supports",
+     "text": "3 in the most likely game vs a 11.5 line"
+    },
+    {
+     "name": "simulation median",
+     "verdict": "supports",
+     "text": "median 10 (25-75th 6-14)"
+    },
+    {
+     "name": "DraftKings",
+     "verdict": "supports",
+     "text": "52% for this side after the vig (line 11.5)"
+    },
+    {
+     "name": "history",
+     "verdict": "supports",
+     "text": "16/23 under this season (avg 9.6) · his season rate at tonight's 24 min gives 9.5 · last 5: 3/5 under, avg 9.6 · vs DEN: 5 games on 29 min a game (not counted: tonight projects 24)"
+    },
+    {
+     "name": "matchup",
+     "verdict": "supports",
+     "text": "DEN allows 49.2 pts per 100 possessions to Gs (ESPN's G / F / C), tougher than the league's 55.0 (ranks pts 27/30; 50.1 a game); 113.7 per 100 to all players, about the league's 111.2"
+    },
+    {
+     "name": "usage",
+     "verdict": "neutral",
+     "text": "9% of team possessions tonight vs 9% this season, 24 min vs 25: about the same volume; out: Jalen Johnson, CJ McCollum"
+    }
+   ]
+  },
+  {
+   "id": "5423",
+   "event_id": "401910130",
+   "player_id": "4395712",
+   "stat_key": "pr",
+   "p_uncal": 0.5405,
+   "se_p": 0.0058,
+   "top5": true,
+   "player": "Andrew Nembhard",
+   "team": "IND",
+   "game": "POR @ IND",
+   "opp": "POR",
+   "stat": "pts + reb",
+   "side": "under",
+   "line": 16.5,
+   "p": 0.5405,
+   "conf": "Medium",
+   "verdict": "LEAN (Medium: show, don't enter)",
+   "model": 0.543,
+   "market": 0.507,
+   "hist": null,
+   "hist_n": 0,
+   "median": 15,
+   "mean": 15.9,
+   "q25": 10,
+   "q75": 20,
+   "minutes": 30.8,
+   "dk": {
+    "line": 16.5,
+    "over": "-111",
+    "under": "-118",
+    "book": "DraftKings",
+    "q": 0.4929,
+    "carried": 0.4929
+   },
+   "dk2": {
+    "book": "Dabble",
+    "line": 16.5,
+    "over": 2,
+    "under": 2,
+    "q": 0.5,
+    "carried": 0.5
+   },
+   "role": {
+    "starter": true,
+    "min": 32.0,
+    "min_sd": 3.9,
+    "season_min": 32.3,
+    "last5_min": [
+     35.0,
+     27.0,
+     28.0,
+     38.0,
+     29.0
+    ]
+   },
+   "rotation": [
+    {
+     "name": "Andrew Nembhard",
+     "min": 32.0,
+     "season": 32.3,
+     "starter": true
+    },
+    {
+     "name": "Kelly Oubre Jr.",
+     "min": 30.9,
+     "season": 26.3,
+     "starter": false
+    },
+    {
+     "name": "Aaron Nesmith",
+     "min": 30.4,
+     "season": 28.5,
+     "starter": true
+    },
+    {
+     "name": "Ivica Zubac",
+     "min": 28.3,
+     "season": 25.8,
+     "starter": true
+    },
+    {
+     "name": "Pascal Siakam",
+     "min": 28.0,
+     "season": 31.2,
+     "starter": true
+    },
+    {
+     "name": "Obi Toppin",
+     "min": 21.1,
+     "season": 20.3,
+     "starter": false
+    },
+    {
+     "name": "T.J. McConnell",
+     "min": 17.0,
+     "season": 14.8,
+     "starter": false
+    },
+    {
+     "name": "Jalen Slawson",
+     "min": 13.6,
+     "season": 14.1,
+     "starter": false
+    },
+    {
+     "name": "Braden Smith",
+     "min": 12.5,
+     "season": 14.8,
+     "starter": false
+    },
+    {
+     "name": "Jay Huff",
+     "min": 10.5,
+     "season": 13.9,
+     "starter": false
+    }
+   ],
+   "team_injuries": [
+    {
+     "name": "Tyrese Haliburton",
+     "status": "Out"
+    },
+    {
+     "name": "T.J. McConnell",
+     "status": "Day-To-Day"
+    }
+   ],
+   "outs": [
+    {
+     "name": "Tyrese Haliburton",
+     "value": 4.21
+    },
+    {
+     "name": "Braden Smith",
+     "value": -0.77
+    }
+   ],
+   "with_without": [
+    {
+     "name": "Tyrese Haliburton",
+     "with": {
+      "n": 7,
+      "min": 29.6,
+      "avg": 12.1
+     },
+     "without": {
+      "n": 15,
+      "min": 33.6,
+      "avg": 17.3
+     }
+    },
+    {
+     "name": "Braden Smith",
+     "with": {
+      "n": 13,
+      "min": 32.7,
+      "avg": 17.0
+     },
+     "without": {
+      "n": 9,
+      "min": 31.8,
+      "avg": 13.7
+     }
+    }
+   ],
+   "held": [],
+   "pulled": "2026-12-17T20:52Z",
+   "odds_type": "standard",
+   "p_home": 0.43,
+   "season": [
+    10,
+    12,
+    22
+   ],
+   "last5": [
+    0,
+    5,
+    5
+   ],
+   "h2h": [
+    1,
+    1,
+    2
+   ],
+   "per36": 17.4,
+   "h2h_per36": 25.5,
+   "season_avg": 15.6,
+   "last_games": [
+    12.0,
+    7.0,
+    8.0,
+    14.0,
+    10.0
+   ],
+   "h2h_games": [
+    [
+     "2025-02-05",
+     23.0,
+     27.0
+    ],
+    [
+     "2026-03-09",
+     16.0,
+     28.0
+    ]
+   ],
+   "opp_allows": null,
+   "flags": false,
+   "verified": "VERIFIED with warnings",
+   "warns": [
+    "correlation: same game script as open legs: #5421 Toumani Camara over 18.5 -> one leg per script",
+    "tilt: tonight's raw simulation-vs-DraftKings tilt on pr is -0.29 logit (limit 0.25) with no cause logged in data/nba_tilt_causes.json"
+   ],
+   "start": "2026-12-17T19:00:00.000-05:00",
+   "games": [
+    [
+     "2026-10-22",
+     "NO",
+     0,
+     34.0,
+     20.0
+    ],
+    [
+     "2026-10-23",
+     "DAL",
+     1,
+     32.0,
+     18.0
+    ],
+    [
+     "2026-10-25",
+     "BKN",
+     0,
+     30.0,
+     15.0
+    ],
+    [
+     "2026-10-28",
+     "PHI",
+     1,
+     35.0,
+     21.0
+    ],
+    [
+     "2026-10-31",
+     "MIA",
+     0,
+     30.0,
+     24.0
+    ],
+    [
+     "2026-11-01",
+     "BKN",
+     1,
+     35.0,
+     26.0
+    ],
+    [
+     "2026-11-05",
+     "MEM",
+     0,
+     38.0,
+     24.0
+    ],
+    [
+     "2026-11-07",
+     "DEN",
+     1,
+     31.0,
+     10.0
+    ],
+    [
+     "2026-11-10",
+     "DAL",
+     0,
+     34.0,
+     15.0
+    ],
+    [
+     "2026-11-12",
+     "WSH",
+     1,
+     34.0,
+     19.0
+    ],
+    [
+     "2026-11-14",
+     "NY",
+     1,
+     34.0,
+     16.0
+    ],
+    [
+     "2026-11-21",
+     "CLE",
+     0,
+     26.0,
+     15.0
+    ],
+    [
+     "2026-11-23",
+     "NY",
+     0,
+     32.0,
+     18.0
+    ],
+    [
+     "2026-11-24",
+     "OKC",
+     1,
+     38.0,
+     17.0
+    ],
+    [
+     "2026-11-28",
+     "PHI",
+     1,
+     26.0,
+     18.0
+    ],
+    [
+     "2026-11-29",
+     "CHI",
+     0,
+     38.0,
+     10.0
+    ],
+    [
+     "2026-12-02",
+     "CLE",
+     0,
+     27.0,
+     7.0
+    ],
+    [
+     "2026-12-03",
+     "ATL",
+     0,
+     35.0,
+     12.0
+    ],
+    [
+     "2026-12-08",
+     "MIA",
+     1,
+     27.0,
+     7.0
+    ],
+    [
+     "2026-12-11",
+     "WSH",
+     0,
+     28.0,
+     8.0
+    ],
+    [
+     "2026-12-13",
+     "DET",
+     1,
+     38.0,
+     14.0
+    ],
+    [
+     "2026-12-17",
+     "GS",
+     1,
+     29.0,
+     10.0
+    ]
+   ],
+   "dist": {
+    "lo": 2,
+    "w": 1,
+    "p": [
+     0.0065,
+     0.0107,
+     0.0152,
+     0.0215,
+     0.0288,
+     0.0355,
+     0.0393,
+     0.0456,
+     0.0483,
+     0.054,
+     0.054,
+     0.0557,
+     0.0546,
+     0.0533,
+     0.052,
+     0.0483,
+     0.0456,
+     0.0415,
+     0.0387,
+     0.0345,
+     0.0308,
+     0.0274,
+     0.0237,
+     0.0206,
+     0.0176,
+     0.0146,
+     0.013,
+     0.0118,
+     0.0089,
+     0.008,
+     0.0069,
+     0.0051,
+     0.0046,
+     0.004,
+     0.0029,
+     0.0024
+    ]
+   },
+   "ml": {
+    "score": [
+     110,
+     119
+    ],
+    "home": "IND",
+    "away": "POR",
+    "line": {
+     "id": "4395712",
+     "name": "Andrew Nembhard",
+     "min": 26.580991434060028,
+     "pts": 13,
+     "reb": 1,
+     "ast": 4,
+     "tpm": 3
+    },
+    "value": 14,
+    "gap": -2.5,
+    "maxZ": 1.2684384028584739
+   },
+   "usage": {
+    "tonight": 0.13583119385398193,
+    "season": 0.13463667144159366,
+    "out": [
+     {
+      "name": "Tyrese Haliburton",
+      "value": 4.21,
+      "missed": 0.69
+     },
+     {
+      "name": "Braden Smith",
+      "value": -0.77,
+      "missed": 0.42
+     }
+    ],
+    "min_tonight": 31.9591,
+    "min_season": 32.32,
+    "self_absent": false
+   },
+   "pos": "G",
+   "pos_allows": {
+    "pts": {
+     "per_game": 57.19230769230769,
+     "league_per_game": 55.76767676767677,
+     "rank": 14,
+     "per_100": 56.11490158193455,
+     "league_per_100": 55.040859438944125,
+     "rank_100": 14,
+     "all": 110.92307692307692,
+     "all_rank": 20,
+     "league": 112.66919191919192,
+     "all_100": 108.8334742180896,
+     "league_all_100": 111.20078000305062
+    },
+    "reb": {
+     "per_game": 14.307692307692308,
+     "league_per_game": 15.012626262626263,
+     "rank": 21,
+     "per_100": 14.038159642555247,
+     "league_per_100": 14.816967458998498,
+     "rank_100": 22,
+     "all": 43.03846153846154,
+     "all_rank": 19,
+     "league": 43.50126262626262,
+     "all_100": 42.227689892525056,
+     "league_all_100": 42.934312856591696
+    }
+   },
+   "reasons": [
+    {
+     "name": "most likely game",
+     "verdict": "supports",
+     "text": "14 in the most likely game vs a 16.5 line"
+    },
+    {
+     "name": "simulation median",
+     "verdict": "supports",
+     "text": "median 15 (25-75th 10-20)"
+    },
+    {
+     "name": "DraftKings",
+     "verdict": "neutral",
+     "text": "51% for this side after the vig (line 16.5)"
+    },
+    {
+     "name": "history",
+     "verdict": "supports",
+     "text": "12/22 under this season (avg 15.6) · his season rate at tonight's 32 min gives 15.5 · last 5: 5/5 under, avg 10.2, down from 15.6 · vs POR: 1/2 under on 28 min a game"
+    },
+    {
+     "name": "matchup",
+     "verdict": "neutral",
+     "text": "POR allows 70.2 pts+reb per 100 possessions to Gs (ESPN's G / F / C), about the league's 69.9 (ranks pts 14/30, reb 22/30; 71.5 a game); 151.1 per 100 to all players, about the league's 154.1"
+    },
+    {
+     "name": "usage",
+     "verdict": "neutral",
+     "text": "14% of team possessions tonight vs 13% this season, 32 min vs 32: about the same volume; out: Tyrese Haliburton, Braden Smith"
+    }
+   ]
+  },
+  {
+   "id": "5445",
+   "event_id": "401910131",
+   "player_id": "3059318",
+   "stat_key": "pra",
+   "p_uncal": 0.5374,
+   "se_p": 0.0084,
+   "top5": true,
+   "player": "Joel Embiid",
+   "team": "PHI",
+   "game": "DAL @ PHI",
+   "opp": "DAL",
+   "stat": "pts + reb + ast",
+   "side": "under",
+   "line": 33.5,
+   "p": 0.5374,
+   "conf": "Low",
+   "verdict": "PASS (below the gate)",
+   "model": 0.566,
+   "market": 0.504,
+   "hist": null,
+   "hist_n": 0,
+   "median": 30,
+   "mean": 31.3,
+   "q25": 24,
+   "q75": 38,
+   "minutes": 28.4,
+   "dk": {
+    "line": 33.5,
+    "over": "-113",
+    "under": "-117",
+    "book": "DraftKings",
+    "q": 0.496,
+    "carried": 0.496
+   },
+   "dk2": {
+    "book": "Dabble",
+    "line": 33.5,
+    "over": 2,
+    "under": 2,
+    "q": 0.5,
+    "carried": 0.5
+   },
+   "role": {
+    "starter": true,
+    "min": 29.5,
+    "min_sd": 3.8,
+    "season_min": 31.9,
+    "last5_min": [
+     35.0,
+     35.0,
+     27.0,
+     35.0,
+     29.0
+    ]
+   },
+   "rotation": [
+    {
+     "name": "VJ Edgecombe",
+     "min": 31.7,
+     "season": 34.1,
+     "starter": true
+    },
+    {
+     "name": "Tyrese Maxey",
+     "min": 31.4,
+     "season": 35.1,
+     "starter": true
+    },
+    {
+     "name": "LeBron James",
+     "min": 30.5,
+     "season": 32.6,
+     "starter": true
+    },
+    {
+     "name": "Joel Embiid",
+     "min": 29.5,
+     "season": 31.9,
+     "starter": true
+    },
+    {
+     "name": "Kentavious Caldwell-Pope",
+     "min": 25.2,
+     "season": 24.3,
+     "starter": true
+    },
+    {
+     "name": "Anfernee Simons",
+     "min": 21.2,
+     "season": 22.1,
+     "starter": false
+    },
+    {
+     "name": "Dominick Barlow",
+     "min": 18.4,
+     "season": 18.6,
+     "starter": false
+    },
+    {
+     "name": "Adem Bona",
+     "min": 13.1,
+     "season": 14.3,
+     "starter": false
+    },
+    {
+     "name": "Jabari Walker",
+     "min": 10.3,
+     "season": 14.6,
+     "starter": false
+    },
+    {
+     "name": "Justin Edwards",
+     "min": 9.6,
+     "season": 7.6,
+     "starter": false
+    }
+   ],
+   "team_injuries": [
+    {
+     "name": "Labaron Philon Jr.",
+     "status": "Day-To-Day"
+    },
+    {
+     "name": "Jabari Walker",
+     "status": "Day-To-Day"
+    },
+    {
+     "name": "Jaylen Brown",
+     "status": "Out"
+    },
+    {
+     "name": "Dean Wade",
+     "status": "Out"
+    }
+   ],
+   "outs": [
+    {
+     "name": "Jaylen Brown",
+     "value": 3.68
+    },
+    {
+     "name": "Dean Wade",
+     "value": -1.75
+    }
+   ],
+   "with_without": [
+    {
+     "name": "Jaylen Brown",
+     "with": {
+      "n": 11,
+      "min": 31.4,
+      "avg": 32.2
+     },
+     "without": {
+      "n": 9,
+      "min": 32.4,
+      "avg": 34.4
+     }
+    },
+    {
+     "name": "Dean Wade",
+     "with": {
+      "n": 10,
+      "min": 31.1,
+      "avg": 31.6
+     },
+     "without": {
+      "n": 10,
+      "min": 32.6,
+      "avg": 34.8
+     }
+    }
+   ],
+   "held": [],
+   "pulled": "2026-12-17T20:52Z",
+   "odds_type": "standard",
+   "p_home": 0.724,
+   "season": [
+    9,
+    11,
+    20
+   ],
+   "last5": [
+    3,
+    2,
+    5
+   ],
+   "h2h": [
+    1,
+    1,
+    2
+   ],
+   "per36": 37.5,
+   "h2h_per36": 41.6,
+   "season_avg": 33.2,
+   "last_games": [
+    34.0,
+    40.0,
+    24.0,
+    30.0,
+    39.0
+   ],
+   "h2h_games": [
+    [
+     "2025-02-05",
+     50.0,
+     36.0
+    ],
+    [
+     "2026-01-02",
+     32.0,
+     35.0
+    ]
+   ],
+   "opp_allows": null,
+   "flags": false,
+   "verified": "VERIFIED with warnings",
+   "warns": [
+    "correlation: same game script as open legs: #5414 Morez Johnson Jr. under 18.5 -> one leg per script",
+    "tilt: tonight's raw simulation-vs-DraftKings tilt on pra is -0.27 logit (limit 0.25) with no cause logged in data/nba_tilt_causes.json"
+   ],
+   "start": "2026-12-17T19:00:00.000-05:00",
+   "games": [
+    [
+     "2026-10-20",
+     "NY",
+     0,
+     33.0,
+     30.0
+    ],
+    [
+     "2026-10-22",
+     "CLE",
+     1,
+     34.0,
+     32.0
+    ],
+    [
+     "2026-10-24",
+     "MIL",
+     1,
+     36.0,
+     49.0
+    ],
+    [
+     "2026-10-28",
+     "IND",
+     0,
+     39.0,
+     34.0
+    ],
+    [
+     "2026-10-30",
+     "NY",
+     1,
+     33.0,
+     24.0
+    ],
+    [
+     "2026-11-03",
+     "CHI",
+     1,
+     25.0,
+     26.0
+    ],
+    [
+     "2026-11-05",
+     "DET",
+     0,
+     33.0,
+     43.0
+    ],
+    [
+     "2026-11-07",
+     "CLE",
+     0,
+     25.0,
+     14.0
+    ],
+    [
+     "2026-11-08",
+     "CHI",
+     0,
+     29.0,
+     33.0
+    ],
+    [
+     "2026-11-11",
+     "BOS",
+     1,
+     31.0,
+     23.0
+    ],
+    [
+     "2026-11-13",
+     "TOR",
+     1,
+     28.0,
+     27.0
+    ],
+    [
+     "2026-11-17",
+     "BKN",
+     0,
+     32.0,
+     43.0
+    ],
+    [
+     "2026-11-19",
+     "ORL",
+     0,
+     36.0,
+     39.0
+    ],
+    [
+     "2026-11-21",
+     "MIL",
+     1,
+     34.0,
+     52.0
+    ],
+    [
+     "2026-11-28",
+     "IND",
+     0,
+     28.0,
+     28.0
+    ],
+    [
+     "2026-12-02",
+     "MEM",
+     1,
+     35.0,
+     34.0
+    ],
+    [
+     "2026-12-05",
+     "ATL",
+     0,
+     35.0,
+     40.0
+    ],
+    [
+     "2026-12-11",
+     "DET",
+     1,
+     27.0,
+     24.0
+    ],
+    [
+     "2026-12-13",
+     "ORL",
+     1,
+     35.0,
+     30.0
+    ],
+    [
+     "2026-12-15",
+     "ORL",
+     0,
+     29.0,
+     39.0
+    ]
+   ],
+   "dist": {
+    "lo": 11,
+    "w": 2,
+    "p": [
+     0.0103,
+     0.0179,
+     0.0278,
+     0.0373,
+     0.0491,
+     0.0598,
+     0.0661,
+     0.0766,
+     0.078,
+     0.076,
+     0.0765,
+     0.0682,
+     0.0603,
+     0.053,
+     0.0476,
+     0.0403,
+     0.033,
+     0.027,
+     0.0215,
+     0.0172,
+     0.0129,
+     0.0104,
+     0.0074,
+     0.0051,
+     0.004
+    ]
+   },
+   "ml": {
+    "score": [
+     116,
+     106
+    ],
+    "home": "PHI",
+    "away": "DAL",
+    "line": {
+     "id": "3059318",
+     "name": "Joel Embiid",
+     "min": 28.724466191457548,
+     "pts": 19,
+     "reb": 7,
+     "ast": 2,
+     "tpm": 0
+    },
+    "value": 28,
+    "gap": -5.5,
+    "maxZ": 1.613364828301913
+   },
+   "usage": {
+    "tonight": 0.17891801136213342,
+    "season": 0.19302812414671855,
+    "out": [
+     {
+      "name": "Jaylen Brown",
+      "value": 3.68,
+      "missed": 0.41
+     },
+     {
+      "name": "Dean Wade",
+      "value": -1.75,
+      "missed": 0.44
+     }
+    ],
+    "min_tonight": 29.4899,
+    "min_season": 31.85,
+    "self_absent": false
+   },
+   "pos": "C",
+   "pos_allows": {
+    "pts": {
+     "per_game": 12.28,
+     "league_per_game": 14.344696969696969,
+     "rank": 26,
+     "per_100": 12.08889868951613,
+     "league_per_100": 14.157743254977454,
+     "rank_100": 27,
+     "all": 111.88,
+     "all_rank": 18,
+     "league": 112.66919191919192,
+     "all_100": 110.13892389112904,
+     "league_all_100": 111.20078000305062
+    },
+    "reb": {
+     "per_game": 10.32,
+     "league_per_game": 10.212121212121213,
+     "rank": 13,
+     "per_100": 10.159400201612904,
+     "league_per_100": 10.079027149569374,
+     "rank_100": 12,
+     "all": 43.64,
+     "all_rank": 17,
+     "league": 43.50126262626262,
+     "all_100": 42.960874495967744,
+     "league_all_100": 42.934312856591696
+    },
+    "ast": {
+     "per_game": 2.92,
+     "league_per_game": 2.967171717171717,
+     "rank": 16,
+     "per_100": 2.8745589717741935,
+     "league_per_100": 2.9285007172957505,
+     "rank_100": 15,
+     "all": 26.84,
+     "all_rank": 13,
+     "league": 26.28787878787879,
+     "all_100": 26.422316028225808,
+     "league_all_100": 25.94527018472235
+    }
+   },
+   "reasons": [
+    {
+     "name": "most likely game",
+     "verdict": "supports",
+     "text": "28 in the most likely game vs a 33.5 line"
+    },
+    {
+     "name": "simulation median",
+     "verdict": "supports",
+     "text": "median 30 (25-75th 24-38)"
+    },
+    {
+     "name": "DraftKings",
+     "verdict": "neutral",
+     "text": "50% for this side after the vig (line 33.5)"
+    },
+    {
+     "name": "history",
+     "verdict": "supports",
+     "text": "11/20 under this season (avg 33.2) · his season rate at tonight's 30 min gives 30.8 · last 5: 2/5 under, avg 33.4 · vs DAL: 2 games on 36 min a game (not counted: tonight projects 30)"
+    },
+    {
+     "name": "matchup",
+     "verdict": "supports",
+     "text": "DAL allows 25.1 pts+reb+ast per 100 possessions to Cs (ESPN's G / F / C), tougher than the league's 27.2 (ranks pts 27/30, reb 12/30, ast 15/30; 25.5 a game); 179.5 per 100 to all players, about the league's 180.1"
+    },
+    {
+     "name": "usage",
+     "verdict": "supports",
+     "text": "18% of team possessions tonight vs 19% this season, 29 min vs 32: about 14% less volume; out: Jaylen Brown, Dean Wade"
+    }
+   ]
+  },
+  {
+   "id": "5448",
+   "event_id": "401910130",
+   "player_id": "5081727",
+   "stat_key": "reb",
+   "p_uncal": 0.5065,
+   "se_p": 0.004,
+   "top5": false,
+   "player": "Sidy Cissoko",
+   "team": "POR",
+   "game": "POR @ IND",
+   "opp": "IND",
+   "stat": "rebounds",
+   "side": "over",
+   "line": 3.5,
+   "p": 0.5065,
+   "conf": "Low",
+   "verdict": "PASS (below the gate)",
+   "model": 0.523,
+   "market": 0.505,
+   "hist": null,
+   "hist_n": 0,
+   "median": 4,
+   "mean": 3.9,
+   "q25": 2,
+   "q75": 5,
+   "minutes": 27.4,
+   "dk": {
+    "line": 3.5,
+    "over": "-117",
+    "under": "-112",
+    "book": "DraftKings",
+    "q": 0.5051,
+    "carried": 0.5051
+   },
+   "dk2": {
+    "book": "Dabble",
+    "line": 3.5,
+    "over": 1.98,
+    "under": 2.03,
+    "q": 0.5062,
+    "carried": 0.5062
+   },
+   "role": {
+    "starter": false,
+    "min": 26.0,
+    "min_sd": 4.8,
+    "season_min": 25.6,
+    "last5_min": [
+     28.0,
+     21.0,
+     27.0,
+     29.0,
+     24.0
+    ]
+   },
+   "rotation": [
+    {
+     "name": "Deni Avdija",
+     "min": 35.7,
+     "season": 32.9,
+     "starter": true
+    },
+    {
+     "name": "Toumani Camara",
+     "min": 35.2,
+     "season": 31.4,
+     "starter": true
+    },
+    {
+     "name": "Ja Morant",
+     "min": 33.6,
+     "season": 29.6,
+     "starter": true
+    },
+    {
+     "name": "Donovan Clingan",
+     "min": 28.8,
+     "season": 27.4,
+     "starter": true
+    },
+    {
+     "name": "Scoot Henderson",
+     "min": 28.1,
+     "season": 25.1,
+     "starter": false
+    },
+    {
+     "name": "Sidy Cissoko",
+     "min": 26.0,
+     "season": 25.6,
+     "starter": false
+    },
+    {
+     "name": "Jayson Kent",
+     "min": 16.8,
+     "season": 13.1,
+     "starter": true
+    },
+    {
+     "name": "Robert Williams III",
+     "min": 15.9,
+     "season": 16.4,
+     "starter": false
+    },
+    {
+     "name": "Micah Potter",
+     "min": 8.7,
+     "season": 8.7,
+     "starter": false
+    },
+    {
+     "name": "Chris Youngblood",
+     "min": 7.2,
+     "season": 11.2,
+     "starter": false
+    }
+   ],
+   "team_injuries": [
+    {
+     "name": "Jrue Holiday",
+     "status": "Out"
+    },
+    {
+     "name": "Damian Lillard",
+     "status": "Out"
+    }
+   ],
+   "outs": [
+    {
+     "name": "Damian Lillard",
+     "value": 2.77
+    },
+    {
+     "name": "Jrue Holiday",
+     "value": 0.92
+    }
+   ],
+   "with_without": [
+    {
+     "name": "Damian Lillard",
+     "with": {
+      "n": 18,
+      "min": 24.8,
+      "avg": 3.7
+     },
+     "without": {
+      "n": 8,
+      "min": 27.5,
+      "avg": 4.2
+     }
+    },
+    {
+     "name": "Jrue Holiday",
+     "with": {
+      "n": 22,
+      "min": 25.7,
+      "avg": 3.8
+     },
+     "without": {
+      "n": 4,
+      "min": 25.2,
+      "avg": 4.5
+     }
+    }
+   ],
+   "held": [],
+   "pulled": "2026-12-17T20:52Z",
+   "odds_type": "standard",
+   "p_home": 0.43,
+   "season": [
+    15,
+    11,
+    26
+   ],
+   "last5": [
+    4,
+    1,
+    5
+   ],
+   "h2h": [
+    0,
+    4,
+    4
+   ],
+   "per36": 5.5,
+   "h2h_per36": 3.3,
+   "season_avg": 3.9,
+   "last_games": [
+    4.0,
+    4.0,
+    2.0,
+    7.0,
+    5.0
+   ],
+   "h2h_games": [
+    [
+     "2025-01-23",
+     0.0,
+     5.0
+    ],
+    [
+     "2025-01-25",
+     1.0,
+     2.0
+    ],
+    [
+     "2026-03-09",
+     0.0,
+     5.0
+    ],
+    [
+     "2026-03-18",
+     1.0,
+     10.0
+    ]
+   ],
+   "opp_allows": {
+    "per_game": 44.92307692307692,
+    "league": 43.50126262626262,
+    "rank": 8,
+    "teams": 30
+   },
+   "flags": false,
+   "verified": "VERIFIED with warnings",
+   "warns": [
+    "correlation: same game script as open legs: #5421 Toumani Camara over 18.5 -> one leg per script"
+   ],
+   "start": "2026-12-17T19:00:00.000-05:00",
+   "games": [
+    [
+     "2026-10-22",
+     "PHX",
+     1,
+     25.0,
+     4.0
+    ],
+    [
+     "2026-10-24",
+     "SAC",
+     0,
+     26.0,
+     7.0
+    ],
+    [
+     "2026-10-28",
+     "LAL",
+     0,
+     20.0,
+     2.0
+    ],
+    [
+     "2026-10-30",
+     "MEM",
+     1,
+     19.0,
+     6.0
+    ],
+    [
+     "2026-10-31",
+     "UTAH",
+     0,
+     19.0,
+     3.0
+    ],
+    [
+     "2026-11-03",
+     "DEN",
+     0,
+     22.0,
+     3.0
+    ],
+    [
+     "2026-11-05",
+     "PHX",
+     0,
+     21.0,
+     4.0
+    ],
+    [
+     "2026-11-07",
+     "LAL",
+     0,
+     22.0,
+     2.0
+    ],
+    [
+     "2026-11-08",
+     "SA",
+     1,
+     16.0,
+     3.0
+    ],
+    [
+     "2026-11-11",
+     "OKC",
+     1,
+     33.0,
+     3.0
+    ],
+    [
+     "2026-11-12",
+     "OKC",
+     1,
+     29.0,
+     2.0
+    ],
+    [
+     "2026-11-14",
+     "SAC",
+     0,
+     26.0,
+     4.0
+    ],
+    [
+     "2026-11-17",
+     "MIN",
+     0,
+     28.0,
+     4.0
+    ],
+    [
+     "2026-11-18",
+     "MIN",
+     0,
+     32.0,
+     5.0
+    ],
+    [
+     "2026-11-20",
+     "MIL",
+     0,
+     31.0,
+     5.0
+    ],
+    [
+     "2026-11-22",
+     "NY",
+     0,
+     23.0,
+     2.0
+    ],
+    [
+     "2026-11-24",
+     "PHI",
+     0,
+     24.0,
+     4.0
+    ],
+    [
+     "2026-11-26",
+     "SA",
+     1,
+     30.0,
+     4.0
+    ],
+    [
+     "2026-11-28",
+     "GS",
+     1,
+     30.0,
+     3.0
+    ],
+    [
+     "2026-11-29",
+     "NO",
+     1,
+     36.0,
+     6.0
+    ],
+    [
+     "2026-12-02",
+     "MIN",
+     1,
+     25.0,
+     3.0
+    ],
+    [
+     "2026-12-04",
+     "UTAH",
+     1,
+     28.0,
+     4.0
+    ],
+    [
+     "2026-12-06",
+     "MEM",
+     1,
+     21.0,
+     4.0
+    ],
+    [
+     "2026-12-11",
+     "DAL",
+     0,
+     27.0,
+     2.0
+    ],
+    [
+     "2026-12-13",
+     "ATL",
+     1,
+     29.0,
+     7.0
+    ],
+    [
+     "2026-12-16",
+     "DEN",
+     1,
+     24.0,
+     5.0
+    ]
+   ],
+   "dist": {
+    "lo": 0,
+    "w": 1,
+    "p": [
+     0.0393,
+     0.1073,
+     0.1624,
+     0.1791,
+     0.1586,
+     0.1244,
+     0.088,
+     0.0559,
+     0.0373,
+     0.0206,
+     0.0123,
+     0.007
+    ]
+   },
+   "ml": {
+    "score": [
+     110,
+     119
+    ],
+    "home": "IND",
+    "away": "POR",
+    "line": {
+     "id": "5081727",
+     "name": "Sidy Cissoko",
+     "min": 32.189660960714015,
+     "pts": 13,
+     "reb": 7,
+     "ast": 4,
+     "tpm": 3
+    },
+    "value": 7,
+    "gap": 3.5,
+    "maxZ": 1.2684384028584739
+   },
+   "usage": {
+    "tonight": 0.06778488592215377,
+    "season": 0.06755709897155057,
+    "out": [
+     {
+      "name": "Damian Lillard",
+      "value": 2.77,
+      "missed": 0.31
+     },
+     {
+      "name": "Jrue Holiday",
+      "value": 0.92,
+      "missed": 0.15
+     }
+    ],
+    "min_tonight": 26.0458,
+    "min_season": 25.62,
+    "self_absent": false
+   },
+   "pos": "G",
+   "pos_allows": {
+    "reb": {
+     "per_game": 15.615384615384615,
+     "league_per_game": 15.012626262626263,
+     "rank": 11,
+     "per_100": 15.185063283564224,
+     "league_per_100": 14.816967458998498,
+     "rank_100": 12,
+     "all": 44.92307692307692,
+     "all_rank": 8,
+     "league": 43.50126262626262,
+     "all_100": 43.68510816552467,
+     "league_all_100": 42.934312856591696
+    }
+   },
+   "reasons": [
+    {
+     "name": "most likely game",
+     "verdict": "supports",
+     "text": "7 in the most likely game vs a 3.5 line"
+    },
+    {
+     "name": "simulation median",
+     "verdict": "supports",
+     "text": "median 4 (25-75th 2-5)"
+    },
+    {
+     "name": "DraftKings",
+     "verdict": "neutral",
+     "text": "51% for this side after the vig (line 3.5)"
+    },
+    {
+     "name": "history",
+     "verdict": "supports",
+     "text": "15/26 over this season (avg 3.9) · his season rate at tonight's 26 min gives 3.9 · last 5: 4/5 over, avg 4.4, up from 3.9 · vs IND: 4 games on 6 min a game (not counted: tonight projects 26)"
+    },
+    {
+     "name": "matchup",
+     "verdict": "neutral",
+     "text": "IND allows 15.2 reb per 100 possessions to Gs (ESPN's G / F / C), about the league's 14.8 (ranks reb 12/30; 15.6 a game); 43.7 per 100 to all players, about the league's 42.9"
+    },
+    {
+     "name": "usage",
+     "verdict": "neutral",
+     "text": "7% of team possessions tonight vs 7% this season, 26 min vs 26: about the same volume; out: Damian Lillard, Jrue Holiday"
+    }
+   ]
+  }
+ ],
+ "withdrawn": [
+  "#5446 Christian Braun under 7.5 reb + ast (withdrawn by hand, not a back-check failure: priced with Aaron Gordon in Denver's rotation (25 projected minutes), but he was traded to the Clippers on Dec 16)",
+  "#5447 Cameron Johnson under 16.5 pts + reb (withdrawn by hand, not a back-check failure: priced with Aaron Gordon in Denver's rotation (25 projected minutes), but he was traded to the Clippers on Dec 16)",
+  "#5433 Trevon Brazile under 7.5 reb + ast (withdrawn by hand, not a back-check failure: priced with Aaron Gordon in Denver's rotation (25 projected minutes), but he was traded to the Clippers on Dec 16)",
+  "#5429 Jamal Murray under 28.5 pts + reb (withdrawn by hand, not a back-check failure: priced with Aaron Gordon in Denver's rotation (25 projected minutes), but he was traded to the Clippers on Dec 16)"
+ ],
+ "next": []
+}
