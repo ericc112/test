@@ -359,7 +359,7 @@ def render_md(pms: dict, rows: list[dict], path: str = PM_MD_PATH) -> str:
         lines += [f"## {date}: {len(legs)} losses from {indep} independent causes", "",
                   "| # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |", "|---|---|---|---|---|---|---|---|---|"]
         for p in legs:
-            lines.append(f"| {p['id']} | {p['player']} {p['market']} {p['side']} {p['line']} | {p['result']} | {p['p_final']} ({p['confidence']}) | "
+            lines.append(f"| {p['id']} | {p['player']} {p['market']} {p['side']} {p['line']} | {p['result']} | {p['p_final'] or 'none'} ({p['confidence']}) | "
                          f"{p['action']} | {p['sources']} | {p['auto_tag']} | {tags.get(p['id']) or '**untagged**'} | {p['evidence'].replace(' | ', '; ')} |")
         les = [p for p in legs if p.get("lesson")]
         if les:
@@ -379,7 +379,7 @@ def summary(pms: list[dict]) -> str:
     out = []
     for p in pms:
         out.append(f"#{p['id']} {p['player']} {p['market']} {p['side']} {p['line']} -> {p['result']} "
-                   f"(p {p['p_final']}, {p['confidence']}, {p['action']}) | auto tag: {p['auto_tag']}")
+                   f"(p {p['p_final'] or 'none'}, {p['confidence']}, {p['action']}) | auto tag: {p['auto_tag']}")
         out.append(f"    sources: {p['sources']}")
         for e in p["evidence"].split(" | "):
             if e:

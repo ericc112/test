@@ -119,6 +119,33 @@ class Learning(unittest.TestCase):
     def test_report_runs(self):
         txt = learn.report(_synthetic(80))
         self.assertIn("Calibration", txt)
+        self.assertNotIn("Left out", txt)
+
+    def test_graded_rows_without_p_final(self):
+        """A pass can be logged without a probability. Once graded it must not break or skew the predicted-vs-actual numbers."""
+        rows = _synthetic(80)
+        blank = {"p_model": "", "p_market": "", "p_hist": "", "p_final": "", "segment": "mlb:batter_hrr:over",
+                 "confidence": "Low", "action": "pass", "miss_reason": ""}
+        extra = [{**rows[0], **blank, "id": "900", "status": "won"}, {**rows[0], **blank, "id": "901", "status": "lost"}]
+        clean, mixed = learn.report(rows, pms={}).split("\n"), learn.report(rows + extra, pms={}).split("\n")
+        self.assertIn("Left out of every predicted-vs-actual number: 2 graded row(s) with no p_final", mixed)
+        same = ("Hit rate", "Skill vs market", "Calibration", "By segment", "  0.", "  mlb:", "  nhl:")
+        self.assertEqual([x for x in mixed if x.startswith(same)], [x for x in clean if x.startswith(same)])
+        self.assertTrue(any(x.startswith("  #901 ") and "p=none" in x for x in mixed))   # the loss still needs a root cause
+
+        only = learn.report(extra, pms={})                       # nothing priced at all: no nan lines, no crash
+        self.assertNotIn("nan", only)
+        self.assertNotIn("Calibration", only)
+        self.assertEqual(learn.find_avoid_segments(extra), [])
+        self.assertEqual(learn.find_caps(extra), {})
+        with tempfile.TemporaryDirectory() as d:
+            a, b = os.path.join(d, "a.json"), os.path.join(d, "b.json")
+            fit = [learn.update(x, p, None, today="x")["adjustments"] for x, p in ((rows, a), (rows + extra, b))]
+            self.assertEqual(fit[0], fit[1])                     # nothing to learn from a row with no numbers
+
+        pm = review.review(extra, fetch=False)
+        self.assertEqual([p["id"] for p in pm], ["901"])         # the loss still gets its post-mortem
+        self.assertIn("(p none, Low, pass)", review.summary(pm))
 
 
 class HitRateDiscipline(unittest.TestCase):

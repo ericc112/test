@@ -212,14 +212,20 @@ def find_caps(rows: list[dict], min_losses: int = 3) -> dict:
 
 # ---------------------------------------------------------------- report + update
 def report(rows: list[dict], pms: dict | None = None) -> str:
+    """Everything that compares results with predictions uses only graded rows that have a p_final (a pass can be logged
+    without one). CLV, ROI, entries, losses and miss reasons still cover every graded row."""
     g = graded(rows)
     lines = [f"Bets logged: {len(rows)} | graded: {len(g)} | pending: {sum(r.get('status') == 'pending' for r in rows)}"]
     if not g:
         return "\n".join(lines + ["Nothing graded yet: run `python -m edge grade` after games finish."])
-    ps = [_f(r["p_final"]) for r in g]
-    ys = [1.0 if r["status"] == "won" else 0.0 for r in g]
-    lines.append(f"Hit rate {np.mean(ys):.1%} vs predicted {np.mean(ps):.1%} | Brier {brier(ps, ys):.3f} | log loss {logloss(ps, ys):.3f}")
-    withm = [(_f(r["p_final"]), _f(r["p_market"]), y) for r, y in zip(g, ys) if _f(r.get("p_market")) is not None]
+    priced = [r for r in g if _f(r.get("p_final")) is not None]
+    ps = [_f(r["p_final"]) for r in priced]
+    ys = [1.0 if r["status"] == "won" else 0.0 for r in priced]
+    if priced:
+        lines.append(f"Hit rate {np.mean(ys):.1%} vs predicted {np.mean(ps):.1%} | Brier {brier(ps, ys):.3f} | log loss {logloss(ps, ys):.3f}")
+    if len(priced) < len(g):
+        lines.append(f"Left out of every predicted-vs-actual number: {len(g) - len(priced)} graded row(s) with no p_final")
+    withm = [(p, _f(r["p_market"]), y) for r, p, y in zip(priced, ps, ys) if _f(r.get("p_market")) is not None]
     if withm:
         bo = brier([a for a, _, _ in withm], [y for _, _, y in withm])
         bm = brier([m for _, m, _ in withm], [y for _, _, y in withm])
@@ -235,22 +241,23 @@ def report(rows: list[dict], pms: dict | None = None) -> str:
     ent = entry_results(rows)
     if ent:
         lines.append(f"Entries: {sum(e['won'] for e in ent)}/{len(ent)} cashed | profit {sum(e['profit'] for e in ent):+.2f} on {sum(e['stake'] for e in ent):.2f}")
-    for key in ("confidence", "action"):
-        tiers = defaultdict(list)
-        for r, y in zip(g, ys):
-            tiers[r.get(key) or "?"].append((_f(r["p_final"]), y))
-        lines.append(f"Hit rate by {key}: " + " | ".join(
-            f"{t} {np.mean([y for _, y in v]):.0%} of {len(v)} (pred {np.mean([p for p, _ in v]):.0%})" for t, v in sorted(tiers.items())))
-    lines.append("Calibration (predicted -> actual):")
-    for c in calibration_table(ps, ys):
-        flag = "  <-- off by >8 pts" if c["n"] >= 15 and abs(c["actual"] - c["predicted"]) > 0.08 else ""
-        lines.append(f"  {c['bucket']}: n={c['n']:3d}  {c['predicted']:.1%} -> {c['actual']:.1%}{flag}")
-    seg = defaultdict(list)
-    for r, y in zip(g, ys):
-        seg[r.get("segment", "?")].append((_f(r["p_final"]), y))
-    lines.append("By segment (n, predicted, actual):")
-    for s, v in sorted(seg.items(), key=lambda kv: -len(kv[1])):
-        lines.append(f"  {s:38s} n={len(v):3d}  {np.mean([p for p, _ in v]):.1%} -> {np.mean([y for _, y in v]):.1%}")
+    if priced:
+        for key in ("confidence", "action"):
+            tiers = defaultdict(list)
+            for r, p, y in zip(priced, ps, ys):
+                tiers[r.get(key) or "?"].append((p, y))
+            lines.append(f"Hit rate by {key}: " + " | ".join(
+                f"{t} {np.mean([y for _, y in v]):.0%} of {len(v)} (pred {np.mean([p for p, _ in v]):.0%})" for t, v in sorted(tiers.items())))
+        lines.append("Calibration (predicted -> actual):")
+        for c in calibration_table(ps, ys):
+            flag = "  <-- off by >8 pts" if c["n"] >= 15 and abs(c["actual"] - c["predicted"]) > 0.08 else ""
+            lines.append(f"  {c['bucket']}: n={c['n']:3d}  {c['predicted']:.1%} -> {c['actual']:.1%}{flag}")
+        seg = defaultdict(list)
+        for r, p, y in zip(priced, ps, ys):
+            seg[r.get("segment", "?")].append((p, y))
+        lines.append("By segment (n, predicted, actual):")
+        for s, v in sorted(seg.items(), key=lambda kv: -len(kv[1])):
+            lines.append(f"  {s:38s} n={len(v):3d}  {np.mean([p for p, _ in v]):.1%} -> {np.mean([y for _, y in v]):.1%}")
     lost = [r for r in g if r["status"] == "lost"]
     if lost:
         pm = read_pm() if pms is None else pms
@@ -265,7 +272,7 @@ def report(rows: list[dict], pms: dict | None = None) -> str:
             lines.append("Losses needing a root cause (`python -m edge tag <id> \"tag\" --lesson \"...\"`; every loss, not just High):")
             for r in untagged:
                 auto = pm.get(r["id"], {}).get("auto_tag", "?")
-                lines.append(f"  #{r['id']} {r['player']} {r['market']} {r['side']} {r['line']} p={r['p_final']} ({r.get('confidence')}, {r.get('action')}) "
+                lines.append(f"  #{r['id']} {r['player']} {r['market']} {r['side']} {r['line']} p={r.get('p_final') or 'none'} ({r.get('confidence')}, {r.get('action')}) "
                              f"result={r['result_value']} auto={auto}")
     reasons = defaultdict(int)
     for r in g:
