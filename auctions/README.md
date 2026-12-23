@@ -46,7 +46,7 @@ HiBid is only partly covered. Use *Add a lot* for anything the app misses.
 
 ## Daily resale check
 
-`python3 -m watcher.deals` prints price limits for small cameras and handheld consoles, and any PropertyRoom lots under them that close in the next day. A scheduled cloud task follows [DAILY_DEALS.md](DAILY_DEALS.md) to check Mercari and OfferUp too.
+`python3 -m watcher.deals` prints price limits and a sell plan for handheld consoles, and any PropertyRoom lots under them that close in the next day. A scheduled cloud task follows [DAILY_DEALS.md](DAILY_DEALS.md) to check Mercari and OfferUp too.
 
 ## What it doesn't do
 

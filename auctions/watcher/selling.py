@@ -1,7 +1,7 @@
 """The selling side: a listing ready to paste, the checks before posting, and the real profit after."""
 import math
 
-STALE_DAYS = 14
+STALE_DAYS = 7  # since it was posted, or since the last price change
 CHECKS = [("label", "Model label under the seat matches the listing"),
           ("works", "Height, tilt, arms and all wheels tested"),
           ("photos", "At least 4 of your own photos: front, side, label, any wear"),
@@ -34,7 +34,7 @@ def plan(lot, ov, r, s, now):
             # Profit on chairs already sold, against their share of the cost.
             "profit": round(income - cost * len(sold) / qty, 2),
             "checks": checks, "problems": problems, "ready": not problems and all(c["ok"] for c in checks), "days": days,
-            "stale": stage == "LISTED" and days >= STALE_DAYS,
+            "stale": stage == "LISTED" and now - max(listed_at, sale.get("priced_at") or 0) >= STALE_DAYS * 86400,
             "new_ask": max(never_below, round(ask * 0.85)) if ask else None,
             "title": listing_title(r, qty), "text": listing_text(r, sale, qty)}
 

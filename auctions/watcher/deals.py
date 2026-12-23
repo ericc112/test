@@ -15,22 +15,20 @@ from pathlib import Path
 from . import feed
 from .scan import save_photo
 
-# typical = median Mercari sold price, checked Dec 23 2026 (n = sales counted): working items only, and for consoles
-# only plain ones, since modded, special-edition and "New" models sell for more. Update as your own sales come in.
-# slow = about 2 sold a month on Mercari; the consoles mostly sold within two weeks of being listed.
+# typical = median Mercari sold price, checked Dec 23 2026 (n = sales counted): plain working consoles only, since
+# modded, special-edition and "New" models sell for more. Update as your own sales come in.
+# Of those listed 8 to 16 days earlier, 24 of 38 PSP 3000s and 22 of 33 3DS XLs had sold.
+# Left out for slow turnover: small Canon cameras, about 2 of each model sold a month.
 ITEMS = [
-    {"name": "Nintendo 3DS XL", "match": r"\b3ds\s?xl\b", "typical": 198, "n": 6, "pay": 75, "floor": 35, "slow": False},
-    {"name": "Sony PSP 3000", "match": r"\bpsp\b.*\b300\d\b|\b300\d\b.*\bpsp\b", "typical": 150, "n": 12, "pay": 60, "floor": 25, "slow": False},
-    {"name": "Canon SD1000", "match": r"\bsd\s?1000\b", "typical": 140, "n": 22, "pay": 45, "floor": 10, "slow": True},
-    {"name": "Canon SD1200", "match": r"\bsd\s?1200\b", "typical": 140, "n": 24, "pay": 50, "floor": 10, "slow": True},
-    {"name": "Canon SD780", "match": r"\bsd\s?780\b", "typical": 123, "n": 25, "pay": 25, "floor": 8, "slow": True},
+    {"name": "Nintendo 3DS XL", "match": r"\b3ds\s?xl\b", "typical": 198, "n": 6, "pay": 75, "floor": 35},
+    {"name": "Sony PSP 3000", "match": r"\bpsp\b.*\b300\d\b|\b300\d\b.*\bpsp\b", "typical": 150, "n": 12, "pay": 60, "floor": 25},
 ]
-MAYBE = re.compile(r"canon.*(powershot|elph|digital camera)|\bpsp\b|playstation portable|\b3ds\b", re.I)
-JUNK = re.compile(r"\bparts\b|broken|not working|untested|locked|damaged|replacement|no console|\bplate\b|\bfor (canon|sony|nintendo)\b", re.I)
-# An accessory on its own, as opposed to a camera sold with one.
+MAYBE = re.compile(r"\bpsp\b|playstation portable|\b3ds\b", re.I)
+JUNK = re.compile(r"\bparts\b|broken|not working|untested|locked|damaged|replacement|no console|\bplate\b|\bfor (sony|nintendo)\b", re.I)
+# An accessory on its own, as opposed to a console sold with one.
 ACCESSORY = re.compile(r"\b(case|charger|battery|manual|cable|strap|shell|cover|lens|games?|mount)\b", re.I)
-WHOLE = re.compile(r"\b(camera|console|system|bundle|with)\b|w/|\+", re.I)
-QUERIES = ["canon powershot", "canon digital camera", "psp", "nintendo 3ds"]
+WHOLE = re.compile(r"\b(console|system|bundle|with)\b|w/|\+", re.I)
+QUERIES = ["psp", "playstation portable", "nintendo 3ds", "handheld game console"]
 SHIPPING, TAX = 15.0, 0.0825  # shipping is a guess: each PropertyRoom lot page shows its own
 
 
@@ -47,6 +45,11 @@ def find(title):
 
 def max_bid(item, shipping=SHIPPING):
     return max(0, int((item["pay"] - shipping) / (1 + TAX)))
+
+
+def sell_plan(item):
+    """Asking price on day 0, after 7 days and after 12, so nothing is held much past two weeks."""
+    return [round(item["typical"] * x) for x in (1, 0.85, 0.75)]
 
 
 def pick(lots, now, hours=26):
@@ -69,8 +72,8 @@ def main():
     a = p.parse_args()
     print("LIMITS (total to pay, with tax and shipping)")
     for i in ITEMS:
-        print(f"  {i['name']}: pay at most ${i['pay']}, typical sale ${i['typical']} ({i['n']} sales), ignore asks under ${i['floor']}"
-              + (", slow seller" if i["slow"] else ""))
+        print(f"  {i['name']}: pay at most ${i['pay']}, typical sale ${i['typical']} ({i['n']} sales), ignore asks under ${i['floor']}")
+        print("    sell plan: list at ${}, cut to ${} after 7 days, ${} after 12".format(*sell_plan(i)))
     now, lots = time.time(), {}
     try:
         with ThreadPoolExecutor(4) as pool:

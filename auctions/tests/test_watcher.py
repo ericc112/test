@@ -198,7 +198,11 @@ class App(unittest.TestCase):
         w.set_sale({"id": "a", "label": True, "works": True, "photos": True, "condition": "Light scuffs"})
         w.set_sale({"id": "a", "posted": True})
         self.assertIn("Light scuffs", self.row()["sale"]["text"])
-        self.now += 14 * 86400
+        self.now += 7 * 86400
+        self.assertTrue(self.row()["sale"]["stale"])
+        w.set_sale({"id": "a", "price": self.row()["sale"]["new_ask"]})
+        self.assertFalse(self.row()["sale"]["stale"])
+        self.now += 7 * 86400
         self.assertTrue(self.row()["sale"]["stale"])
         with self.assertRaises(ValueError):
             w.set_sale({"id": "a", "sold": True, "sold_price": 170})
@@ -283,13 +287,13 @@ class TestDeals(unittest.TestCase):
         return [(k, i and i["name"]) for k, _, i in deals.pick(lots, 0)]
 
     def test_named_models(self):
-        for title, name in [("Canon PowerShot SD1000 Digital ELPH Camera", "Canon SD1000"), ("Canon SD 1200 IS Camera With Charger", "Canon SD1200"),
+        for title, name in [("PSP-3001 Handheld With Charger", "Sony PSP 3000"), ("New Nintendo 3DS XL Galaxy", "Nintendo 3DS XL"),
                             ("Sony PlayStation Portable PSP 3000 Console", "Sony PSP 3000"), ("Nintendo 3DS XL Console", "Nintendo 3DS XL")]:
             self.assertEqual(deals.find(title)["name"], name)
 
     def test_accessories_and_junk_are_ignored(self):
-        for title in ("Battery and charger for Canon SD1000", "Canon SD1000 Camera untested", "LCD replacement for Sony PSP 3000",
-                      "Nintendo 3DS XL Red (No Console)", "Nintendo 3DS XL back plate", "Canon PowerShot S2 IS"):
+        for title in ("Battery and charger PSP 3000", "Sony PSP 3000 Console untested", "Canon PowerShot SD1000", "LCD replacement for Sony PSP 3000",
+                      "Nintendo 3DS XL Red (No Console)", "Nintendo 3DS XL back plate", "Sony PSP 1000 Console"):
             self.assertIsNone(deals.find(title), title)
 
     def test_only_cheap_shipped_lots_closing_soon(self):
@@ -298,11 +302,13 @@ class TestDeals(unittest.TestCase):
         self.assertEqual(self.kinds(self.lot(good, bid=46.0)), [])
         self.assertEqual(self.kinds(self.lot(good, ends_at=30 * 3600)), [])
         self.assertEqual(self.kinds(self.lot(good, source="govdeals")), [])
-        self.assertEqual(self.kinds(self.lot("Canon Powershot Digital Camera")), [("LOOK", None)])
+        self.assertEqual(self.kinds(self.lot("Nintendo 3DS Console")), [("LOOK", None)])
 
     def test_limits_keep_the_profit_floor(self):
         for i in deals.ITEMS:
-            self.assertGreater(i["typical"] * 0.9 - 6 - i["pay"], 40, i["name"])
+            first, _, last = deals.sell_plan(i)
+            self.assertGreater(first * 0.9 - 6 - i["pay"], 40, i["name"])
+            self.assertGreater(last * 0.9 - 6 - i["pay"], 30, i["name"])  # even at the last cut
 
 if __name__ == "__main__":
     unittest.main()

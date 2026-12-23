@@ -250,6 +250,7 @@ class Watcher:
                 sale["condition"] = str(d["condition"])[:500]
             if "price" in d:
                 sale["price"] = self._money(d["price"], "Asking price") if d["price"] not in ("", None) else None
+                sale["priced_at"] = self.clock()
             if d.get("posted"):
                 row = next(x for x in self.state()["lots"] if x["id"] == d["id"])
                 if not row["sale"]["ready"]:

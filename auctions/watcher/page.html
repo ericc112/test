@@ -152,7 +152,7 @@ function sellCard(l){const s=l.sale,set=o=>act("/api/sale",{id:l.id,...o}),mine=
  const copy=(t,b)=>navigator.clipboard.writeText(t).then(()=>{b.textContent="Copied"});
  return el("article",{class:"lot sell"},
   el("div",{},el("div",{class:"sig "+s.stage.replace(" ","")},s.stage+(s.qty>1?` (${s.sold} of ${s.qty} sold)`:"")),el("h2",{},l.title),
-   s.stale?el("p",{class:"warn"},`Up for ${s.days} days. Drop the asking price to ${usd(s.new_ask)} and refresh the photos.`):s.days!=null&&s.stage==="LISTED"?el("p",{class:"dim small"},`Up for ${s.days} day${s.days===1?"":"s"}. Price cut suggested at 14 days.`):null,
+   s.stale?el("p",{class:"warn"},`Up for ${s.days} days. Drop the asking price to ${usd(s.new_ask)} and refresh the photos.`):s.days!=null&&s.stage==="LISTED"?el("p",{class:"dim small"},`Up for ${s.days} day${s.days===1?"":"s"}. A price cut is suggested after 7 days at one price.`):null,
    s.problems.map(p=>el("div",{class:"warn"},p)),
    el("b",{},"Before you post"),
    s.checks.map(c=>c.key==="condition"?el("label",{class:"check"},(c.ok?"✓ ":"")+c.text,cond):el("label",{class:"check"},el("input",{type:"checkbox",checked:c.ok,onchange:e=>set({[c.key]:e.target.checked})})," "+c.text)),
