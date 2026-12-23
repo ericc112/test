@@ -64,7 +64,8 @@ def search(query, now, key="", zip_code="", radius=100):
         args.update(zip=zip_code, radius_miles=int(min(300, max(1, radius))))
     hint = query.title() if query in ("herman miller", "steelcase") else ""
     rows = _call("search_listings", args, key).get("listings", [])
-    return [lot for lot in (to_lot(x, now, hint) for x in rows if x.get("end_date")) if lot["active"]]
+    lots = [to_lot(x, now, hint) for x in rows if x.get("end_date")]
+    return [{**lot, "within": args.get("radius_miles")} for lot in lots if lot["active"]]
 
 
 def get(lot_id, now, key=""):

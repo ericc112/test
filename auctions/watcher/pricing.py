@@ -10,7 +10,8 @@ ZIP3 = json.loads((HERE / "zip3.json").read_text())
 MODELS = {m["key"]: m for m in PRICES["models"]}
 
 DEFAULTS = {
-    "zip": "", "radius_miles": 100, "api_key": "",
+    "zip": "", "radius_miles": 12,  # about a 20-minute drive
+     "api_key": "",
     "spend_cap": 150.0,          # most you can have tied up in bids and wins
     "haggle_pct": 30.0,          # expected sale price = asking price minus this
     "lowball_pct": 45.0,         # a stubborn buyer pays asking price minus this
@@ -110,6 +111,8 @@ def evaluate(lot, ov, s, now, cap_left):
     if ov.get("premium_pct") is not None:
         prem, prem_sure = ov["premium_pct"], True
     miles = ov["miles"] if ov.get("miles") is not None else miles_between(s["zip"], lot.get("zip"))
+    if lot.get("within") and miles is not None and ov.get("miles") is None:
+        miles = min(miles, round(lot["within"] * 1.2))  # the feed measured it; our ZIP-area estimate is rougher
     price, price_at, typed = lot.get("bid"), lot.get("seen_at", now), False
     if ov.get("live_bid") is not None and ov.get("live_at", 0) >= price_at:
         price, price_at, typed = ov["live_bid"], ov["live_at"], True
@@ -145,12 +148,16 @@ def evaluate(lot, ov, s, now, cap_left):
     if status == "placed":
         return done("PLACED", "Your bid is counted in your spending total.")
     if not model:
+        if miles is not None and miles > s["radius_miles"] * 1.2:
+            return done("SKIP", f"Too far: about {miles:g} miles each way. Your limit is in Settings.")
         if re.search(r"\bleap\b", lot["title"], re.I):
             return done("LOOK", "Leap, version not stated: a V2 asks about $239, a V1 about $80. Check, then pick it below.")
         hint = lot.get("brand_hint")
         if hint and not BRAND.search(lot["title"]):
             return done("LOOK", f"The title doesn't say it, but the description matches {hint}. Check the photos, then pick the model.")
         return done("LOOK", "Model not stated. Check the photos, then pick it below to get a max bid.")
+    if miles is not None and miles > s["radius_miles"] * 1.2:
+        return done("SKIP", f"Too far: about {miles:g} miles each way. Your limit is in Settings.")
     if lot.get("condition") in BAD_CONDITION and not ov.get("model"):
         return done("SKIP", f"Seller's condition: {lot['condition']}.")
     if m["profit_max"] < 1:

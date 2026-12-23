@@ -138,7 +138,7 @@ class Watcher:
             return
         with self.lock:
             old = self.lots.get(lot_id, {})
-            self.lots[lot_id] = {**new, "brand_hint": old.get("brand_hint", "")}
+            self.lots[lot_id] = {**new, "brand_hint": old.get("brand_hint", ""), "within": old.get("within")}
             self.error = ""
 
     def tick(self):

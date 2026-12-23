@@ -6,7 +6,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from watcher import feed, pricing
+from watcher import feed, pricing, scan
 from watcher.app import Watcher, make_server, refresh_every
 
 NOW = 1_800_000_000.0
@@ -238,6 +238,41 @@ class App(unittest.TestCase):
         self.assertTrue(s["has_key"])
         self.assertNotIn("api_key", s)
 
+
+class TestScan(unittest.TestCase):
+    """The scheduled cloud check: a lot is raised once, on its last day, and only if it pays."""
+
+    def lot(self, **kw):
+        return {"id": "x", "title": "Herman Miller Aeron Chair", "source": "govdeals", "source_name": "GovDeals", "city": "Houston",
+                "state": "TX", "zip": "77002", "bid": 5.0, "url": "https://example.com/x", "ends_at": 10 * 86400,
+                "seen_at": 0, "brand_hint": "", "my_zip": "77002", **kw}
+
+    def pick(self, now, models=None, **kw):
+        s = {**pricing.DEFAULTS, "zip": "77002"}
+        return [k for k, *_ in scan.pick([self.lot(**kw)], s, now, models)]
+
+    def test_raised_only_on_the_last_day(self):
+        self.assertEqual(self.pick(5 * 86400), [])
+        self.assertEqual(self.pick(9 * 86400 + 3600), ["ALERT"])
+        self.assertEqual(self.pick(11 * 86400), [])
+
+    def test_too_expensive_or_too_far_stays_quiet(self):
+        self.assertEqual(self.pick(9 * 86400 + 3600, bid=300.0), [])
+        self.assertEqual(self.pick(9 * 86400 + 3600, zip="75201"), [])
+        self.assertEqual(self.pick(9 * 86400 + 3600, zip="75201", title="Office Chair"), [])
+
+    def test_feed_distance_beats_the_rough_estimate(self):
+        self.assertEqual(self.pick(9 * 86400 + 3600, zip="78701", within=12), ["ALERT"])
+
+    def test_vague_title_needs_a_look_until_named(self):
+        self.assertEqual(self.pick(9 * 86400 + 3600, title="Office Chair"), ["LOOK"])
+        self.assertEqual(self.pick(5 * 86400, {"x": "aeron"}, title="Office Chair"), ["ALERT"])
+
+    def test_line_shows_max_bid_and_profit(self):
+        s = {**pricing.DEFAULTS, "zip": "77002"}
+        text = scan.line(*scan.pick([self.lot()], s, 9 * 86400 + 3600)[0])
+        self.assertIn("MAX BID $88", text)
+        self.assertIn("if the buyer lowballs", text)
 
 if __name__ == "__main__":
     unittest.main()

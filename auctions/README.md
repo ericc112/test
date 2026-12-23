@@ -36,7 +36,13 @@ Lots come from [BidProwl's public API](https://bidprowl.com/developers), which c
 - **Limit:** the free plan allows 1,000 lookups a month. The app counts them and stops at the limit.
 - **Lag:** BidProwl's own copy of a price can be behind the auction site. On Dec 23, 2026 one was about 2 hours old. Your max bid doesn't depend on the current price, so an old price can't make you overpay. To check, type the price you see into *Live price*, and the signal updates.
 
-HiBid is only partly covered. Use *Add a lot* for anything the app misses. The six HiBid lots it starts with were checked by hand on Dec 23, 2026.
+HiBid is only partly covered. Use *Add a lot* for anything the app misses.
+
+**Distance:** lots more than 12 miles away (about a 20-minute drive) are skipped. Change it in Settings.
+
+## Daily check without the app open
+
+`python3 -m watcher.scan --zip YOURZIP --photos DIR` runs one scan and prints only lots that close in the next day and clear the profit floor. Lots marked LOOK need someone to open the photo and name the chair with `--model ID=aeron`.
 
 ## What it doesn't do
 
