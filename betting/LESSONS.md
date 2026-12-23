@@ -47,3 +47,11 @@ Two losses in a segment with the same tag (other than `variance` or `correlated`
 - 2 losses in mlb:pitcher_outs:over share the cause 'opportunity': write a checklist rule for it in the table above.
 - 2 losses in cs2:cs_kills_m12:under share the cause 'model bias': write a checklist rule for it in the table above.
 - 3 losses in mlb:batter_hrr:under share the cause 'model bias': write a checklist rule for it in the table above.
+
+### Auto-learned 2026-12-23
+- Segment cs2:cs_kills_m12:under: results run below our probabilities; now auto-adjusting -0.40 logit.
+- Segment cs2:cs_headshots_m12:over: results run below our probabilities; now auto-adjusting -0.33 logit.
+- Segment lol:kills_m123:under: results run below our probabilities; now auto-adjusting -0.29 logit.
+- Segment lol:kills_m123:over: results run below our probabilities; now auto-adjusting -0.32 logit.
+- Segment cs2:cs_kills_m12:over: results run below our probabilities; now auto-adjusting -0.16 logit.
+- Segment cs2:cs_kills_m12:under added to AVOID list: hit rate >8 pts under prediction over 20+ bets.
