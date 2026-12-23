@@ -53,3 +53,6 @@ Cloud containers are temporary. After any `grade`, `review`, `learn`, `add` or `
 
 ## Job search app (`jobs/`)
 `jobs/` is a separate project: JobBot, a local web app that searches job boards, ranks matches and fills/submits applications (see `jobs/README.md`). The betting instructions above don't apply to it. Personal data lives outside the repo (the user folder: `%LOCALAPPDATA%\JobBot` or `~/.jobbot`, or `JOBBOT_DATA`; older copies used the git-ignored `jobs/data/`); never commit it. Tests: `cd jobs && python3 -m unittest discover -s tests -t .`
+
+## Auction watcher (`auctions/`)
+`auctions/` is a separate project: a local web app that finds underpriced office chairs at auction, works out a max bid and tracks resale (see `auctions/README.md`). The betting instructions above don't apply to it. It must never place bids, and lots come only from BidProwl's API because their terms ban scraping. Personal data lives outside the repo (`%LOCALAPPDATA%\AuctionWatcher`, `~/.auction-watcher`, or `AUCTION_DATA`); never commit it. Tests: `cd auctions && python3 -m unittest discover -s tests -t .`

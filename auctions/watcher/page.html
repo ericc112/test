@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auction Watcher</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1f21;--dim:#62666b;--line:#dedbd4;--go:#0b7a3e;--wait:#8a5a00;--look:#2456a6;--skip:#74787d;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#16181a;--card:#1f2225;--ink:#eceae6;--dim:#a2a6ab;--line:#34383c;--go:#4cc684;--wait:#e0ae4b;--look:#83aef2;--skip:#8d9196;--bad:#f28b82}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",sans-serif}
+main,header>div{max-width:1040px;margin:0 auto;padding:0 16px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+header>div{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-top:10px;padding-bottom:10px}
+h1{font-size:18px;margin:0}
+.dim{color:var(--dim)}.small{font-size:13px}.bad{color:var(--bad)}.push{margin-left:auto}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+button.main,.btn.main{background:var(--go);border-color:var(--go);color:var(--card);font-weight:600}
+button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.btn.big{font-size:18px;padding:11px 20px}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--look);outline-offset:2px}
+input,select,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
+input[type=number]{width:92px}textarea{width:100%}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;align-items:center}
+.lot{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:0 0 12px;padding:14px;display:grid;grid-template-columns:112px 1fr 330px;gap:4px 16px}
+.lot.BID,.lot.BUY{border:2px solid var(--go)}
+.lot img,.noimg{width:112px;height:112px;object-fit:cover;border-radius:6px;background:var(--bg)}
+.noimg{display:grid;place-items:center;font-size:13px;color:var(--dim)}
+.lot h2{font-size:16px;margin:0 0 2px}.lot h2 a{color:inherit}
+.sig{font-size:19px;font-weight:700}
+.sig.BID,.sig.BUY,.sig.WON,.sig.SOLD{color:var(--go)}.sig.WAIT,.sig.LISTED{color:var(--wait)}.sig.LOOK,.sig.PLACED{color:var(--look)}.sig.SKIP,.sig.CLOSED{color:var(--skip)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13.5px}
+td{padding:2px 0;vertical-align:top}td:last-child{text-align:right;white-space:nowrap;padding-left:8px}
+tr.sum td{border-top:1px solid var(--line);font-weight:700;padding-top:4px}
+.ctl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+.ctl label{font-size:13px;color:var(--dim)}
+.warn{font-size:13px;color:var(--wait)}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:560px;width:calc(100% - 24px)}
+dialog .row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:8px 0}
+.sell{grid-template-columns:1fr 300px}
+pre{white-space:pre-wrap;background:var(--bg);border-radius:6px;padding:10px;margin:6px 0;font:inherit}
+.check{display:block;margin:4px 0}
+@media(max-width:760px){.push{display:none}.lot{grid-template-columns:80px 1fr}.lot img,.noimg{width:80px;height:80px}.math{grid-column:1/-1}.sell{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div>
+  <h1>Auction Watcher</h1>
+  <span id="status" class="small dim"></span>
+  <span class="push"></span>
+  <button id="alerts">Turn on alerts</button>
+  <button id="scan">Scan now</button>
+  <button id="openAdd">Add a lot</button>
+  <button id="openSet">Settings</button>
+</div></header>
+<main>
+  <div class="bar" id="tabs"></div>
+  <p id="error" class="bad" role="alert" hidden></p>
+  <div id="list"></div>
+</main>
+
+<dialog id="settings"><form method="dialog">
+  <h2>Settings</h2>
+  <div id="fields"></div>
+  <p class="bad" id="setErr"></p>
+  <div class="bar"><button class="main" id="saveSet" value="save">Save</button><button value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+
+<dialog id="add"><form method="dialog">
+  <h2>Add a lot</h2>
+  <p class="small dim">For auctions the feed misses, like some HiBid sales. Put the model in the title so it gets priced.</p>
+  <div class="row"><label for="aTitle">Title</label><input id="aTitle" size="34"></div>
+  <div class="row"><label for="aUrl">Web address</label><input id="aUrl" size="34" type="url"></div>
+  <div class="row"><label for="aEnd">Closes (your time)</label><input id="aEnd" type="datetime-local"></div>
+  <div class="row"><label for="aBid">Current bid $</label><input id="aBid" type="number" min="0" step="any"></div>
+  <div class="row"><label for="aPrem">Buyer's premium %</label><input id="aPrem" type="number" min="0" step="any"></div>
+  <div class="row"><label for="aZip">Pickup ZIP</label><input id="aZip" size="6" inputmode="numeric"></div>
+  <p class="bad" id="addErr"></p>
+  <div class="bar"><button class="main" id="saveAdd">Add</button><button value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const SIG={BID:"BID NOW",BUY:"BUY NOW",WAIT:"WAIT",LOOK:"LOOK FIRST",SKIP:"SKIP",PLACED:"BID PLACED",WON:"WON",CLOSED:"CLOSED"};
+const FIELDS=[["zip","Your ZIP","text"],["radius_miles","Search within (miles, up to 300)"],["spend_cap","Spending cap: most money tied up at once ($)"],["api_key","BidProwl API key (free, optional)","password"],
+ ["haggle_pct","Typical buyer pays this % under asking"],["lowball_pct","Lowball buyer pays this % under asking"],["min_profit","Least profit per chair, even on a lowball ($)"],["min_return_pct","Profit wanted on a typical sale, as % of cost"],["prep_cost","Cleaning, parts and local gas per chair ($)"],["cost_per_mile","Cost per mile past 50 round trip ($)"],["tax_pct","Sales tax at auction (%)"],["bid_window_min","Say BID NOW this many minutes before closing"],["scan_hours","Hours between full scans"],["monthly_calls","Lookups allowed per month"]];
+let S=null,tab="buy",shown="",offset=0,seen=null,alertsOn=false;
+
+function el(tag,props={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k.includes("-")||k==="for")e.setAttribute(k,v);else e[k]=v}for(const c of kids.flat())if(c!=null)e.append(c);return e}
+const usd=n=>n==null?"?":(n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const clock=t=>new Date(t*1000).toLocaleString([], {weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+function span(s){s=Math.max(0,Math.floor(s));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`${d}d ${h}h`:h?`${h}h ${m}m`:`${m}m ${String(s%60).padStart(2,"0")}s`}
+const now=()=>Date.now()/1000+offset;
+async function post(path,body){const r=await fetch(path,{method:"POST",headers:{"X-Watcher":"1","Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw Error((await r.json()).error||"That didn't work");await load(true)}
+const act=(path,body)=>post(path,body).catch(e=>{$("error").textContent=e.message;$("error").hidden=false});
+const safe=u=>/^https?:\/\//.test(u)?u:"#";
+
+function beep(){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);g.gain.value=.15;o.frequency.value=880;o.start();o.stop(a.currentTime+.5)}catch{}}
+function notify(){const bids=new Set(S.lots.filter(l=>l.signal==="BID"||l.signal==="BUY").map(l=>l.id)),good=new Set(S.lots.filter(l=>l.signal==="WAIT").map(l=>l.id));
+ if(seen&&alertsOn)for(const l of S.lots){let t=null;if(bids.has(l.id)&&!seen.bids.has(l.id))t=l.signal==="BUY"?`BUY NOW at ${usd(l.buy_now)}`:`BID NOW up to ${usd(l.math.max_bid)}`;else if(good.has(l.id)&&!seen.all.has(l.id))t=`New find: max bid ${usd(l.math.max_bid)}`;if(t){beep();new Notification(t,{body:`${l.title}\nCloses ${clock(l.ends_at)}`,tag:l.id+l.signal})}}
+ seen={bids,all:new Set([...(seen?seen.all:[]),...S.lots.map(l=>l.id)])};document.title=bids.size?`(${bids.size}) BID NOW`:"Auction Watcher"}
+
+function mathTable(l){const m=l.math,each=m.qty>1?` × ${m.qty}`:"",r=(a,b,c="")=>el("tr",{class:c},el("td",{},a),el("td",{},b));
+ return el("table",{},el("tbody",{},
+  r(`Asking price (${m.basis})${each}`,usd(m.ask*m.qty)),
+  r(`Typical buyer, ${S.settings.haggle_pct}% under asking`,usd(m.sale)),
+  r(`Lowball buyer, ${S.settings.lowball_pct}% under asking`,usd(m.low_sale)),
+  r(`Spend limit for ${S.settings.min_return_pct}% profit, typical buyer`,usd(m.limit_typical)),
+  r(`Spend limit for ${usd(S.settings.min_profit)} a chair, lowball buyer`,usd(m.limit_low)),
+  r("Lower of the two limits",usd(m.budget)),
+  r("− cleaning, parts, local gas",usd(m.prep)),
+  r(m.miles==null?"− extra driving (ZIP needed)":`− extra driving (≈${m.miles} mi each way)`,usd(m.trip)),
+  r(`÷ fees: ${m.premium_pct}% premium, ${m.tax_pct}% tax`,"÷ "+m.fees.toFixed(3)),
+  r("Your max bid",usd(m.max_bid),"sum"),
+  m.max_bid?r(`Profit if you win at ${usd(m.max_bid)}`,`${usd(Math.round(l.at_max.profit))} (${l.at_max.return_pct}%)`):null,
+  m.max_bid?r("Same, but sold to a lowball buyer",usd(Math.round(l.at_max.low_profit))):null,
+  r(`Profit at the current ${usd(l.now.bid)}`,usd(Math.round(l.now.profit)))))}
+
+function num(label,value,save,width=80){const i=el("input",{type:"number",min:0,step:"any",value:value??"",onchange:()=>save(i.value)});i.style.width=width+"px";return el("label",{},label+" ",i)}
+
+function buyCard(l){const set=o=>act("/api/lot",{id:l.id,...o}),where=[l.city,l.state].filter(Boolean).join(", ");
+ const sig=l.signal==="BID"?`BID NOW up to ${usd(l.math.max_bid)}`:l.signal==="BUY"?`BUY NOW at ${usd(l.buy_now)}`:l.signal==="WAIT"?`WAIT, then bid up to ${usd(l.math.max_bid)}`:SIG[l.signal];
+ const pick=el("select",{onchange:()=>set({model:pick.value})},el("option",{value:""},"Pick the model"),S.models.map(m=>el("option",{value:m.key,selected:m.key===l.model},m.name)));
+ const hot=l.signal==="BID"||l.signal==="BUY",copyable=hot||l.signal==="WAIT";
+ // Copies your max, opens the lot's own page, and asks the feed for its newest price.
+ const go=el("a",{class:"btn"+(hot?" main big":""),href:safe(l.url),target:"_blank",rel:"noreferrer",onclick:()=>{if(copyable)navigator.clipboard?.writeText(String(l.math.max_bid)).catch(()=>{});if(hot)set({check:true})}},l.signal==="BUY"?`Buy now for ${usd(l.buy_now)}`:l.signal==="BID"?`Bid now: copy ${usd(l.math.max_bid)} and open lot`:copyable?`Copy ${usd(l.math.max_bid)} and open lot`:"Open lot");
+ const buttons=hot?[]:[go];
+ if(l.signal==="BUY")buttons.push(el("button",{onclick:()=>{const p=prompt("Total you paid, with premium and tax ($)");if(p)set({status:"won",paid:p})}},"I bought it"));
+ if(["BID","WAIT"].includes(l.signal))buttons.push(el("button",{onclick:()=>set({status:"placed",placed_bid:l.math.max_bid})},`I placed ${usd(l.math.max_bid)}`));
+ if(["PLACED","CLOSED"].includes(l.signal))buttons.push(el("button",{onclick:()=>{const p=prompt("Total you paid, with premium and tax ($)");if(p)set({status:"won",paid:p})}},"I won it"));
+ if(l.signal==="PLACED")buttons.push(el("button",{onclick:()=>set({status:""})},"Undo bid / lost"));
+ if(l.signal!=="PLACED")buttons.push(el("button",{onclick:()=>set({status:"hidden"})},"Hide"));
+ return el("article",{class:"lot "+l.signal},
+  l.image?el("img",{src:safe(l.image),alt:"",loading:"lazy",referrerPolicy:"no-referrer"}):el("div",{class:"noimg"},"No photo"),
+  el("div",{},el("div",{class:"sig "+l.signal},sig),el("h2",{},el("a",{href:safe(l.url),target:"_blank",rel:"noreferrer"},l.title)),
+   el("div",{class:"dim small"},[l.source_name,where,l.model_name].filter(Boolean).join(" · ")),
+   el("div",{},l.reason),
+   hot?el("p",{style:"margin:8px 0"},go):null,
+   hot?el("div",{},el("b",{},`${usd(Math.round((l.buy||l.at_max).low_profit))} profit even if the buyer lowballs`),`, about ${usd(Math.round((l.buy||l.at_max).profit))} on a typical sale.`):null,
+   l.signal==="WAIT"?el("div",{},"Bid at ",el("b",{},clock(l.bid_at))):null,
+   el("div",{},l.price==null?"No price yet":`Current bid ${usd(l.price)}`,l.bids!=null?`, ${l.bids} bid${l.bids===1?"":"s"}`:"",el("span",{class:"dim small","data-age":l.price_at},"")),
+   l.left>0?el("div",{},"Closes in ",el("b",{"data-end":l.ends_at},""),el("span",{class:"dim small"}," "+clock(l.ends_at))):null,
+   l.warn.map(w=>el("div",{class:"warn"},w))),
+  el("div",{class:"math"},l.math?mathTable(l):el("span",{class:"dim small"},"The math shows once the model is picked.")),
+  el("div",{class:"ctl"},buttons,num("Live price $",l.mine.live_bid,v=>set({live_bid:v})),pick,l.math?num("Asking $",l.math.ask,v=>set({ask:v}),70):null,num("Chairs",l.math?.qty??l.mine.qty,v=>set({qty:v}),60),num("Premium %",l.math?.premium_pct,v=>set({premium_pct:v}),64),num("Miles",l.math?.miles,v=>set({miles:v}),64)))}
+
+function sellCard(l){const s=l.sale,set=o=>act("/api/sale",{id:l.id,...o}),mine=l.mine.sale||{};
+ const cond=el("textarea",{rows:2,value:mine.condition||"",placeholder:"Example: light scuffs on the left arm, seat fabric clean",onchange:()=>set({condition:cond.value})});
+ const price=el("input",{type:"number",min:0,value:""}),fee=el("input",{type:"number",min:0,value:"0"}),paid=el("input",{type:"checkbox"});
+ const copy=(t,b)=>navigator.clipboard.writeText(t).then(()=>{b.textContent="Copied"});
+ return el("article",{class:"lot sell"},
+  el("div",{},el("div",{class:"sig "+s.stage.replace(" ","")},s.stage+(s.qty>1?` (${s.sold} of ${s.qty} sold)`:"")),el("h2",{},l.title),
+   s.stale?el("p",{class:"warn"},`Up for ${s.days} days. Drop the asking price to ${usd(s.new_ask)} and refresh the photos.`):s.days!=null&&s.stage==="LISTED"?el("p",{class:"dim small"},`Up for ${s.days} day${s.days===1?"":"s"}. A price cut is suggested after 7 days at one price.`):null,
+   s.problems.map(p=>el("div",{class:"warn"},p)),
+   el("b",{},"Before you post"),
+   s.checks.map(c=>c.key==="condition"?el("label",{class:"check"},(c.ok?"✓ ":"")+c.text,cond):el("label",{class:"check"},el("input",{type:"checkbox",checked:c.ok,onchange:e=>set({[c.key]:e.target.checked})})," "+c.text)),
+   el("b",{},"Listing"),el("pre",{},s.title+"\n\n"+s.text),
+   el("div",{class:"bar"},el("button",{onclick:e=>copy(s.title,e.target)},"Copy title"),el("button",{onclick:e=>copy(s.text,e.target)},"Copy description"),
+    el("a",{class:"btn",href:"https://www.facebook.com/marketplace/create/item",target:"_blank",rel:"noreferrer"},"Open Marketplace"),el("a",{class:"btn",href:"https://offerup.com/",target:"_blank",rel:"noreferrer"},"Open OfferUp"),
+    s.stage==="TO LIST"?el("button",{class:"main",disabled:!s.ready,onclick:()=>set({posted:true})},"I posted it"):null)),
+  el("div",{class:"math"},el("table",{},el("tbody",{},
+    [["Ask",usd(s.ask)],["Take it",usd(s.accept)+" or more"],["Counter anything under",usd(s.accept)],["Walk away under",usd(s.never_below)],["Your cost, all in",usd(s.cost)],["Money in so far",usd(s.income)]].map(([a,b])=>el("tr",{},el("td",{},a),el("td",{},b))),
+    el("tr",{class:"sum"},el("td",{},"Actual profit"),el("td",{},s.sold?usd(s.profit):"none yet")))),
+   el("p",{},num("Asking price $",mine.price??s.ask,v=>set({price:v}))," ",num("Paid at auction $",l.mine.paid,v=>act("/api/lot",{id:l.id,paid:v}))),
+   s.stage==="LISTED"?el("div",{},el("b",{},"Record a sale"),el("label",{class:"check"},"Sold for $ ",price),el("label",{class:"check"},"Selling fee $ ",fee),el("label",{class:"check"},paid," Cash in hand, or the money shows in my own account"),el("button",{class:"main",onclick:()=>set({sold:true,sold_price:price.value,fee:fee.value,paid_in_full:paid.checked})},"Save sale")):null,
+   s.sold?el("p",{},el("button",{onclick:()=>set({undo_sale:true})},"Undo last sale")):null))}
+
+const GUIDE=[["Facebook Marketplace (list here first)","Use your real, everyday Facebook profile. Turn on two-factor login, add a clear profile photo and set your town. Post one chair at a time at first: brand-new profiles that post a lot can get blocked."],["OfferUp (second spot)","Sign up with your phone number, add a photo and finish their identity check if it's offered. Post the same chair and photos."],["Getting paid","Cash, or Zelle while the buyer is standing there. Open your own bank app to check it arrived: texts and emails about payments get faked. Never send a code or a refund for an “overpayment”."],["Tax","Keep every auction receipt. Reselling usually counts as business income, and your state may want a seller's permit. That permit can also let you skip sales tax at auctions, so check your state's site."]];
+
+function draw(){const list=$("list"),won=S.lots.filter(l=>l.sale),buy=S.lots.filter(l=>!l.sale),of=(...k)=>buy.filter(l=>k.includes(l.signal));
+ const tabs=[["buy","Buy",of("BID","BUY","WAIT","PLACED")],["look","Look first",of("LOOK")],["skip","Skipped",of("SKIP","CLOSED")],["sell","Sell",won]];
+ $("tabs").replaceChildren(...tabs.map(([k,n,a])=>el("button",{"aria-pressed":String(tab===k),onclick:()=>{tab=k;shown="";draw()}},`${n} (${a.length})`)));
+ const rows=tabs.find(t=>t[0]===tab)[2];
+ const none={buy:"No profitable lots right now. The next scan runs by itself, or press Scan now.",look:"Nothing to look at.",skip:"Nothing skipped.",sell:"Chairs you win show up here with a listing ready to paste."}[tab];
+ list.replaceChildren(...(rows.length?rows.map(tab==="sell"?sellCard:buyCard):[el("p",{class:"dim"},none)]),
+  ...(tab==="sell"?[el("h2",{},"Setting up your selling accounts"),...GUIDE.map(([a,b])=>el("p",{},el("b",{},a+". "),b))]:[]));
+ tick()}
+
+function tick(){if(!S)return;const t=now();
+ document.querySelectorAll("[data-end]").forEach(e=>e.textContent=span(+e.dataset.end-t));
+ document.querySelectorAll("[data-age]").forEach(e=>e.textContent=` checked ${span(t-+e.dataset.age)} ago`);
+ $("status").textContent=S.scanning?"Scanning all sites…":`${usd(S.spent)} of ${usd(S.settings.spend_cap)} in use · ${S.last_scan>0?"scanned "+span(t-S.last_scan)+" ago":"not scanned yet"} · ${S.calls_left} lookups left this month`+(S.settings.zip?"":" · searching all of the US until you add your ZIP")}
+
+async function load(force){let s;try{s=await(await fetch("/api/state")).json()}catch{$("error").textContent="The app has stopped. Start it again, then reload this page.";$("error").hidden=false;return}
+ S=s;offset=s.now-Date.now()/1000;notify();$("scan").disabled=s.scanning;
+ if(s.error||force){$("error").textContent=s.error;$("error").hidden=!s.error}
+ // redraw only when something changed, and never under your cursor
+ const sig=JSON.stringify([s.settings,s.spent,s.lots.map(l=>({...l,left:l.left>0}))]);
+ const typing=$("list").contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+ if(force||(sig!==shown&&!typing)){shown=sig;draw()}}
+
+$("scan").onclick=()=>act("/api/scan",{});
+$("alerts").onclick=async()=>{alertsOn=(await Notification.requestPermission())==="granted";$("alerts").textContent=alertsOn?"Alerts on":"Alerts blocked by browser";if(alertsOn)beep()};
+$("openSet").onclick=()=>{$("setErr").textContent="";$("fields").replaceChildren(...FIELDS.map(([k,n,t])=>el("div",{class:"row"},el("label",{for:"f_"+k},n),el("input",{id:"f_"+k,type:t||"number",step:"any",min:0,size:12,autocomplete:"off",value:k==="api_key"?"":S.settings[k],placeholder:k==="api_key"&&S.settings.has_key?"saved":""}))));$("settings").showModal()};
+$("saveSet").onclick=e=>{e.preventDefault();post("/api/settings",Object.fromEntries(FIELDS.map(([k])=>[k,$("f_"+k).value]))).then(()=>$("settings").close()).catch(x=>$("setErr").textContent=x.message)};
+$("openAdd").onclick=()=>{$("addErr").textContent="";$("add").showModal()};
+$("saveAdd").onclick=e=>{e.preventDefault();const end=new Date($("aEnd").value).getTime()/1000;if(!end){$("addErr").textContent="Add the closing time";return}post("/api/add",{title:$("aTitle").value,url:$("aUrl").value,ends_at:end,bid:$("aBid").value,premium_pct:$("aPrem").value,zip:$("aZip").value}).then(()=>$("add").close()).catch(x=>$("addErr").textContent=x.message)};
+load();setInterval(load,2000);setInterval(tick,1000);
+</script>
+</body>
+</html>

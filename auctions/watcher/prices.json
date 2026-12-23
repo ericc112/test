@@ -1,0 +1,18 @@
+{
+  "note": "ask = median local asking price for a used one (OfferUp, checked Dec 23 2026). Asking prices, not confirmed sales. Edit these as you learn what yours really sell for. First match wins.",
+  "models": [
+    {"key": "leap_v2", "name": "Steelcase Leap V2", "match": "leap[\\s-]*v?\\s*2", "ask": 239, "basis": "29 Dallas listings"},
+    {"key": "mirra_2", "name": "Herman Miller Mirra 2", "match": "mirr?a\\s*2", "ask": 325, "basis": "5 Los Angeles listings"},
+    {"key": "mirra", "name": "Herman Miller Mirra (1st gen)", "match": "mirra\\b", "ask": 200, "basis": "16 Los Angeles listings"},
+    {"key": "aeron", "name": "Herman Miller Aeron (classic)", "match": "aeron", "ask": 350, "basis": "30 Dallas listings"},
+    {"key": "embody", "name": "Herman Miller Embody", "match": "embody", "ask": 722, "basis": "6 Dallas listings"},
+    {"key": "gesture", "name": "Steelcase Gesture", "match": "steelcase.*gesture|gesture.*steelcase", "ask": 450, "basis": "10 Dallas listings"},
+    {"key": "amia", "name": "Steelcase Amia", "match": "\\bamia\\b", "ask": 195, "basis": "15 Dallas listings"},
+    {"key": "think", "name": "Steelcase Think", "match": "steelcase.*think\\b|think.*steelcase|\\bthink chairs?\\b", "ask": 110, "basis": "8 Dallas listings"},
+    {"key": "leap_v1", "name": "Steelcase Leap V1", "match": "leap[\\s-]*v?\\s*1\\b", "ask": 80, "basis": "1 Chicago listing"}
+  ],
+  "chair": "chair|seating|\\bstools?\\b|aeron|mirra|embody|\\bleap\\b|\\bamia\\b",
+  "brand": "herman\\s*miller|steelcase|humanscale|haworth|hayworth|knoll",
+  "exclude": "wheel\\s*chair|lounge|\\bside\\b|guest|\\bstack|\\bstools?\\b|cushion|pillow|cover|patio|patent|dining|folding|school|eames|\\bparts?\\b|pads?\\b|barber|salon|\\boak\\b|reception|study|massage|\\btable\\b|lift chair|rocking|high chair|armrest|caster|sled|accent|\\brails?\\b|desk w",
+  "queries": ["herman miller", "steelcase", "office chairs", "task chair", "ergonomic chair"]
+}
