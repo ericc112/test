@@ -23,7 +23,12 @@ Keep a listing only if all of these hold:
 Use the other calls, 4 at most, on the best listings (`listings/item` or `marketplace-listings/listing`). Check the description, the seller's ratings, the total with shipping, and for OfferUp that `post_date` is within the last 26 hours. Don't alert on an OfferUp listing whose date you didn't check.
 
 ## 3. Drop likely scams
-Drop a listing if the seller has no ratings, or if several sellers list the same item the same day at the same price (on Dec 23, 2026 a group of 3DS XLs all sat at $47.50). Drop anything that asks to pay or talk outside the app.
+Drop a listing if any of these is true:
+- the seller has no ratings, or joined within the last 30 days
+- the description asks you to text, call, pay or talk outside the app, or says the item is free to the first person who gets in touch
+- one seller has several copies of the same console, or several sellers have it at the same price
+
+On Dec 23, 2026 all four 3DS XL listings opened under the limit were this scam: new accounts, no sales, "text me at this number". Open only one listing per seller. If everything under the limit was a scam, that counts as no deals.
 
 ## 4. Report
 Start with the count, for example `2 deals today`. For each: item, price, the most to pay in total, expected profit on a typical sale (`typical × 0.9 − 6 − total cost`), where it is, when it closes if it's an auction, any doubt, the sell plan from the limits, and the link. Best profit first, 5 at most. Don't count loaded games or mods as extra value.
