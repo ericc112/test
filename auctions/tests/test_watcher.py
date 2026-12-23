@@ -6,7 +6,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from watcher import feed, pricing, scan
+from watcher import deals, feed, pricing, scan
 from watcher.app import Watcher, make_server, refresh_every
 
 NOW = 1_800_000_000.0
@@ -273,6 +273,36 @@ class TestScan(unittest.TestCase):
         text = scan.line(*scan.pick([self.lot()], s, 9 * 86400 + 3600)[0])
         self.assertIn("MAX BID $88", text)
         self.assertIn("if the buyer lowballs", text)
+
+
+class TestDeals(unittest.TestCase):
+    def lot(self, title, bid=5.0, **kw):
+        return {"id": title, "title": title, "source": "property_room", "bid": bid, "ends_at": 3600, "url": "", "image": "", **kw}
+
+    def kinds(self, *lots):
+        return [(k, i and i["name"]) for k, _, i in deals.pick(lots, 0)]
+
+    def test_named_models(self):
+        for title, name in [("Canon PowerShot SD1000 Digital ELPH Camera", "Canon SD1000"), ("Canon SD 1200 IS Camera With Charger", "Canon SD1200"),
+                            ("Sony PlayStation Portable PSP 3000 Console", "Sony PSP 3000"), ("Nintendo 3DS XL Console", "Nintendo 3DS XL")]:
+            self.assertEqual(deals.find(title)["name"], name)
+
+    def test_accessories_and_junk_are_ignored(self):
+        for title in ("Battery and charger for Canon SD1000", "Canon SD1000 Camera untested", "LCD replacement for Sony PSP 3000",
+                      "Nintendo 3DS XL Red (No Console)", "Nintendo 3DS XL back plate", "Canon PowerShot S2 IS"):
+            self.assertIsNone(deals.find(title), title)
+
+    def test_only_cheap_shipped_lots_closing_soon(self):
+        good = "Sony PSP 3000 Console"
+        self.assertEqual(self.kinds(self.lot(good)), [("DEAL", "Sony PSP 3000")])
+        self.assertEqual(self.kinds(self.lot(good, bid=46.0)), [])
+        self.assertEqual(self.kinds(self.lot(good, ends_at=30 * 3600)), [])
+        self.assertEqual(self.kinds(self.lot(good, source="govdeals")), [])
+        self.assertEqual(self.kinds(self.lot("Canon Powershot Digital Camera")), [("LOOK", None)])
+
+    def test_limits_keep_the_profit_floor(self):
+        for i in deals.ITEMS:
+            self.assertGreater(i["typical"] * 0.9 - 6 - i["pay"], 40, i["name"])
 
 if __name__ == "__main__":
     unittest.main()
