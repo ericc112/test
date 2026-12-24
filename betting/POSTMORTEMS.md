@@ -2,6 +2,163 @@
 
 Every graded loss is examined here, including passes and Low-confidence legs. `python -m edge review` writes the diagnosis; `python -m edge tag ID "tag" --lesson "..."` confirms the cause. Tags: `variance`, `opportunity`, `correlated`, `role/lineup`, `model bias`, `market info`, `stale line`, `data error`, `format misread`.
 
+## 2026-12-23: 75 losses from 15 independent causes
+
+| # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| 6007 | Desmond Bane pra under 26.5 | 35.0 | 0.5531 (Medium) | pass | model 58%, market 52% | variance | variance | root leg of a 11-leg script loss: #6007, #6008, #6009, #6010, #6011, #6012, #6014, #6015, #6017, #6139, #6161; logged as a PASS: no money on it; reviewed for calibration |
+| 6008 | Brandon Miller pr under 23.5 | 38.0 | 0.5427 (Medium) | pass | model 57%, market 50% (against) | correlated | variance | same game script as #6007 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6009 | Desmond Bane pr under 22.5 | 31.0 | 0.5478 (Medium) | pass | model 56%, market 51% | correlated | correlated | same game script as #6007 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6010 | Coby White pr over 22.5 | 9.0 | 0.5438 (Medium) | pass | model 48% (against), market 50% | correlated | role/lineup | same game script as #6007 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6011 | Wendell Carter Jr. pr over 19.5 | 13.0 | 0.5506 (Medium) | pass | model 53%, market 50% (against) | correlated | variance | same game script as #6007 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6012 | Grayson Allen pr over 17.5 | 1.0 | 0.5614 (Medium) | pass | model 55%, market 51% | correlated | role/lineup | same game script as #6007 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6014 | Grant Williams pr under 9.5 | 21.0 | 0.5455 (Medium) | pass | model 50%, market 52% | correlated | variance | same game script as #6007 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6015 | Christian Anderson Jr. pr over 8.5 | 4.0 | 0.5679 (Low) | pass | model 61% | correlated | variance | same game script as #6007 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6017 | Wendell Carter Jr. reb over 7.5 | 3.0 | 0.5408 (Medium) | pass | model 55%, market 55% | correlated | correlated | same game script as #6007 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6018 | Nickeil Alexander-Walker pr over 26.5 | 21.0 | 0.5639 (Medium) | pass | model 51%, market 52% | variance | variance | root leg of a 3-leg script loss: #6018, #6020, #6021; logged as a PASS: no money on it; reviewed for calibration |
+| 6020 | Dyson Daniels pr over 19.5 | 8.0 | 0.5487 (Medium) | pass | model 51%, market 50% | correlated | variance | same game script as #6018 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6021 | Kingston Flemings pr over 16.5 | 13.0 | 0.5803 (Medium) | lean | model 59%, market 52% | correlated | role/lineup | same game script as #6018 (variance); own read: variance |
+| 6029 | James Harden pr under 23.5 | 28.0 | 0.554 (Medium) | pass | model 56%, market 52% | variance | variance | root leg of a 4-leg script loss: #6029, #6030, #6031, #6034; logged as a PASS: no money on it; reviewed for calibration |
+| 6030 | Jarrett Allen pra under 23.5 | 32.0 | 0.5435 (Medium) | pass | model 52%, market 52% | correlated | variance | same game script as #6029 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6031 | Kyshawn George pr under 22.5 | 28.0 | 0.5857 (Medium) | pass | model 60%, market 55% | correlated | role/lineup | same game script as #6029 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6034 | Sam Merrill pr over 12.5 | 9.0 | 0.6063 (Medium) | lean | model 58%, market 56% | correlated | variance | same game script as #6029 (variance); own read: variance |
+| 6037 | Day'Ron Sharpe pr over 16.5 | 14.0 | 0.5456 (Medium) | pass | model 48% (against), market 51% | variance | variance | root leg of a 3-leg script loss: #6037, #6040, #6043; logged as a PASS: no money on it; reviewed for calibration |
+| 6040 | Egor Dëmin pr under 12.5 | 13.0 | 0.5438 (Medium) | pass | model 57%, market 50% (against) | correlated | variance | same game script as #6037 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 6043 | Carter Bryant pts under 6.5 | 8.0 | 0.5413 (Medium) | pass | model 52%, market 54% | correlated | variance | same game script as #6037 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6046 | VJ Edgecombe pr over 20.5 | 8.0 | 0.5713 (Medium) | pass | model 52%, market 53% | variance | variance | root leg of a 4-leg script loss: #6046, #6047, #6049, #6163; logged as a PASS: no money on it; reviewed for calibration |
+| 6047 | Dominick Barlow pr over 11.5 | 5.0 | 0.5473 (Medium) | pass | model 52%, market 50% (against) | correlated | variance | same game script as #6046 (variance); own read: model bias; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+| 6049 | Anfernee Simons pts under 10.5 | 12.0 | 0.5681 (Medium) | pass | model 61%, market 55% | correlated | role/lineup | same game script as #6046 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6054 | Donovan Clingan pr over 20.5 | 15.0 | 0.5481 (Medium) | pass | model 52%, market 50% (against) | variance | variance | root leg of a 4-leg script loss: #6054, #6056, #6059, #6060; logged as a PASS: no money on it; reviewed for calibration |
+| 6056 | Toumani Camara pr under 18.5 | 32.0 | 0.555 (Medium) | pass | model 51%, market 53% | correlated | variance | same game script as #6054 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6059 | Baylor Scheierman pr over 10.5 | 10.0 | 0.5506 (Medium) | pass | model 55%, market 50% (against) | correlated | variance | same game script as #6054 (variance); own read: model bias; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+| 6060 | Sam Hauser pr over 8.5 | 2.0 | 0.5753 (Medium) | pass | model 59%, market 52% | correlated | variance | same game script as #6054 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6065 | Davion Mitchell pr over 15.5 | 14.0 | 0.5748 (Medium) | pass | model 52%, market 53% | variance | variance | root leg of a 7-leg script loss: #6065, #6067, #6069, #6070, #6072, #6075, #6134; logged as a PASS: no money on it; reviewed for calibration |
+| 6067 | Pelle Larsson pr over 14.5 | 11.0 | 0.5405 (Medium) | pass | model 48% (against), market 50% (against) | correlated | variance | same game script as #6065 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6069 | Bobby Portis Jr. pr over 12.5 | 6.0 | 0.5609 (Medium) | pass | model 52%, market 52% | correlated | variance | same game script as #6065 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6070 | Tre Jones pts under 12.5 | 15.0 | 0.5428 (Medium) | pass | model 57%, market 52% | correlated | variance | same game script as #6065 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6072 | Buddy Hield pr under 11.5 | 29.0 | 0.5433 (Medium) | pass | model 54%, market 51% | correlated | variance | same game script as #6065 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6075 | Davion Mitchell ast under 8.5 | 9.0 | 0.5503 (Medium) | pass | model 56%, market 54% | correlated | correlated | same game script as #6065 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 6078 | Josh Hart pra under 23.5 | 27.0 | 0.577 (Medium) | pass | model 60%, market 55% | variance | role/lineup | root leg of a 10-leg script loss: #6078, #6079, #6080, #6081, #6083, #6085, #6086, #6088, #6142, #6153; logged as a PASS: no money on it; reviewed for calibration |
+| 6079 | Mikal Bridges pra under 22.5 | 32.0 | 0.5433 (Medium) | pass | model 54%, market 52% | correlated | variance | same game script as #6078 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6080 | Ace Bailey pra under 20.5 | 26.0 | 0.5579 (Medium) | pass | model 57%, market 53% | correlated | variance | same game script as #6078 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6081 | Ace Bailey pr under 18.5 | 25.0 | 0.5677 (Medium) | pass | model 58%, market 53% | correlated | correlated | same game script as #6078 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6083 | Josh Hart pr under 17.5 | 18.0 | 0.5587 (Medium) | pass | model 56%, market 52% | correlated | correlated | same game script as #6078 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 6085 | Jaxson Hayes pra under 15.5 | 18.0 | 0.5596 (Medium) | pass | model 57%, market 53% | correlated | variance | same game script as #6078 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6086 | Brice Sensabaugh pr over 14.5 | 10.0 | 0.5507 (Medium) | pass | model 53%, market 50% (against) | correlated | variance | same game script as #6078 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6088 | Josh Hart ra under 12.5 | 16.0 | 0.5578 (Medium) | pass | model 63%, market 56% | correlated | correlated | same game script as #6078 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6091 | Cameron Boozer pr over 19.5 | 14.0 | 0.5457 (Medium) | pass | model 47% (against), market 51% | variance | variance | root leg of a 4-leg script loss: #6091, #6092, #6094, #6095; logged as a PASS: no money on it; reviewed for calibration |
+| 6092 | Jamal Shead pra under 17.5 | 20.0 | 0.5447 (Medium) | pass | model 58%, market 51% | correlated | variance | same game script as #6091 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6094 | Cameron Boozer ra under 10.0 | 11.0 | 0.566 (Medium) | pass | model 51%, market 60% | correlated | correlated | same game script as #6091 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6095 | Kris Murray pr over 9.5 | 7.0 | 0.547 (Medium) | pass | model 47% (against), market 51% | correlated | variance | same game script as #6091 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6096 | Jalen Green pr over 21.5 | 19.0 | 0.5575 (Medium) | pass | model 57%, market 50% (against) | model bias | variance | root leg of a 2-leg script loss: #6096, #6098; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+| 6098 | Saddiq Bey pr under 18.5 | 22.0 | 0.5517 (Medium) | pass | model 58%, market 51% | correlated | role/lineup | same game script as #6096 (model bias); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6104 | Rudy Gobert pra under 24.5 | 44.0 | 0.5501 (Medium) | pass | model 52%, market 53% | variance | variance | root leg of a 8-leg script loss: #6104, #6108, #6109, #6110, #6111, #6112, #6141, #6145; logged as a PASS: no money on it; reviewed for calibration |
+| 6108 | Rudy Gobert pr under 22.5 | 41.0 | 0.5691 (Medium) | pass | model 55%, market 54% | correlated | correlated | same game script as #6104 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6109 | Jonathan Kuminga pr under 21.5 | 31.0 | 0.5551 (Medium) | pass | model 59%, market 51% | correlated | variance | same game script as #6104 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6110 | Kyle Kuzma pts under 13.5 | 23.0 | 0.5567 (Medium) | pass | model 61%, market 53% | correlated | role/lineup | same game script as #6104 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6111 | AJ Green pra under 12.5 | 19.0 | 0.5622 (Medium) | pass | model 53%, market 54% | correlated | role/lineup | same game script as #6104 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6112 | AJ Green pr under 10.5 | 17.0 | 0.5621 (Medium) | pass | model 53%, market 53% | correlated | correlated | same game script as #6104 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6115 | Aaron Nesmith pra under 21.5 | 29.0 | 0.5452 (Medium) | pass | model 65%, market 55% | variance | variance | root leg of a 7-leg script loss: #6115, #6118, #6119, #6120, #6121, #6122, #6151; logged as a PASS: no money on it; reviewed for calibration |
+| 6118 | Obi Toppin pr under 15.5 | 30.0 | 0.542 (Medium) | pass | model 56%, market 50% (against) | correlated | variance | same game script as #6115 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6119 | Aaron Nesmith pts under 14.5 | 24.0 | 0.5726 (Medium) | pass | model 62%, market 55% | correlated | correlated | same game script as #6115 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6120 | Jordan Goodwin pr over 13.5 | 9.0 | 0.5477 (Medium) | pass | model 54%, market 49% (against) | correlated | variance | same game script as #6115 (variance); own read: model bias; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+| 6121 | Jordan Goodwin reb over 4.5 | 3.0 | 0.5507 (Medium) | pass | model 51%, market 57% | correlated | correlated | same game script as #6115 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6122 | Andrew Nembhard reb under 3.0 | 5.0 | 0.5418 (Medium) | pass | model 70%, market 55% | correlated | variance | same game script as #6115 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6123 | Cooper Flagg pr under 36.5 | 46.0 | 0.5495 (Medium) | pass | model 54%, market 52% | variance | variance | root leg of a 4-leg script loss: #6123, #6124, #6138, #6160; logged as a PASS: no money on it; reviewed for calibration |
+| 6124 | Morez Johnson Jr. pra under 20.5 | 21.0 | 0.5452 (Medium) | pass | model 51%, market 53% | correlated | role/lineup | same game script as #6123 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 6129 | DeMar DeRozan pr over 8.5 | 1.0 | 0.5791 (Low) | pass | model 67% | variance | variance | logged as a PASS: no money on it; reviewed for calibration |
+| 6130 | Brandin Podziemski pr under 20.5 | 29.0 | 0.5479 (Medium) | pass | model 54%, market 51% | variance | variance | root leg of a 3-leg script loss: #6130, #6131, #6132; logged as a PASS: no money on it; reviewed for calibration |
+| 6131 | Gui Santos pr over 13.5 | 3.0 | 0.578 (Medium) | pass | model 51%, market 54% | correlated | variance | same game script as #6130 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6132 | Kobe Sanders pr under 11.5 | 20.0 | 0.5447 (Medium) | pass | model 52%, market 52% | correlated | variance | same game script as #6130 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6134 | Nic Claxton reb under 6.5 | 9.0 | 0.4709 (Low) | pass | model 64%, market 48% (against) | correlated | variance | same game script as #6065 (variance); own read: model bias; we priced this side at 47%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+| 6138 | Morez Johnson Jr. pa under 13.5 | 16.0 | 0.4665 (Low) | pass | model 47% (against), market 52% | correlated | correlated | same game script as #6123 (variance); own read: variance; we priced this side at 47%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration |
+| 6139 | Ryan Kalkbrenner ra under 8.5 | 15.0 | 0.48 (Low) | pass | model 51%, market 49% (against) | correlated | variance | same game script as #6007 (variance); own read: model bias; we priced this side at 48%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+| 6141 | LaMelo Ball ra under 12.5 | 13.0 | 0.5037 (Low) | pass | model 61%, market 50% | correlated | variance | same game script as #6104 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 6142 | Jusuf Nurkić ra over 13.5 | 8.0 | 0.4802 (Low) | pass | model 48% (against), market 52% | correlated | variance | same game script as #6078 (variance); own read: variance; we priced this side at 48%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration |
+| 6145 | Ryan Rollins pra under 27.5 | 30.0 | 0.5225 (Low) | pass | model 64%, market 52% | correlated | role/lineup | same game script as #6104 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6151 | Kelly Oubre Jr. ra under 5.5 | 7.0 | 0.5335 (Low) | pass | model 67%, market 53% | correlated | variance | same game script as #6115 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6153 | Lauri Markkanen pra under 27.5 | 36.0 | 0.5213 (Low) | pass | model 63%, market 52% | correlated | role/lineup | same game script as #6078 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6160 | De'Andre Hunter ast over 1.5 | 1.0 | 0.5027 (Low) | pass | model 65% | correlated | variance | same game script as #6123 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 6161 | Tristan da Silva pa over 14.5 | 13.0 | 0.5023 (Low) | pass | model 57%, market 52% | correlated | variance | same game script as #6007 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6163 | Anfernee Simons pra under 13.5 | 16.0 | 0.5 (Low) | pass | model 59%, market 50% (against) | correlated | correlated | same game script as #6046 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+
+Lessons:
+- #6007: Bane 35 pra in 39 min vs 33.3 projected; scaled 29.9 still over 26.5: rate, in a 15-point loss; no change.
+- #6008: Miller 38 pts+reb (35 pts) in 39 min vs 30.7; his minutes rose after Coby White and Grayson Allen left injured, but scaled 29.9 is still far over 23.5: rate; no change.
+- #6009: Same box as #6007 (Bane 31 pts+reb in 39 min).
+- #6010: Coby White left with a left groin injury and did not return (ESPN): 13 min vs 30.2 projected, 9 pts+reb.
+- #6011: Carter Jr. 13 pts+reb in 35 min vs 31.0 (5 fouls); more minutes, lower rate; no change.
+- #6012: Grayson Allen left with a right knee injury and did not return (ESPN): 8 min vs 34.3 projected, 1 pts+reb.
+- #6014: Grant Williams 21 pts+reb in 26 min vs 20.7; scaled 16.7 still over 9.5: rate (3-4 from three); no change.
+- #6015: Christian Anderson Jr. 4 pts+reb in 23 min vs 20.5 (6 assists); no change.
+- #6017: Same box as #6011 (Carter Jr. 3 rebounds in 35 min).
+- #6018: Alexander-Walker 21 pts+reb in 32 min vs 33.7 in a 27-point Atlanta win; no change.
+- #6020: Daniels 8 pts+reb in 31 min vs 33.2; no change.
+- #6021: Flemings 26 min vs 35.4 projected in a 27-point Atlanta win: blowout minutes; scaled to projected minutes 17.7 would have cleared 16.5.
+- #6029: Harden 28 pts+reb in 36 min vs 32.6; scaled 25.4 still over 23.5; no change.
+- #6030: Jarrett Allen 32 pra in 26 min vs 27.5; rate; no change.
+- #6031: Anthony Davis (34 projected min, day-to-day at pricing) was downgraded shortly before tip-off and ruled out with back soreness (ESPN); George took the load: 28 pts+reb (26 pts) in 35 min vs 31.6.
+- #6034: Merrill 9 pts+reb in 30 min vs 27.7 (2-6 from three); minutes on projection; L45 leg; no change.
+- #6037: Sharpe 14 pts+reb in 24 min, on projection; no change.
+- #6040: Demin 13 pts+reb in 21 min, on projection (3-13 from three); lost by half a point; no change.
+- #6043: Carter Bryant 8 pts in 17 min vs 24.5 (fouled out); fewer minutes, still over 6.5; no change.
+- #6046: Edgecombe 8 pts+reb in 29 min vs 35.6 in a 27-point Philadelphia loss; scaled 9.8 still far under 20.5: rate; no change.
+- #6047: Barlow 5 pts+reb in 13 min vs 18.0 in a 27-point loss; scaled 6.9 still under 11.5; no change.
+- #6049: Simons 26 min vs 20.0 projected in a 27-point Philadelphia loss: garbage-time minutes; scaled to projected minutes 9.2 would have stayed under 10.5.
+- #6054: Clingan 15 pts+reb in 31 min vs 27.5 (5 fouls); rate; no change.
+- #6056: Camara 32 pts+reb (6-11 from three) in 41 min vs 34.7; scaled 27.1 still over 18.5: rate; no change.
+- #6059: Scheierman 10 pts+reb in 28 min vs 19.7 (Garza and Harper Jr. did not play); more minutes, lower rate; no change.
+- #6060: Hauser 2 pts+reb in 16 min vs 19.6 (0-2 from three); scaled 2.5; no change.
+- #6065: Davion Mitchell 14 pts+reb in 32 min, on projection, in a 33-point Miami loss; no change.
+- #6067: Larsson 11 pts+reb in 24 min vs 26.8 in a 33-point loss; no change.
+- #6069: Portis 6 pts+reb in 16 min, on projection; no change.
+- #6070: Tre Jones 15 pts in 22 min vs 19.7 (Patrick Williams and Essengue ruled out); scaled 13.4 still over 12.5; no change.
+- #6072: Hield 29 pts+reb (7-11 from three) in 20 min vs 16.3; scaled 23.6: rate; no change.
+- #6075: Same box as #6065 (Mitchell 9 assists in 32 min).
+- #6078: Hart 41 min vs 31.9 projected (last five 27-35); scaled to projected minutes 21.0 would have stayed under 23.5; New York lost by 13.
+- #6079: Bridges 32 pra in 40 min vs 35.0 (7-14 from three); scaled 28.0 still over 22.5; no change.
+- #6080: Ace Bailey 26 pra in 31 min vs 28.7; scaled 24.1 still over 20.5; no change.
+- #6081: Same box as #6080 (Bailey 25 pts+reb).
+- #6083: Same box as #6078 (Hart 41 min).
+- #6085: Hayes 18 pra in 20 min vs 21.6; rate; no change.
+- #6086: Sensabaugh 10 pts+reb in 24 min vs 21.7; no change.
+- #6088: Same box as #6078 (Hart 41 min).
+- #6091: Boozer 14 pts+reb in 21 min vs 22.8 in a 37-point Memphis win; no change.
+- #6092: Shead 20 pra in 23 min vs 24.3 (Poeltl and Battle out); rate; no change.
+- #6094: Same box as #6091 (Boozer 11 reb+ast).
+- #6095: Kris Murray 7 pts+reb in 22 min vs 24.2; no change.
+- #6096: Jalen Green 19 pts+reb in 35 min vs 32.7; the under on the same line (#6148, history list) won. The two sides were priced 55.8% and 51.7%, more than 100% between them; the under was the L45 leg; no change.
+- #6098: Bey 31 min vs 25.2 projected; scaled to projected minutes 17.9 would have stayed under 18.5.
+- #6104: Gobert 44 pra (18 reb) in 40 min vs 30.5; scaled 33.5 still far over 24.5: minutes and rate; no change.
+- #6108: Same box as #6104 (Gobert 41 pts+reb).
+- #6109: Kuminga 31 pts+reb in 37 min vs 29.9; scaled 25.1 still over 21.5; no change.
+- #6110: Nate Ament (22 projected min, day-to-day at pricing) was ruled out and Gary Trent Jr. (16) did not play; Kuzma played 31 min vs 24.2 and scored 23.
+- #6111: With Ament ruled out and Trent Jr. not playing, AJ Green played 32 min vs 22.3 projected: 19 pra.
+- #6112: Same box as #6111 (AJ Green 17 pts+reb in 32 min).
+- #6115: Nesmith 29 pra in 26 min vs 27.1; rate; no change.
+- #6118: Toppin 30 pts+reb (5-9 from three) in 23 min vs 18.5; scaled 24.1 still over 15.5; no change.
+- #6119: Same box as #6115 (Nesmith 24 pts).
+- #6120: Goodwin 9 pts+reb in 24 min, on projection, in a 29-point Phoenix loss; no change.
+- #6121: Same box as #6120 (Goodwin 3 rebounds).
+- #6122: Nembhard 5 rebounds in 27 min vs 30.6; no change.
+- #6123: Flagg 46 pts+reb (39 pts) in 38 min vs 36.4; rate; no change.
+- #6124: Naji Marshall (22 projected min) was ruled out after pricing; Morez Johnson Jr. played 33 min vs 26.3, and scaled to projected minutes 16.7 would have stayed under 20.5.
+- #6129: DeRozan 1 pts+reb in 6 min vs 18.0 in a 22-point Denver win (13 and 17 min in his two before); no injury reported; scaled 3.0 still under 8.5; no change.
+- #6130: Podziemski 29 pts+reb in 37 min vs 32.3; scaled 25.3 still over 20.5; no change.
+- #6131: Santos 3 pts+reb in 23 min vs 24.4; no change.
+- #6132: Kobe Sanders 20 pts+reb in 26 min vs 24.0; rate; no change.
+- #6134: Claxton 9 rebounds in 20 min vs 22.7; priced 47% (the model leaned to the over); no change.
+- #6138: Same box as #6124 (Marshall out; Morez Johnson Jr. 33 min vs 26.3).
+- #6139: Kalkbrenner 15 reb+ast in 31 min vs 22.2 after Coby White and Grayson Allen left injured; scaled 10.7 still over 8.5 (withdrawn: More-only line); no change.
+- #6141: LaMelo Ball 13 reb+ast in 31 min, on projection; lost by half a point; no change.
+- #6142: Nurkic 8 reb+ast in 17 min vs 21.8; scaled 10.3 still under 13.5; no change.
+- #6145: With Ament ruled out and Trent Jr. not playing, Rollins played 37 min vs 27.3; scaled to projected minutes 22.1 would have stayed under 27.5 (withdrawn: line moved).
+- #6151: Oubre 7 reb+ast in 26 min vs 24.2 (it carried the L28 hand note, last five 28.0); scaled 6.5 still over 5.5; no change.
+- #6153: Markkanen 40 min vs 28.4 projected; scaled to projected minutes 25.6 would have stayed under 27.5 (withdrawn: line moved).
+- #6160: Hunter 1 assist in 25 min vs 32.1 (5 fouls); scaled 1.3 still under 1.5; no change.
+- #6161: da Silva 13 pts+ast in 39 min vs 33.1; more minutes, lower rate, in a 15-point Orlando loss; no change.
+- #6163: Same box as #6049: Simons 26 min vs 20.0 in a 27-point loss; 16 pra.
+
 ## 2026-12-22: 28 losses from 13 independent causes
 
 | # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |
