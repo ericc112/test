@@ -810,3 +810,8 @@
 {"at": "2026-12-23T20:45Z", "kind": "outcome_bias", "key": "nhl:nhl_blocks:under", "before": -0.178, "after": -0.157, "window": ["2026-10-12", "2026-12-22"], "n": 4702}
 {"at": "2026-12-23T20:45Z", "kind": "outcome_bias", "key": "nhl:nhl_hits:over", "before": -0.014, "after": 0.019, "window": ["2026-10-12", "2026-12-22"], "n": 4702}
 {"at": "2026-12-23T20:45Z", "kind": "outcome_bias", "key": "nhl:nhl_assists:under", "before": -0.194, "after": -0.224, "window": ["2026-10-12", "2026-12-22"], "n": 4702}
+{"at": "2026-12-26T20:46Z", "kind": "outcome_bias", "key": "nba:pr:under", "before": 0.117, "after": 0.087, "window": ["2026-10-12", "2026-12-25"], "n": 4732}
+{"at": "2026-12-26T20:46Z", "kind": "outcome_bias", "key": "nba:pr:over", "before": 0.181, "after": 0.161, "window": ["2026-10-12", "2026-12-25"], "n": 4732}
+{"at": "2026-12-26T20:46Z", "kind": "outcome_bias", "key": "nba:reb:under", "before": -0.171, "after": -0.189, "window": ["2026-10-12", "2026-12-25"], "n": 4732}
+{"at": "2026-12-26T20:46Z", "kind": "outcome_bias", "key": "nba:tpm:over", "before": 0.016, "after": 0.034, "window": ["2026-10-12", "2026-12-25"], "n": 4732}
+{"at": "2026-12-26T20:46Z", "kind": "outcome_bias", "key": "nba:ra:over", "before": -0.138, "after": -0.115, "window": ["2026-10-12", "2026-12-25"], "n": 4732}

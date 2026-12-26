@@ -2,6 +2,53 @@
 
 Every graded loss is examined here, including passes and Low-confidence legs. `python -m edge review` writes the diagnosis; `python -m edge tag ID "tag" --lesson "..."` confirms the cause. Tags: `variance`, `opportunity`, `correlated`, `role/lineup`, `model bias`, `market info`, `stale line`, `data error`, `format misread`.
 
+## 2026-12-25: 20 losses from 3 independent causes
+
+| # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| 6203 | Walker Kessler pr over 24.5 | 22.0 | 0.5594 (Medium) | pass | model 57%, market 50% (against) | variance | variance | root leg of a 6-leg script loss: #6203, #6204, #6206, #6207, #6224, #6229; logged as a PASS: no money on it; reviewed for calibration |
+| 6204 | Jake LaRavia pr over 13.0 | 10.0 | 0.5853 (Medium) | pass | model 57%, market 53% | correlated | variance | same game script as #6203 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6206 | Ziaire Williams pr over 11.5 | 6.0 | 0.5546 (Medium) | pass | model 55%, market 50% (against) | correlated | variance | same game script as #6203 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6207 | Quentin Grimes ast under 4.0 | 5.0 | 0.599 (Medium) | lean | model 63%, market 58% | correlated | variance | same game script as #6203 (variance); own read: variance |
+| 6208 | Aday Mara pr under 21.5 | 23.0 | 0.5474 (Medium) | pass | model 55%, market 51% | variance | variance | root leg of a 6-leg script loss: #6208, #6209, #6210, #6225, #6230, #6231; logged as a PASS: no money on it; reviewed for calibration |
+| 6209 | Kenrich Williams pr over 13.5 | 8.0 | 0.5729 (Medium) | lean | model 55%, market 52% | correlated | variance | same game script as #6208 (variance); own read: variance |
+| 6210 | Shai Gilgeous-Alexander ra under 9.5 | 11.0 | 0.543 (Medium) | pass | model 60%, market 55% | correlated | role/lineup | same game script as #6208 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6213 | Nikola Jokić pr under 35.5 | 36.0 | 0.5503 (Medium) | pass | model 54%, market 52% | variance | variance | root leg of a 8-leg script loss: #6213, #6215, #6216, #6217, #6226, #6227, #6228, #6232; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 6215 | Cameron Johnson pra under 19.5 | 22.0 | 0.5405 (Medium) | pass | model 55%, market 51% | correlated | variance | same game script as #6213 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6216 | Derrick Jones Jr. pr under 16.5 | 18.0 | 0.5734 (Low) | pass | model 69%, market 57% | correlated | role/lineup | same game script as #6213 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6217 | Christian Braun pr under 15.5 | 16.0 | 0.5404 (Medium) | pass | model 54%, market 50% | correlated | variance | same game script as #6213 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration; closest possible loss (missed by the minimum) |
+| 6224 | Collin Sexton pra under 19.0 | 23.0 | 0.5282 (Low) | pass | model 61%, market 53% | correlated | variance | same game script as #6203 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6225 | Jaden McDaniels pr under 25.5 | 27.0 | 0.5337 (Low) | pass | model 45% (against), market 52% | correlated | variance | same game script as #6208 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6226 | Cameron Johnson pa under 15.5 | 17.0 | 0.4521 (Low) | pass | model 52%, market 49% (against) | correlated | correlated | same game script as #6213 (variance); own read: model bias; we priced this side at 45%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration; model was on our side, the market was against it, and the market was right |
+| 6227 | Nikola Jokić pra under 44.5 | 50.0 | 0.5366 (Low) | pass | model 53%, market 51% | correlated | correlated | same game script as #6213 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6228 | Yaxel Lendeborg ra under 11.5 | 15.0 | 0.4956 (Low) | pass | model 48% (against), market 52% | correlated | variance | same game script as #6213 (variance); own read: variance; we priced this side at 50%: losing was the more likely outcome; logged as a PASS: no money on it; reviewed for calibration |
+| 6229 | Matisse Thybulle pra under 10.5 | 15.0 | 0.524 (Low) | pass | model 51%, market 50% | correlated | variance | same game script as #6203 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6230 | Shai Gilgeous-Alexander pts under 32.0 | 38.0 | 0.5086 (Low) | pass | model 62%, market 51% | correlated | correlated | same game script as #6208 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6231 | Jaden McDaniels reb over 6.0 | 5.0 | 0.5028 (Low) | pass | model 61%, market 50% | correlated | variance | same game script as #6208 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+| 6232 | Nikola Jokić reb under 11.0 | 14.0 | 0.5004 (Low) | pass | model 65%, market 52% | correlated | correlated | same game script as #6213 (variance); own read: variance; logged as a PASS: no money on it; reviewed for calibration |
+
+Lessons:
+- #6203: Kessler 22 pts+reb (7 pts, 15 reb) in 28 min vs 31.7 projected, as the Lakers lost by 22; minutes 3.7 short (under the 5-minute bar) and scaled 24.9 is a coin-flip over 24.5: blowout script and a cold scoring night; no change.
+- #6204: LaRavia 10 pts+reb in 28 min vs 30.5 in the 22-point Lakers loss; scaled 10.9 still under 13: rate (1-5 from three); no change.
+- #6206: Ziaire Williams 6 pts+reb in 19 min vs 23.5 in the 22-point Lakers loss; scaled 7.4 still far under 11.5: rate; no change.
+- #6207: Grimes 5 assists in 32 min vs 29.5; scaled 4.6 still over 4: one extra assist in a blowout; no change.
+- #6208: Mara 23 pts+reb (13 pts, 10 reb) in 25 min vs 26.1; rate, minutes on projection; no change.
+- #6209: Kenrich Williams 8 pts+reb (2 pts, 0-3 from three) in 28 min vs 26.4; minutes above projection, scoring rate failed; no change.
+- #6210: SGA played 38 min vs 32.1 projected in a 7-point game; Oklahoma City was without five rotation players and Josh Dix (10 projected) did not play (coach's decision). Scaled 9.3 reb+ast flips the leg: the sim's minutes for SGA were low for a thin rotation (last five avg 34.8). Change: read a star's under against his last-five minutes when his team is missing several rotation players.
+- #6213: Jokic 36 pts+reb in 36 min vs 35.7: one point over on projected minutes; no change.
+- #6215: Cameron Johnson 22 pra in 32 min vs 28.8; scaled 19.8 is a coin-flip over 19.5 after Ryan Nembhard (20 projected) did not play (coach's decision) and Denver's minutes spread; rate plus a small minutes bump; no change.
+- #6216: Derrick Jones Jr. played 33 min vs 22.2 projected: Ryan Nembhard (20 projected min) did not play (coach's decision, not on the injury report) and his minutes went largely to Jones. Scaled 12.1 flips the leg. Change: none automatic (a coach's DNP was not knowable before tip); noted under L43's late-change record.
+- #6217: Braun 16 pts+reb in 30 min vs 29.2: half a point over on projected minutes; no change.
+- #6224: Sexton 23 pra in 20 min vs 18.0; scaled 20.7 still over 19: rate in a blowout loss; no change.
+- #6225: McDaniels 27 pts+reb (22 pts) in 36 min vs 38.6 projected; fewer minutes and still over: scoring rate. DiVincenzo played 24 min though the pricer's feed had him Out; no change.
+- #6226: Same box as #6215 (Cameron Johnson 15 pts, 2 ast in 32 min).
+- #6227: Same box as #6213 (Jokic 22-14-14 in 36 min).
+- #6228: Withdrawn before tip on the Draymond Green feed error (Green played 20 min). Lendeborg 15 reb+ast (8 ast) in 36 min vs 31.3; scaled 13.0 still over 11.5: assist rate; no change.
+- #6229: Thybulle 15 pra (13 pts, 3-6 from three) in 27 min vs 21.9; scaled 12.2 still over 10.5: shooting rate in a 22-point loss; no change.
+- #6230: Same box as #6210 (SGA 38 pts in 38 min vs 32.1 projected).
+- #6231: McDaniels 5 rebounds in 36 min vs 38.6; scaled 5.4 still under 6. Same box as #6225 but the opposite failure (points high, rebounds low), so its own read: rebound rate, with DiVincenzo (24 min, priced Out) taking some minutes; no change.
+- #6232: Same box as #6213 (Jokic 14 rebounds in 36 min).
+
 ## 2026-12-23: 75 losses from 15 independent causes
 
 | # | Leg | Result | Our p | Action | Sources | Auto tag | Confirmed | Evidence |
