@@ -303,3 +303,6 @@ Two losses in a segment with the same tag (other than `variance` or `correlated`
 
 ### Auto-learned 2026-12-22
 - 2 losses in nhl:nhl_toi:over share the cause 'model bias': write a checklist rule for it in the table above.
+
+### Auto-learned 2026-12-27
+- Segment nhl:nhl_points:over: Medium cap lifted, results back in line.
