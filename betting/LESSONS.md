@@ -306,3 +306,6 @@ Two losses in a segment with the same tag (other than `variance` or `correlated`
 
 ### Auto-learned 2026-12-27
 - Segment nhl:nhl_points:over: Medium cap lifted, results back in line.
+
+### Auto-learned 2026-12-28
+- Segment nhl:nhl_points:over capped at Medium (no High legs) until results recover: 23 losses tagged 'model bias'; hit 57% vs 57% predicted over 138.
