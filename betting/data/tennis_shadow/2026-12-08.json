@@ -1,0 +1,642 @@
+{
+"ATP-2026-12-08-aboian-f7ddc-dellien-e101c": {
+"tour": "ATP",
+"a": "Valerio Aboian",
+"b": "Murkel Dellien",
+"a_te": "Aboian V.",
+"b_te": "Dellien M.",
+"slugs": [
+"aboian-f7ddc",
+"dellien-e101c"
+],
+"start": "2026-12-08T15:00:00+01:00",
+"p_ratings": 0.4826,
+"p_market": 0.6081,
+"p_shadow": 0.5936,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-dickerson-b5345-agamenone": {
+"tour": "ATP",
+"a": "Ryan Dickerson",
+"b": "Franco Agamenone",
+"a_te": "Dickerson R.",
+"b_te": "Agamenone F.",
+"slugs": [
+"dickerson-b5345",
+"agamenone"
+],
+"start": "2026-12-08T15:00:00+01:00",
+"p_ratings": 0.4369,
+"p_market": 0.194,
+"p_shadow": 0.4094,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-magadan-68c65-gomez-0d12e": {
+"tour": "ATP",
+"a": "Alan Magadan",
+"b": "Juan Sebastian Gomez",
+"a_te": "Magadan A.",
+"b_te": "Gomez J.",
+"slugs": [
+"magadan-68c65",
+"gomez-0d12e"
+],
+"start": "2026-12-08T22:30:00+01:00",
+"p_ratings": 0.6433,
+"p_market": 0.7434,
+"p_shadow": 0.727,
+"logged": "2026-12-08T21:02Z"
+},
+"ATP-2026-12-08-jarry-claverie": {
+"tour": "ATP",
+"a": "Nicolas Jarry",
+"b": "Lorenzo Claverie",
+"a_te": "Jarry N.",
+"b_te": "Claverie L.",
+"slugs": [
+"jarry",
+"claverie"
+],
+"start": "2026-12-08T23:00:00+01:00",
+"p_ratings": 0.7097,
+"p_market": 0.7743,
+"p_shadow": 0.7568,
+"logged": "2026-12-08T21:02Z"
+},
+"ATP-2026-12-08-balshaw-potenza": {
+"tour": "ATP",
+"a": "Felix Balshaw",
+"b": "Luca Potenza",
+"a_te": "Balshaw F.",
+"b_te": "Potenza L.",
+"slugs": [
+"balshaw",
+"potenza"
+],
+"start": "2026-12-08T11:45:00+01:00",
+"p_ratings": 0.6245,
+"p_market": 0.6453,
+"p_shadow": 0.7189,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-hussey-d2863-bennani-6d932": {
+"tour": "ATP",
+"a": "Giles Hussey",
+"b": "Karim Bennani",
+"a_te": "Hussey G.",
+"b_te": "Bennani K.",
+"slugs": [
+"hussey-d2863",
+"bennani-6d932"
+],
+"start": "2026-12-08T13:15:00+01:00",
+"p_ratings": 0.5445,
+"p_market": 0.5933,
+"p_shadow": 0.5738,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-tabacco-3fc98-bertrand-5e35a": {
+"tour": "ATP",
+"a": "Giorgio Tabacco",
+"b": "Robin Bertrand",
+"a_te": "Tabacco G.",
+"b_te": "Bertrand R.",
+"slugs": [
+"tabacco-3fc98",
+"bertrand-5e35a"
+],
+"start": "2026-12-08T13:15:00+01:00",
+"p_ratings": 0.6561,
+"p_market": 0.5741,
+"p_shadow": 0.6694,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-jade-broska": {
+"tour": "ATP",
+"a": "Daniel Jade",
+"b": "Florian Broska",
+"a_te": "Jade D.",
+"b_te": "Broska F.",
+"slugs": [
+"jade",
+"broska"
+],
+"start": "2026-12-08T13:15:00+01:00",
+"p_ratings": 0.2792,
+"p_market": 0.6088,
+"p_shadow": 0.306,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-coulibaly-f4551-ajdukovic": {
+"tour": "ATP",
+"a": "Eliakim Coulibaly",
+"b": "Duje Ajdukovic",
+"a_te": "Coulibaly E.",
+"b_te": "Ajdukovic D.",
+"slugs": [
+"coulibaly-f4551",
+"ajdukovic"
+],
+"start": "2026-12-08T14:45:00+01:00",
+"p_ratings": 0.5098,
+"p_market": 0.4959,
+"p_shadow": 0.5459,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-carboni-ecd4c-misolic": {
+"tour": "ATP",
+"a": "Lorenzo Carboni",
+"b": "Filip Misolic",
+"a_te": "Carboni L.",
+"b_te": "Misolic F.",
+"slugs": [
+"carboni-ecd4c",
+"misolic"
+],
+"start": "2026-12-08T14:45:00+01:00",
+"p_ratings": 0.345,
+"p_market": 0.3399,
+"p_shadow": 0.199,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-xilas-martin-manzano": {
+"tour": "ATP",
+"a": "Ioannis Xilas",
+"b": "Juan Cruz Martin Manzano",
+"a_te": "Xilas I.",
+"b_te": "Martin Manzano J.",
+"slugs": [
+"xilas",
+"martin-manzano"
+],
+"start": "2026-12-08T16:15:00+01:00",
+"p_ratings": 0.557,
+"p_market": 0.6537,
+"p_shadow": 0.5905,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-barroso-campos-bailly-a8c26": {
+"tour": "ATP",
+"a": "Alberto Barroso Campos",
+"b": "Gilles Arnaud Bailly",
+"a_te": "Barroso Campos A.",
+"b_te": "Bailly G.",
+"slugs": [
+"barroso-campos",
+"bailly-a8c26"
+],
+"start": "2026-12-08T16:15:00+01:00",
+"p_ratings": 0.4051,
+"p_market": 0.1897,
+"p_shadow": 0.3632,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-dellavedova-vales": {
+"tour": "ATP",
+"a": "Matthew Dellavedova",
+"b": "Amit Vales",
+"a_te": "Dellavedova M.",
+"b_te": "Vales A.",
+"slugs": [
+"dellavedova",
+"vales"
+],
+"start": "2026-12-08T04:00:00+01:00",
+"p_ratings": 0.4162,
+"p_market": 0.6918,
+"p_shadow": 0.4032,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-moriya-bax-6f3c7": {
+"tour": "ATP",
+"a": "Hiroki Moriya",
+"b": "Florent Bax",
+"a_te": "Moriya H.",
+"b_te": "Bax F.",
+"slugs": [
+"moriya",
+"bax-6f3c7"
+],
+"start": "2026-12-08T04:00:00+01:00",
+"p_ratings": 0.4936,
+"p_market": 0.5582,
+"p_shadow": 0.479,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-delaney-hong-0ce56": {
+"tour": "ATP",
+"a": "Jake Delaney",
+"b": "Seongchan Hong",
+"a_te": "Delaney J.",
+"b_te": "Hong S.",
+"slugs": [
+"delaney",
+"hong-0ce56"
+],
+"start": "2026-12-08T04:00:00+01:00",
+"p_ratings": 0.2942,
+"p_market": 0.2851,
+"p_shadow": 0.208,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-johnson-a3da6-sharipov-a3d0a": {
+"tour": "ATP",
+"a": "Spencer Johnson",
+"b": "Marat Sharipov",
+"a_te": "Johnson S.",
+"b_te": "Sharipov M.",
+"slugs": [
+"johnson-a3da6",
+"sharipov-a3d0a"
+],
+"start": "2026-12-08T05:30:00+01:00",
+"p_ratings": 0.4323,
+"p_market": 0.4052,
+"p_shadow": 0.4084,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-demin-simundza": {
+"tour": "ATP",
+"a": "Yaroslav Demin",
+"b": "Josip Simundza",
+"a_te": "Demin Y.",
+"b_te": "Simundza J.",
+"slugs": [
+"demin",
+"simundza"
+],
+"start": "2026-12-08T05:30:00+01:00",
+"p_ratings": 0.5877,
+"p_market": 0.6334,
+"p_shadow": 0.6384,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-purcell-e05cf-trotter": {
+"tour": "ATP",
+"a": "Max Purcell",
+"b": "James Trotter",
+"a_te": "Purcell M.",
+"b_te": "Trotter J.",
+"slugs": [
+"purcell-e05cf",
+"trotter"
+],
+"start": "2026-12-08T05:30:00+01:00",
+"p_ratings": 0.5127,
+"p_market": 0.7025,
+"p_shadow": 0.5426,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-dev-cui-f99f9": {
+"tour": "ATP",
+"a": "S D Prajwal Dev",
+"b": "Jie Cui",
+"a_te": "Dev S.",
+"b_te": "Cui J.",
+"slugs": [
+"dev",
+"cui-f99f9"
+],
+"start": "2026-12-08T07:00:00+01:00",
+"p_ratings": 0.2483,
+"p_market": 0.1562,
+"p_shadow": 0.1498,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-samrej-f05ce-castelnuovo": {
+"tour": "ATP",
+"a": "Kasidit Samrej",
+"b": "Luca Castelnuovo",
+"a_te": "Samrej K.",
+"b_te": "Castelnuovo L.",
+"slugs": [
+"samrej-f05ce",
+"castelnuovo"
+],
+"start": "2026-12-08T08:30:00+01:00",
+"p_ratings": 0.4797,
+"p_market": 0.582,
+"p_shadow": 0.6111,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-honda-48d1d-matsuda-ec691": {
+"tour": "ATP",
+"a": "Naoya Honda",
+"b": "Koki Matsuda",
+"a_te": "Honda N.",
+"b_te": "Matsuda K.",
+"slugs": [
+"honda-48d1d",
+"matsuda-ec691"
+],
+"start": "2026-12-08T08:30:00+01:00",
+"p_ratings": 0.6568,
+"p_market": 0.5413,
+"p_shadow": 0.6909,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-zanellato-janvier": {
+"tour": "ATP",
+"a": "Nicolas Zanellato",
+"b": "Maxime Janvier",
+"a_te": "Zanellato N.",
+"b_te": "Janvier M.",
+"slugs": [
+"zanellato",
+"janvier"
+],
+"start": "2026-12-08T10:00:00+01:00",
+"p_ratings": 0.4228,
+"p_market": 0.4509,
+"p_shadow": 0.4362,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-leite-f2563-saraiva-dos-santos": {
+"tour": "ATP",
+"a": "Wilson Leite",
+"b": "Paulo Andre Saraiva Dos Santos",
+"a_te": "Leite W.",
+"b_te": "Saraiva Dos Santos P.",
+"slugs": [
+"leite-f2563",
+"saraiva-dos-santos"
+],
+"start": "2026-12-08T10:00:00+01:00",
+"p_ratings": 0.3685,
+"p_market": 0.331,
+"p_shadow": 0.2884,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-gomez-e101b-cigarran": {
+"tour": "ATP",
+"a": "Federico Agustin Gomez",
+"b": "Thiago Cigarran",
+"a_te": "Gomez F.",
+"b_te": "Cigarran T.",
+"slugs": [
+"gomez-e101b",
+"cigarran"
+],
+"start": "2026-12-08T22:30:00+01:00",
+"p_ratings": 0.7017,
+"p_market": 0.7743,
+"p_shadow": 0.8359,
+"logged": "2026-12-08T21:02Z"
+},
+"ATP-2026-12-08-orlov-d8e3f-ribero-096ef": {
+"tour": "ATP",
+"a": "Vladyslav Orlov",
+"b": "Franco Ribero",
+"a_te": "Orlov V.",
+"b_te": "Ribero F.",
+"slugs": [
+"orlov-d8e3f",
+"ribero-096ef"
+],
+"start": "2026-12-08T10:00:00+01:00",
+"p_ratings": 0.4702,
+"p_market": 0.7108,
+"p_shadow": 0.376,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-barranco-cosano-aguilar-cardozo": {
+"tour": "ATP",
+"a": "Javier Barranco Cosano",
+"b": "Joaquin Aguilar Cardozo",
+"a_te": "Barranco Cosano J.",
+"b_te": "Aguilar Cardozo J.",
+"slugs": [
+"barranco-cosano",
+"aguilar-cardozo"
+],
+"start": "2026-12-08T10:00:00+01:00",
+"p_ratings": 0.5109,
+"p_market": 0.3823,
+"p_shadow": 0.5153,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-roca-batalla-dutra-da-silva": {
+"tour": "ATP",
+"a": "Oriol Roca Batalla",
+"b": "Daniel Dutra da Silva",
+"a_te": "Roca Batalla O.",
+"b_te": "Dutra da Silva D.",
+"slugs": [
+"roca-batalla",
+"dutra-da-silva"
+],
+"start": "2026-12-08T10:00:00+01:00",
+"p_ratings": 0.6348,
+"p_market": 0.8239,
+"p_shadow": 0.6762,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-huertas-del-pino-00123-villanueva-55ff0": {
+"tour": "ATP",
+"a": "Conner Huertas del Pino",
+"b": "Gonzalo Villanueva",
+"a_te": "Huertas Del Pino C.",
+"b_te": "Villanueva G.",
+"slugs": [
+"huertas-del-pino-00123",
+"villanueva-55ff0"
+],
+"start": "2026-12-08T10:00:00+01:00",
+"p_ratings": 0.4815,
+"p_market": 0.317,
+"p_shadow": 0.4382,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-damas-sakamoto-b1d5b": {
+"tour": "ATP",
+"a": "Miguel Damas",
+"b": "Pedro Sakamoto",
+"a_te": "Damas M.",
+"b_te": "Sakamoto P.",
+"slugs": [
+"damas",
+"sakamoto-b1d5b"
+],
+"start": "2026-12-08T14:00:00+01:00",
+"p_ratings": 0.5448,
+"p_market": 0.5459,
+"p_shadow": 0.5609,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-arnaboldi-d7371-miyoshi-1fb72": {
+"tour": "ATP",
+"a": "Federico Arnaboldi",
+"b": "Kenta Miyoshi",
+"a_te": "Arnaboldi F.",
+"b_te": "Miyoshi K.",
+"slugs": [
+"arnaboldi-d7371",
+"miyoshi-1fb72"
+],
+"start": "2026-12-08T10:00:00+01:00",
+"p_ratings": 0.324,
+"p_market": 0.2393,
+"p_shadow": 0.3195,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-gadamauri-10965-blancaneaux": {
+"tour": "ATP",
+"a": "Buvaysar Gadamauri",
+"b": "Geoffrey Blancaneaux",
+"a_te": "Gadamauri B.",
+"b_te": "Blancaneaux G.",
+"slugs": [
+"gadamauri-10965",
+"blancaneaux"
+],
+"start": "2026-12-08T11:30:00+01:00",
+"p_ratings": 0.5195,
+"p_market": 0.5452,
+"p_shadow": 0.5094,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-vasami-a02e2-pieczonka-07acc": {
+"tour": "ATP",
+"a": "Jacopo Vasami",
+"b": "Filip Pieczonka",
+"a_te": "Vasami J.",
+"b_te": "Pieczonka F.",
+"slugs": [
+"vasami-a02e2",
+"pieczonka-07acc"
+],
+"start": "2026-12-08T11:30:00+01:00",
+"p_ratings": 0.4127,
+"p_market": 0.4,
+"p_shadow": 0.5369,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-marrero-curbelo-forejtek": {
+"tour": "ATP",
+"a": "Ivan Marrero Curbelo",
+"b": "Jonas Forejtek",
+"a_te": "Marrero Curbelo I.",
+"b_te": "Forejtek J.",
+"slugs": [
+"marrero-curbelo",
+"forejtek"
+],
+"start": "2026-12-08T13:00:00+01:00",
+"p_ratings": 0.4847,
+"p_market": 0.1649,
+"p_shadow": 0.4435,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-geerts-monday": {
+"tour": "ATP",
+"a": "Michael Geerts",
+"b": "Johannus Monday",
+"a_te": "Geerts M.",
+"b_te": "Monday J.",
+"slugs": [
+"geerts",
+"monday"
+],
+"start": "2026-12-08T14:30:00+01:00",
+"p_ratings": 0.4366,
+"p_market": 0.3357,
+"p_shadow": 0.4048,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-milev-holmgren-a5794": {
+"tour": "ATP",
+"a": "Yanaki Milev",
+"b": "August Holmgren",
+"a_te": "Milev Y.",
+"b_te": "Holmgren A.",
+"slugs": [
+"milev",
+"holmgren-a5794"
+],
+"start": "2026-12-08T18:30:00+01:00",
+"p_ratings": 0.3384,
+"p_market": 0.1824,
+"p_shadow": 0.3432,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-ghibaudo-sels": {
+"tour": "ATP",
+"a": "Antoine Ghibaudo",
+"b": "Jelle Sels",
+"a_te": "Ghibaudo A.",
+"b_te": "Sels J.",
+"slugs": [
+"ghibaudo",
+"sels"
+],
+"start": "2026-12-08T11:00:00+01:00",
+"p_ratings": 0.6367,
+"p_market": 0.6846,
+"p_shadow": 0.5978,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-pokorny-6f34e-sanchez-martinez-d06a8": {
+"tour": "ATP",
+"a": "Lukas Pokorny",
+"b": "Benito Sanchez Martinez",
+"a_te": "Pokorny L.",
+"b_te": "Sanchez Martinez B.",
+"slugs": [
+"pokorny-6f34e",
+"sanchez-martinez-d06a8"
+],
+"start": "2026-12-08T14:00:00+01:00",
+"p_ratings": 0.4177,
+"p_market": 0.464,
+"p_shadow": 0.394,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-rottoli-debru-5353d": {
+"tour": "ATP",
+"a": "Lorenzo Rottoli",
+"b": "Gabriel Debru",
+"a_te": "Rottoli L.",
+"b_te": "Debru G.",
+"slugs": [
+"rottoli",
+"debru-5353d"
+],
+"start": "2026-12-08T14:00:00+01:00",
+"p_ratings": 0.3153,
+"p_market": 0.2139,
+"p_shadow": 0.2587,
+"logged": "2026-12-07T20:58Z"
+},
+"ATP-2026-12-08-martin-manzano-xilas": {
+"tour": "ATP",
+"a": "Juan Cruz Martin Manzano",
+"b": "Ioannis Xilas",
+"a_te": "Martin Manzano J.",
+"b_te": "Xilas I.",
+"slugs": [
+"martin-manzano",
+"xilas"
+],
+"start": "2026-12-08T19:20:00+01:00",
+"p_ratings": 0.4457,
+"p_market": 0.3431,
+"p_shadow": 0.4147,
+"logged": "2026-12-08T21:02Z"
+},
+"ATP-2026-12-08-broska-jade": {
+"tour": "ATP",
+"a": "Florian Broska",
+"b": "Daniel Jade",
+"a_te": "Broska F.",
+"b_te": "Jade D.",
+"slugs": [
+"broska",
+"jade"
+],
+"start": "2026-12-08T19:55:00+01:00",
+"p_ratings": 0.7207,
+"p_market": 0.3505,
+"p_shadow": 0.6968,
+"logged": "2026-12-08T21:02Z"
+}
+}
